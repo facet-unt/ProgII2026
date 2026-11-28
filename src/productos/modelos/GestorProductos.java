@@ -5,8 +5,10 @@
 package productos.modelos;
 
 import interfaces.IGestorProductos;
+import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -176,11 +178,43 @@ public class GestorProductos implements IGestorProductos{
             }
             return ESCRITURA_OK;
         }
-        catch(IOException e){
+        catch(IOException e)
+        {
             System.out.println(e);
             return ESCRITURA_ERROR;
         }
     }
     
     public String cargarProductos()
+    {
+        File f = new File(ARCHIVO);
+        
+        if (f.exists()) 
+        {
+            try(BufferedReader br = new BufferedReader(new FileReader(f)))
+            {
+                String linea;
+                while((linea = br.readLine()) != null)
+                {
+                    String Prod[] = linea.split(";");
+                    int codigo = Integer.parseInt(Prod[0]);
+                    String descripcion = Prod[1];
+                    float precio = Float.parseFloat(Prod[2]);
+                    Categoria categoria = Categoria.valueOf(Prod[3]);
+                    Estado estado = Estado.valueOf(Prod[4]);
+                }
+            }
+            catch(IOException e)
+            {
+                System.out.println(e);
+                return LECTURA_ERROR;
+            }
+        }
+        else
+        {
+            File dir = new File(ARCHIVO);
+            dir.mkdir();
+            
+        }
+    }
 }
