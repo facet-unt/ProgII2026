@@ -5,6 +5,10 @@
 package productos.modelos;
 
 import interfaces.IGestorProductos;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -14,7 +18,7 @@ import java.util.List;
  * @author Usuario
  */
 public class GestorProductos implements IGestorProductos{
-    ArrayList<Producto> prods = new ArrayList <>();
+    List<Producto> prods = new ArrayList <>();
     private static GestorProductos gestor;
     private GestorProductos(){
     }
@@ -121,7 +125,7 @@ public class GestorProductos implements IGestorProductos{
     categoria){
         List<Producto> encontrados = new ArrayList<>();
         for(Producto p: prods){
-            if(p.verCategoria()== categoria.toString()){
+            if(p.verCategoria().equals(categoria.toString()) ){
                 encontrados.add(p);
             }
         }
@@ -158,5 +162,25 @@ public class GestorProductos implements IGestorProductos{
         }
         return PRODUCTO_INEXISTENTE;
     }
+    
+    public String guardarProductos()
+    {
+        File f = new File(ARCHIVO);
         
+        try(BufferedWriter bw = new BufferedWriter(new FileWriter(f))){
+            for (Producto p : prods) 
+            {
+                String cadena = p.verCodigo() + ";" + p.verDescripcion() + ";" + p.verPrecio() + ";" + p.verCategoria() + ";" + p.verEstado();
+                bw.write(cadena);
+                bw.newLine();
+            }
+            return ESCRITURA_OK;
+        }
+        catch(IOException e){
+            System.out.println(e);
+            return ESCRITURA_ERROR;
+        }
+    }
+    
+    public String cargarProductos()
 }
