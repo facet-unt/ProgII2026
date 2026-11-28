@@ -227,7 +227,6 @@ public class GestorProductos implements IGestorProductos {
      * productos.
      */
     public void leerArchivo(){
-        productos.clear(); //Vacía la lista en memoria antes de empezar.
         if(!archivo.exists()){ //Verificación de la existencia del archivo.
             try{
                 archivo.createNewFile();
