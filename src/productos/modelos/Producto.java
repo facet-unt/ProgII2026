@@ -86,8 +86,8 @@ public class Producto implements Comparable<Producto> {
         return this.codigo == other.codigo;
     }
     
-      public void mostrar() {        
-        System.out.println("\tCategoria" +this.verCategoria());
+    public void mostrar() {        
+        System.out.println("\tCategoria: " +categoria);
         System.out.println("\tProducto: "+descripcion +" |Codigo: " +codigo );
         System.out.println("\tEstado: "+estado +" | Precio: " +precio+ "\n");
     }

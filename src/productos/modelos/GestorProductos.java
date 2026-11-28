@@ -21,14 +21,14 @@ import pedidos.modelos.GestorPedidos;
  * @author LUCRECIA
  */
 public class GestorProductos implements IGestorProductos {
-    File archivo = new File ("Productos.txt");
+    private static final String NOMBRE_ARCHIVO = "Productos.txt";
+    private static final String SEPARADOR = ";";
+    File archivo = new File (NOMBRE_ARCHIVO);
     ArrayList<Producto> productos =new ArrayList<>();
     private static GestorProductos gestor;
-    private final int MAX_COLUMNA = 6;
-    private final int MAX_FILA = 50;
  
     private GestorProductos(){
-        
+        this.leerArchivo();
     }
     
     /**
@@ -53,7 +53,6 @@ public class GestorProductos implements IGestorProductos {
      */
     @Override
     public String crearProducto(int codigo, String descripcion, Categoria categoria, Estado estado, float precio){
-        this.leerArchivo();
         String resultadoValidacion = validarDatos(codigo, descripcion, categoria, estado, precio, null);
         if (!resultadoValidacion.equals(VALIDACION_EXITO)) {
             return resultadoValidacion;
@@ -76,7 +75,6 @@ public class GestorProductos implements IGestorProductos {
      */
     @Override
     public String modificarProducto (Producto productoAModificar,int codigo, String descripcion, float precio, Categoria categoria, Estado estado){
-        this.leerArchivo();
         if(!productos.contains(productoAModificar)){
             return PRODUCTO_INEXISTENTE;
         }
@@ -97,7 +95,6 @@ public class GestorProductos implements IGestorProductos {
      */
     @Override
     public ArrayList<Producto> menu(){
-        this.leerArchivo();
         Collections.sort(productos);
         return productos;
     }
@@ -109,7 +106,6 @@ public class GestorProductos implements IGestorProductos {
      */
     @Override
     public ArrayList<Producto> buscarProductos(String descripcion){
-        this.leerArchivo();
         ArrayList<Producto> productosCoincidentes= new ArrayList<>();
         for(Producto p: productos){
             if(p.verDescripcion() != null && p.verDescripcion().contains(descripcion))
@@ -126,7 +122,6 @@ public class GestorProductos implements IGestorProductos {
      */
     @Override
     public boolean existeEsteProducto(Producto producto){
-        this.leerArchivo();
         return productos.contains(producto);
     }
     
@@ -138,7 +133,6 @@ public class GestorProductos implements IGestorProductos {
     @Override
     public ArrayList<Producto> verProductosPorCategoria(Categoria categoria){
         ArrayList<Producto> productosCoincidentes = new ArrayList<>();
-        this.leerArchivo();
         for(Producto p: productos){
             if(p.verCategoria().equals(categoria))
                 productosCoincidentes.add(p);
@@ -154,7 +148,6 @@ public class GestorProductos implements IGestorProductos {
      */
     @Override
     public Producto obtenerProducto(Integer codigo){
-        this.leerArchivo();
         for(Producto p: productos){
             if(p.verCodigo()==codigo)
                 return p;
@@ -169,7 +162,6 @@ public class GestorProductos implements IGestorProductos {
      */
     @Override
     public String borrarProducto(Producto producto){
-        this.leerArchivo();
         if (producto == null || !productos.contains(producto)) {
         return PRODUCTO_INEXISTENTE; 
         }
@@ -205,7 +197,6 @@ public class GestorProductos implements IGestorProductos {
     }
     
     private boolean codigoEsRepetido (int codigo, Producto productoAExcluir){
-        this.leerArchivo();
         for(Producto p: productos){
             //Si el código coincide y no es el producto que estamos editando, está duplicado
             if(p.verCodigo() == codigo && !p.equals(productoAExcluir))
@@ -214,70 +205,88 @@ public class GestorProductos implements IGestorProductos {
         return false;
     }
     
-    void escribirArchivo(){
-        try(BufferedWriter bw =new BufferedWriter (new FileWriter(archivo))){
-            for(Producto pro : productos){
-                bw.write(pro.verCodigo() + ";" + pro.verDescripcion() + ";" + pro.verCategoria() + ";" + pro.verEstado() + ";" + pro.verPrecio());
-                bw.newLine();
-            }   
+    /**
+     * Método que pasa todo lo que hay en la lista productos (memoria RAM) hacia el archivo Productos.txt(disco),
+     * pisando el contenido anterior para que ambos queden sincronizados.
+     */
+    public void escribirArchivo(){
+        try(BufferedWriter bw =new BufferedWriter (new FileWriter(archivo))){ //Apertura con buffer y cierre automático.
+            for(Producto pro : productos){ //Recorre uno por uno cada objeto Producto que está guardado en el ArrayList productos.
+                bw.write(pro.verCodigo() + SEPARADOR + pro.verDescripcion() + SEPARADOR + pro.verCategoria() + SEPARADOR + pro.verEstado() + SEPARADOR + pro.verPrecio());
+                //Concatena los 5 atributos del producto separados por ";" (SEPARADOR), formando una cadena de texto.
+                bw.newLine(); //Salto de linea.
+            }
+            System.out.println(ESCRITURA_OK); //El bucle termina sin problemas.
             }
             catch(IOException ex){
-                System.out.println(ex);
+                System.out.println(ESCRITURA_ERROR +": "+ ex.getMessage()); //Atrapa la excepción e imprime un mensaje de error.
+            }
+    }
+    /**
+     * Método que lee los renglones de Productos.txt, reconstruye cada objeto Producto y los carga en la lista
+     * productos.
+     */
+    public void leerArchivo(){
+        productos.clear(); //Vacía la lista en memoria antes de empezar.
+        if(!archivo.exists()){ //Verificación de la existencia del archivo.
+            try{
+                archivo.createNewFile();
+                System.out.println(CREACION_OK);
+            }catch(IOException ex){
+                System.out.println(CREACION_ERROR + ": " + ex.getMessage());
+            }
+        }
+        
+        try (BufferedReader br=new BufferedReader(new FileReader(archivo))) { //Apertura para la lectura.
+            String linea; 
+            while((linea = br.readLine()) != null) { //Lee el archivo línea por línea.
+                if(linea.isBlank()) continue; //Saltea cualquier renglón vacío para evitar errores.
+                String[] datos=linea.split(SEPARADOR); //Corta el texto de la linea cada vez que encuentra un ;
+                //y guarda los 5 pedazos en un arreglo de String.
+                //Se transforma cada dato al tipo que espera el constructor de Producto.
+                int codigo = Integer.parseInt(datos[0]);
+                String descripcion = datos[1];
+                Categoria categoria = convertirCategoria (datos[2]);
+                Estado estado = convertirEstado(datos [3]);
+                float precio = Float.parseFloat(datos[4]);
+                productos.add(new Producto(codigo,descripcion,categoria,estado,precio)); //Se instancia y se guarda en la lista de memoria.
+            }
+            System.out.println(LECTURA_OK); //No hubo errores.
+            }
+            catch(IOException | NumberFormatException | ArrayIndexOutOfBoundsException ex) {
+                System.out.println(LECTURA_ERROR + ": " + ex.getMessage()); //Atrapa la excepción e imprime un mensaje de error.
             }
     }
     
-    void leerArchivo(){
-        //limpiamos la coleccion
-        if(productos !=null) productos.clear();
-        String [][] componentes = new String[MAX_FILA][MAX_COLUMNA];
-        
-        String linea;  //linea que sera leida por nuestro bufferedReader
-        Producto p;  //se usa para llenar la coleccion productos
-        int contador = 0 ; //nos ayuda a contar la cantidad de productos en nuestro archivo
-        Categoria categoria = null;   //lo usaremos para convertir un String en una clase enum
-        Estado estado = null;  //lo usaremos para convertir un String en una clase enum
-        
-        try (BufferedReader br=new BufferedReader(new FileReader(archivo))) {
-            
-            //leemos el archivo linea por linea
-            while((linea = br.readLine()) != null) {
-                componentes[contador] = linea.split(";", -1);  //linea se separa en Substrings diferenciados por ; y se añade cada uno en una fila de un arreglo de strings
-                contador ++;  //contador nos indica en qué fila estamos
-            }
-            
-            //ahora recorremos nuestro arreglo de Strings componentes
-            for (int i = 0; i < contador; i++) {
-                //como el arreglo tiene Strings, tenemos que asignar un enum con su respectivo valor
-                switch (componentes[i][2]) {
-                    case "Entrada": 
-                        categoria = Categoria.ENTRADA; 
-                        break;
-                    case "Plato principal": 
-                        categoria = Categoria.PLATO_PRINCIPAL; 
-                        break;
-                    case "Postre": 
-                        categoria = Categoria.POSTRE; 
-                        break;
-                }
-                switch (componentes[i][3]) {
-                    case "Disponible": 
-                        estado = Estado.DISPONIBLE; 
-                        break;
-                    case "No disponible": 
-                        estado = Estado.NO_DISPONIBLE; 
-                        break;
-                }
-                //usamos los valores de la fila i para ponerlos en un producto p que despues añadiremos a la coleccion productos
-                p= new Producto(Integer.parseInt(componentes[i][0]) , componentes[i][1], categoria, estado, Float.parseFloat(componentes[i][4]));
-                productos.add(p);
-            }
-            
-            }
-            catch(IOException ex) {
-            System.out.println(ex);
-            }
+    private Categoria convertirCategoria(String texto){ //Método auxiliar para convertir un String a enum de tipo Categoria.
+        switch(texto.trim()){
+            case "Entrada":
+            case "ENTRADA":
+                return Categoria.ENTRADA;
+            case "Plato principal":
+            case "PLATO_PRINCIPAL":
+                return Categoria.PLATO_PRINCIPAL;
+            case "Postre":
+            case "POSTRE":
+                return Categoria.POSTRE;
+            default:
+                return null;
+        }         
+    }
+    private Estado convertirEstado(String texto){ //Método auxiliar para convertir un String a enum de tipo Estado.
+        switch (texto.trim()){
+            case "Disponible":
+            case "DISPONIBLE":
+                return Estado.DISPONIBLE;
+            case "No disponible":
+            case "NO_DISPONIBLE":
+                return Estado.NO_DISPONIBLE;
+            default:
+                return null;
+        } 
     }
     
 }
+
     
 

@@ -29,6 +29,14 @@ public class Pedido implements Comparable  <Pedido>{
         this.unCliente = unCliente;
         this.productos = productos;
         this.estado=Estado.CREADO;
+       
+        if(unCliente !=null){ //Asocia el pedido al historial del cliente, si existe.
+            unCliente.agregarPedido(this);
+        }
+        GestorPedidos.instanciar().registrarPedido(this); 
+        //Registra el pedido en el gestor globlal. 
+        //Esto permite que los pedidos creados directamente por constructor también queden 
+        //registrados para los controles de integridad.
     }
     
     public int verNumero() {

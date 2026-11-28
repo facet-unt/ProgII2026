@@ -13,7 +13,6 @@ import java.util.Collections;
 import java.util.List;
 import productos.modelos.Producto;
 import usuarios.modelos.Cliente;
-
 /**
  *
  * @author LUCRECIA
@@ -115,9 +114,12 @@ public class GestorPedidos implements IGestorPedidos {
      */
     @Override
     public boolean hayPedidosConEsteProducto(Producto producto){
+        if(producto == null){
+            return false;
+        }
         for(Pedido p: pedidos){
              for(ProductoDelPedido pdp : p.verProductos()){
-                 if(pdp.verUnProducto().equals(producto))
+                 if(pdp != null && pdp.verUnProducto() != null && pdp.verUnProducto().equals(producto))
                      return true;
             }
         }
@@ -180,4 +182,13 @@ public class GestorPedidos implements IGestorPedidos {
         return VALIDACION_EXITO;
     }
     
+    /**
+     * Registra un pedido en la colección del gestor siempre que no sea nulo y no se encuentre agregado previamente.
+     * Permite contabilizar los pedidos instanciados directamente desde su constructor para los controles de integridad.
+     * @param p El pedido a registrar en el gestor.
+     */
+    public void registrarPedido(Pedido p){
+        if(p!=null && !pedidos.contains(p))
+            pedidos.add(p);
+    }
 }
