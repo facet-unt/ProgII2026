@@ -11,6 +11,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
+import pedidos.modelos.GestorPedidos;
 
 /**
  *
@@ -18,7 +20,7 @@ import java.util.Collections;
  */
 public class GestorProductos implements IGestorProductos{
        //Declaracion de variables o atributos
-       private ArrayList<Producto> productos = new ArrayList<>();
+       private List<Producto> productos = new ArrayList<>();
        private static GestorProductos gestor;
 
        //Constructor privado de la clase
@@ -47,23 +49,34 @@ public class GestorProductos implements IGestorProductos{
            if(this.existeEsteProducto(unProducto)){
                return "El Producto ya existe";
            }
-//           this.productos.add(unProducto);
-           this.escribirProducto(unProducto);
+           this.productos.add(unProducto);
+           System.out.println(this.escribirProducto(unProducto));
            return EXITO;
        }
        
        @Override
        public String modificarProducto(Producto productoAModificar, int codigo, String descripcion, float precio, Categoria categoria, Estado estado){
+           String respuesta;
+           
            if(this.existeEsteProducto(productoAModificar)){
                return PRODUCTO_INEXISTENTE;
            }
            
-           productoAModificar.asignarDescripcion(descripcion);
-           productoAModificar.asignarCategoria(categoria);
-           productoAModificar.asignarPrecio(precio);
-           productoAModificar.asignarEstado(estado);          
+           respuesta = this.validarDatos(codigo, descripcion, precio, categoria, estado);
+                      
+           if(!respuesta.equals(VALIDACION_EXITO)){
+               return respuesta;
+           }
            
-           productos.add(productoAModificar);
+           Producto unProducto = productos.get(productos.indexOf(productoAModificar));
+
+           unProducto.asignarDescripcion(descripcion);
+           unProducto.asignarCategoria(categoria);
+           unProducto.asignarEstado(estado);
+           unProducto.asignarPrecio(precio);
+           
+           productos.set(productos.indexOf(productoAModificar), unProducto);
+           this.modificarArchivo();
            return EXITO;
        }
        
@@ -86,7 +99,7 @@ public class GestorProductos implements IGestorProductos{
                                                                                                                                                       
        //Devuelve todos los productos guardados
        @Override
-       public ArrayList<Producto> menu(){
+       public List<Producto> menu(){
            Collections.sort(productos, new ComparadorDescYCat());
            return productos;          
        }
@@ -115,8 +128,8 @@ public class GestorProductos implements IGestorProductos{
        //Metodo que busca productos que coincidan con la categoria buscada, que luego 
        //los guarda en un arraylist que sera devuelto
        @Override
-       public ArrayList<Producto> verProductosPorCategoria(Categoria categoria){
-           ArrayList<Producto> lista = new ArrayList<>();
+       public List<Producto> verProductosPorCategoria(Categoria categoria){
+           List<Producto> lista = new ArrayList<>();
            
            for(int i = 0; i < productos.size(); i++){
                
@@ -131,9 +144,12 @@ public class GestorProductos implements IGestorProductos{
            return lista;
        }
        
+       
+       //Busca Productos guardados en el ArryaList por descripcion
+       //Devuelve un
        @Override
-       public ArrayList<Producto> buscarProductos(String descripcion){
-           ArrayList<Producto> listaProductos = new ArrayList<>();
+       public List<Producto> buscarProductos(String descripcion){
+           List<Producto> listaProductos = new ArrayList<>();
            
            for(Producto pd : productos){
                if(pd.verDescripcion().trim().toLowerCase().equals(descripcion.trim().toLowerCase()))
@@ -146,12 +162,18 @@ public class GestorProductos implements IGestorProductos{
 
     @Override
     public String borrarProducto(Producto producto) {
-        if(productos.contains(producto)){
-            productos.remove(producto);
+        if(producto == null){
+            return PRODUCTO_INEXISTENTE;            
+        }
+        
+        GestorPedidos gestor = GestorPedidos.instanciar();
+        
+        if(!gestor.hayPedidosConEsteProducto(producto)){
+            this.productos.remove(producto);
             return EXITO_AL_BORRAR;
         }
         
-        return PRODUCTO_INEXISTENTE;
+        return ERROR_AL_BORRAR;
     }
        
     private void crearArchivo(){
@@ -191,8 +213,22 @@ public class GestorProductos implements IGestorProductos{
         return sb.toString();
     }
     
-    private void leerArchivo(){
-        
+    private void modificarArchivo(){
+        File f = new File(NOMBRE_ARCHIVO);
+        if(f.exists()){
+            try(BufferedWriter bw = new BufferedWriter(new FileWriter(NOMBRE_ARCHIVO, false))){
+                for (Producto p : productos){
+                    String linea;
+                    linea = this.convertirProductoEnLinea(p);
+                    bw.write(linea);
+                    bw.newLine();
+                    System.out.println(ESCRITURA_OK);
+                }
+            }
+            catch(IOException e){
+                System.out.println(ESCRITURA_ERROR);
+            }
+        }
     }
 }
 

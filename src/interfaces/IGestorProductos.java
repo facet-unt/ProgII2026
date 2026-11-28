@@ -65,5 +65,7 @@ public interface IGestorProductos {
     
     public static final String EXITO_AL_BORRAR = "El Producto fue borrado exitosamente";
     
-    public static final String SEPARADOR = " - ";
+    public static final String SEPARADOR = "-";
+    
+    public static final String ERROR_AL_BORRAR = "Hay pedidos con este producto, no es posible eliminarlo";
 }
