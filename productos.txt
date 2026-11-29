@@ -1,4 +1,5 @@
-5;Producto5;4.0;Entrada;disponible;
-1;Producto10;10.0;Plato Principal;no disponible;
-3;Producto3;3.0;Postre;disponible;
-4;Producto4;4.0;Postre;disponible;
+5;Producto5;4.0;ENTRADA;DISPONIBLE;
+2;Pizza2;2.0;PLATO_PRINCIPAL;DISPONIBLE;
+1;Producto10;10.0;PLATO_PRINCIPAL;NO_DISPONIBLE;
+3;Producto3;3.0;POSTRE;DISPONIBLE;
+4;Producto4;4.0;POSTRE;DISPONIBLE;

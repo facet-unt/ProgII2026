@@ -32,6 +32,7 @@ public class GestorProductos implements IGestorProductos{
     
     //Singleton
     private GestorProductos(){
+        this.leerArchivo();
     }
     public static GestorProductos instanciar(){
         if(gestor == null){
@@ -66,7 +67,7 @@ public class GestorProductos implements IGestorProductos{
                         int codigo = Integer.parseInt(datos[0].trim());
                         String descripcion = datos[1].trim();
                         float precio = Float.parseFloat(datos[2].trim());
-                        Categoria categoria = Categoria.valueOf(datos[4].trim());
+                        Categoria categoria = Categoria.valueOf(datos[3].trim());
                         Estado estado = Estado.valueOf(datos[4].trim());
                 
                         Producto p = new Producto(codigo, descripcion, categoria, estado, precio);
@@ -88,8 +89,8 @@ public class GestorProductos implements IGestorProductos{
                 String linea = p.verCodigo() + SEPARADOR
                         + p.verDescripcion() + SEPARADOR
                         + p.verPrecio() + SEPARADOR
-                        + p.verCategoria() + SEPARADOR
-                        + p.verEstado() + SEPARADOR;
+                        + p.verCategoria().name() + SEPARADOR
+                        + p.verEstado().name() + SEPARADOR;
                 bw.write(linea);
                 bw.newLine();                       
             }
@@ -157,16 +158,15 @@ public class GestorProductos implements IGestorProductos{
                 return PRODUCTOS_DUPLICADOS;
             }
         }
+        String descAnterior = productoAModificar.verDescripcion();
+        float precioAnterior = productoAModificar.verPrecio();
+        Categoria catAnterior = productoAModificar.verCategoria();
+        Estado estadoAnterior = productoAModificar.verEstado();
         
         productoAModificar.asignarDescripcion(descripcion.trim());
         productoAModificar.asignarPrecio(precio);
         productoAModificar.setCategoria(categoria);
         productoAModificar.asignarEstado(estado);
-        
-        String descAnterior = productoAModificar.verDescripcion();
-        float precioAnterior = productoAModificar.verPrecio();
-        Categoria catAnterior = productoAModificar.verCategoria();
-        Estado estadoAnterior = productoAModificar.verEstado();
         
         
         String resultadoEscritura = this.escribirArchivo();

@@ -135,32 +135,34 @@ public class GestorPedidos implements IGestorPedidos{
     
     @Override
     public boolean hayPedidosConEsteProducto(Producto producto){
-        if(producto == null){
-            return false;
-        }
-        //recorrer pedidos registrados en el gestor
-        for (Pedido p : this.pedidos) {
-            for (ProductoDelPedido pdp : p.verProductosDelPedido()) {
-                if(pdp.verProducto().equals(producto)){
-                    return true;
-                }
+        if (producto == null) {
+        return false;
+    }
+
+    // 1. Recorrer pedidos registrados en el gestor
+    for (Pedido p : this.pedidos) {
+        for (ProductoDelPedido pdp : p.verProductosDelPedido()) {
+            if (pdp != null && producto.equals(pdp.verProducto())) {
+                return true;
             }
-            
         }
-        for (Usuario u : GestorUsuarios.instanciar().verUsuarios()) {
-            if (u instanceof Cliente) {
-                Cliente c = (Cliente) u;
-                for (Pedido p : c.verPedidos()) {
-                    for(ProductoDelPedido pdp : p.verProductosDelPedido()){
-                        if(pdp.verProducto().equals(producto)){
-                            return true;
-                        }
+    }
+
+    // 2. Recorrer pedidos asociados a los clientes
+    for (Usuario u : GestorUsuarios.instanciar().verUsuarios()) {
+        if (u instanceof Cliente) {
+            Cliente c = (Cliente) u;
+            for (Pedido p : c.verPedidos()) {
+                for (ProductoDelPedido pdp : p.verProductosDelPedido()) {
+                    if (pdp != null && producto.equals(pdp.verProducto())) {
+                        return true;
                     }
                 }
             }
         }
+    }
 
-        return false;
+    return false;
             
         }
     

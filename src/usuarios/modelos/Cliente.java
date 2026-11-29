@@ -5,8 +5,8 @@
 package usuarios.modelos;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
-import pedidos.modelos.GestorPedidos;
 import pedidos.modelos.Pedido;
 
 /**
@@ -40,7 +40,11 @@ public class Cliente extends Usuario {
 
     @Override
     public List<Pedido> verPedidos() {
-        return GestorPedidos.instanciar().verPedidos();
+        if (this.pedidos == null) {
+            this.pedidos = new ArrayList<>();
+        }
+        this.pedidos.sort(Comparator.comparingInt(Pedido :: verNumero));
+       return this.pedidos;
     }
 
     public void asignarPedidos(ArrayList<Pedido> pedidos) {
