@@ -27,8 +27,6 @@ public class VentanaAMProducto extends JDialog {
         this.comboCategorias.setModel(mcc);
         ModeloComboEstados mce = new ModeloComboEstados();
         this.comboEstado.setModel(mce);
-        this.setLocationRelativeTo(null);
-        this.setVisible(true);
     }
     
       
@@ -186,7 +184,7 @@ public class VentanaAMProducto extends JDialog {
 //        String categoria = this.txtCategoria.getText().trim();
 //        String estado  = this.txtEstado.getText().trim();
         Producto unProducto = new Producto(codigo, descripcion, c, e, precio);
-        if(!this.productos.add(unProducto)){
+        if(!this.productos.contains(unProducto)){
             this.productos.add(unProducto);
         }        
         System.out.println("Productos");
