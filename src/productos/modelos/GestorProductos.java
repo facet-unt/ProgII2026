@@ -62,11 +62,9 @@ public class GestorProductos implements IGestorProductos {
     resultado.addAll(this.productos);
 
     Comparator<Producto> catComp = (p1, p2) -> p1.verCategoria().compareTo(p2.verCategoria());
-    Collections.sort(resultado, catComp);
-
     Comparator<Producto> descComp =
         (p1, p2) -> p1.verDescripcion().compareToIgnoreCase(p2.verDescripcion());
-    Collections.sort(resultado, descComp);
+    Collections.sort(resultado, catComp.thenComparing(descComp));
 
     return resultado;
   }
@@ -83,11 +81,9 @@ public class GestorProductos implements IGestorProductos {
     }
 
     Comparator<Producto> catComp = (p1, p2) -> p1.verCategoria().compareTo(p2.verCategoria());
-    Collections.sort(resultado, catComp);
-
     Comparator<Producto> descComp =
         (p1, p2) -> p1.verDescripcion().compareToIgnoreCase(p2.verDescripcion());
-    Collections.sort(resultado, descComp);
+    Collections.sort(resultado, catComp.thenComparing(descComp));
 
     return resultado;
   }
@@ -190,6 +186,6 @@ public class GestorProductos implements IGestorProductos {
     return VALIDACION_EXITO;
   }
 
-  private ArrayList<Producto> productos;
+  private List<Producto> productos;
   private static GestorProductos gestor;
 }

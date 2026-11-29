@@ -174,5 +174,5 @@ public class GestorPedidos implements IGestorPedidos {
 
   private static GestorPedidos gestor;
   private static int numerosDePedidos = 1;
-  private ArrayList<Pedido> pedidos;
+  private List<Pedido> pedidos;
 }

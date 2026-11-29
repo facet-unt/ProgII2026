@@ -55,10 +55,8 @@ public class GestorUsuarios implements IGestorUsuarios {
 
     Comparator<Usuario> apellComp =
         (u1, u2) -> u1.verApellido().compareToIgnoreCase(u2.verApellido());
-    Collections.sort(resultado, apellComp);
-
     Comparator<Usuario> nombComp = (u1, u2) -> u1.verNombre().compareToIgnoreCase(u2.verNombre());
-    Collections.sort(resultado, nombComp);
+    Collections.sort(resultado, apellComp.thenComparing(nombComp));
 
     return resultado;
   }
@@ -74,10 +72,8 @@ public class GestorUsuarios implements IGestorUsuarios {
 
     Comparator<Usuario> apellComp =
         (u1, u2) -> u1.verApellido().compareToIgnoreCase(u2.verApellido());
-    Collections.sort(resultado, apellComp);
-
     Comparator<Usuario> nombComp = (u1, u2) -> u1.verNombre().compareToIgnoreCase(u2.verNombre());
-    Collections.sort(resultado, nombComp);
+    Collections.sort(resultado, apellComp.thenComparing(nombComp));
 
     return resultado;
   }
@@ -160,5 +156,5 @@ public class GestorUsuarios implements IGestorUsuarios {
   }
 
   private static GestorUsuarios gestor;
-  private ArrayList<Usuario> usuarios;
+  private List<Usuario> usuarios;
 }
