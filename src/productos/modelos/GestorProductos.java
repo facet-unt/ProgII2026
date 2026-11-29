@@ -4,6 +4,7 @@
  */
 package productos.modelos;
 
+import interfaces.IGestorPedidos;
 import interfaces.IGestorProductos;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -14,6 +15,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import pedidos.modelos.GestorPedidos;
 
 /**
  *
@@ -22,6 +24,7 @@ import java.util.List;
 public class GestorProductos implements IGestorProductos{
     List<Producto> prods = new ArrayList <>();
     private static GestorProductos gestor;
+    private final IGestorPedidos gdp = GestorPedidos.instanciar();
     private GestorProductos(){
     }
     public static GestorProductos instanciar(){
@@ -132,7 +135,7 @@ public class GestorProductos implements IGestorProductos{
         return prods.contains(producto);
 }
     public List<Producto> verProductosPorCategoria(Categoria categoria){
-        System.out.println(gestor.leerProductostxt());
+        gestor.leerProductostxt();
         List<Producto> encontrados = new ArrayList<>();
         for(Producto p: prods){
             if(p.verCategoria().equals(categoria.toString()) ){
@@ -166,15 +169,17 @@ public class GestorProductos implements IGestorProductos{
     
     public String borrarProducto(Producto producto)
     {
-        System.out.println(gestor.leerProductostxt()); 
-        if(prods.contains(producto))
+        if(producto == null || !(prods.contains(producto)))
         {
-            prods.remove(producto);
-            System.out.println(guardarProductos());
-            return EXITO;
+            return PRODUCTO_INEXISTENTE;
         }
+        else if(this.gdp.hayPedidosConEsteProducto(producto))
+        {
+            return "No se puede borrar porque este producto esta en un pedido";
+        }
+        prods.remove(producto);
         System.out.println(guardarProductos());
-        return PRODUCTO_INEXISTENTE;
+        return EXITO;
     }
     
     public String guardarProductos()
