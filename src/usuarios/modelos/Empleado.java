@@ -13,11 +13,16 @@ import pedidos.modelos.Pedido;
  * @author Peralta
  */
 public class Empleado extends Usuario {
+    //====================================================================================
+    //                           Constructor Empleado
+    //==================================================================================== 
 
     public Empleado(String correo, String clave, String apellido, String nombre) {
         super(correo, clave, apellido, nombre);
     }
-
+    //====================================================================================
+    //                            Metodos de Empleado
+    //==================================================================================== 
     @Override
     public List<Pedido> verPedidos() {
         return GestorPedidos.instanciar().verPedidos();

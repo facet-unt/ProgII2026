@@ -18,14 +18,18 @@ public abstract class Usuario {
     private String clave;
     private String apellido;
     private String nombre;
-
+    //====================================================================================
+    //                            Constructor Usuario
+    //==================================================================================== 
     public Usuario(String correo, String clave, String apellido, String nombre) {
         this.correo = correo;
         this.clave = clave;
         this.apellido = apellido;
         this.nombre = nombre;
     }
-
+    //====================================================================================
+    //                            Getters y setters
+    //==================================================================================== 
     public String verApellido() {
         return apellido;
     }
@@ -57,7 +61,9 @@ public abstract class Usuario {
     public void asignarClave(String clave) {
         this.clave = clave;
     }
-
+    //====================================================================================
+    //                            Metodos de Usuario
+    //==================================================================================== 
     public void mostrar(){
         System.out.println("Usuario: " + apellido + ", " + nombre);
         System.out.println("Correo: " + correo);
@@ -65,6 +71,9 @@ public abstract class Usuario {
     }
     public abstract List<Pedido> verPedidos();
     
+    //====================================================================================
+    //                            Equals y HashCode
+    //==================================================================================== 
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;

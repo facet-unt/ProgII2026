@@ -14,7 +14,7 @@ public enum Estado {
         return descripcion;
     }
     //====================================
-    //      Constructores de Estado
+    //      Constructor de Estado
     //====================================
     
     Estado(String descripcion){

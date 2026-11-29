@@ -27,7 +27,7 @@ public interface IGestorUsuarios {
     public static final String ERROR_BORRAR = "No se puede borrar el usuario porque tiene pedidos asociados";
     public static final String VALIDACION_EXITO = "Los datos del usuario son correctos";
     
-    
+    //Metodos
     public String crearUsuario(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida);
     public List<Usuario> verUsuarios();
     public List<Usuario> buscarUsuarios(String apellido);

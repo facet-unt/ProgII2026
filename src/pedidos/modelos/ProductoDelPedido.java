@@ -24,6 +24,9 @@ public class ProductoDelPedido {
         this.producto = producto;
         this.cantidad = cantidad;
     }
+    //====================================================================================
+    //      Getters Y Setters
+    //====================================================================================    
 
     public Producto verProducto() {
         return producto;
@@ -56,7 +59,9 @@ public class ProductoDelPedido {
         this.producto = producto;
     }
 
-
+    //====================================================================================
+    //                      Metodo mostrar
+    //====================================================================================
     public void mostrar() {
         if (producto != null) {
             String desc = (producto.verDescripcion() != null) ? producto.verDescripcion() : "-";
@@ -67,7 +72,9 @@ public class ProductoDelPedido {
         }
         
     }
-
+    //====================================================================================
+    //                          Equals y hashCode
+    //====================================================================================
     @Override
     public int hashCode() {
         int hash = 3;
@@ -89,7 +96,9 @@ public class ProductoDelPedido {
         return Objects.equals(this.producto, other.producto);
     }
 
-
+    //====================================================================================
+    //                                  ToString
+    //====================================================================================
     @Override
     public String toString() {
         if (producto != null) {

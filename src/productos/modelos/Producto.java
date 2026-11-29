@@ -11,10 +11,22 @@ public class Producto implements Comparable<Producto>{
     private Estado estado;
     private float precio;
     
+    //====================================================================================
+    //                            Constructor Producto
+    //====================================================================================    
+        public Producto(int codigo, String descripcion,Categoria categoria, Estado estado, float precio) {
+        this.codigo = codigo;
+        this.descripcion = descripcion;
+        this.categoria = categoria;
+        this.estado = estado;
+        this.precio = precio;
+    }
+
     
-    //====================================
-    //      Métodos de Producto
-    //====================================
+    
+    //====================================================================================
+    //                            Getters Y Setters
+    //====================================================================================
 
     public int verCodigo() {
         return codigo;
@@ -59,7 +71,27 @@ public class Producto implements Comparable<Producto>{
     public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
     }
+   
 
+    
+    public void asignarPrecio(float precio) {
+        this.precio = precio;
+    }
+    //====================================================================================
+    //                            Metodo mostrar
+    //====================================================================================       
+    
+    public void mostrar() {        
+        System.out.println("Producto " + codigo + " " + (this.descripcion != null ? this.descripcion : "-"));
+        System.out.print("Categoria: " + (this.categoria != null ? this.categoria :"-"));
+        System.out.print("  Estado: " + (this.estado != null ? this.estado : "-"));
+        System.out.print("  Precio: " + this.precio);
+        System.out.println("\n");
+    }
+
+    //====================================================================================
+    //                            Equals y hashCode
+    //====================================================================================     
     @Override
     public int hashCode() {
         int hash = 7;
@@ -81,31 +113,9 @@ public class Producto implements Comparable<Producto>{
         final Producto other = (Producto) obj;
         return this.codigo == other.codigo;
     }
-
-    
-
-    public void asignarPrecio(float precio) {
-        this.precio = precio;
-    }
-
-    public Producto(int codigo, String descripcion,Categoria categoria, Estado estado, float precio) {
-        this.codigo = codigo;
-        this.descripcion = descripcion;
-        this.categoria = categoria;
-        this.estado = estado;
-        this.precio = precio;
-    }
-    
-    
-    
-    public void mostrar() {        
-        System.out.println("Producto " + codigo + " " + (this.descripcion != null ? this.descripcion : "-"));
-        System.out.print("Categoria: " + (this.categoria != null ? this.categoria :"-"));
-        System.out.print("  Estado: " + (this.estado != null ? this.estado : "-"));
-        System.out.print("  Precio: " + this.precio);
-        System.out.println("\n");
-    }
-    
+    //====================================================================================
+    //                            ToString
+    //====================================================================================     
     @Override
     public String toString(){
         return  "[1]" + descripcion + "\t" +     precio;

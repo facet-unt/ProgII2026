@@ -15,12 +15,18 @@ import pedidos.modelos.Pedido;
  */
 public class Cliente extends Usuario {
     private List<Pedido> pedidos;
-
+    
+    //====================================================================================
+    //                            Constructor Cliente
+    //==================================================================================== 
     public Cliente(String correo, String clave, String apellido, String nombre) {
         super(correo, clave, apellido, nombre);
         this.pedidos = new ArrayList<>();
     }
-
+    
+    //====================================================================================
+    //                            Metodos Cliente
+    //==================================================================================== 
     public void agregarPedido(Pedido pedido) {
         if (pedido == null) return;
         if (this.pedidos.contains(pedido)) {

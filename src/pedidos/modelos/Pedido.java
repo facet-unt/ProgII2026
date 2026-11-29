@@ -37,7 +37,9 @@ public class Pedido {
                 
     }
     
-
+    //====================================================================================
+    //      Getters Y Setters
+    //====================================================================================
     public List<ProductoDelPedido> verProductosDelPedido() {
         return productosDelPedido;
     }
@@ -91,7 +93,9 @@ public class Pedido {
         this.numero = numero;
         this.fechaYHora = fechaYHora;
     }
-
+    //====================================================================================
+    //                              Método mostrar
+    //====================================================================================
     public void mostrar(){
         DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         DateTimeFormatter formatoHora = DateTimeFormatter.ofPattern("HH:mm");
@@ -126,6 +130,9 @@ public class Pedido {
         
     }
 
+    //====================================================================================
+    //                              Equals y hashCode
+    //====================================================================================
     @Override
     public int hashCode() {
         int hash = 5;
