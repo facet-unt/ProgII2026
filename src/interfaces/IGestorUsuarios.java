@@ -8,7 +8,7 @@ package interfaces;
  *
  * @author luciano
  */
-import java.util.List;
+
 import java.util.List;
 import usuarios.modelos.Perfil;
 import usuarios.modelos.Usuario;

@@ -109,12 +109,15 @@ public class Producto implements Comparable<Producto> {
      * @param categoria the categoria to asignar
      */
     public void asignarCategoria(String categoria){
-        switch(categoria.toLowerCase()){
-           case "Entrada" -> this.categoria=Categoria.ENTRADA;
-           case "Plato principal" -> this.categoria=Categoria.PLATO_PRINCIPAL;
-           case "Postre" -> this.categoria=Categoria.POSTRE;
-           default -> this.categoria = Categoria.ENTRADA;
+        if (categoria != null) {
+            for (Categoria c : Categoria.values()) {
+                if (c.name().equalsIgnoreCase(categoria.trim())) {
+                    this.categoria = c;
+                    return;
+                }
+            }
         }
+        this.categoria = Categoria.ENTRADA;
     }
 
     /**
@@ -128,11 +131,15 @@ public class Producto implements Comparable<Producto> {
      * @param estado the estado to asignar
      */
     public void asignarEstado(String estado) {
-        switch (estado.toLowerCase()){
-            case "Disponible" -> this.estado=Estado.DISPONIBLE;
-            case "No disponible" -> this.estado=Estado.NO_DISPONIBLE;
-            default -> this.estado=Estado.NO_DISPONIBLE;
+        if (estado != null) {
+            for (Estado e : Estado.values()) {
+                if (e.name().equalsIgnoreCase(estado.trim())) {
+                    this.estado = e;
+                    return;
+                }
+            }
         }
+        this.estado = Estado.NO_DISPONIBLE;
     }
 
     /**
