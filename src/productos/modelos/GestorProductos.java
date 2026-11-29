@@ -22,92 +22,111 @@ import java.util.Comparator;
  *
  * @author ramayo
  */
-public class GestorProductos implements IGestorProductos{
-    private String validacion;
+public class GestorProductos implements IGestorProductos {
+    private static final String NOMBRE_ARCHIVO = "Lista de productos.txt";
+    private static final String SEPARADOR = ";";
+
+    private final File archivo = new File(NOMBRE_ARCHIVO);
     private List<Producto> lista = new ArrayList<>();
-    File L = new File("Lista de productos.txt");
-    private String respuestaArchivo=leerArchivo();
-    
+    private String validacion;
+    private String respuestaArchivo;
+
     //<editor-fold defaultstate="collapsed" desc="Patrón Singleton">
     private static GestorProductos gestor;
+
     private GestorProductos() {
+        this.respuestaArchivo = leerArchivo();
     }
-    
+
     public static GestorProductos instanciar() {
-        if (gestor == null)
-        gestor = new GestorProductos();
+        if (gestor == null) {
+            gestor = new GestorProductos();
+        }
         return gestor;
     }
     //</editor-fold>
     
     //Verifica que los datos ingresados sean válidos según enunciado
-    public String validarProducto(int codigo, String descripcion, float precio, Categoria categoria, Estado estado){
-        if(codigo<=0){
+    private String validarProducto(int codigo, String descripcion, float precio, Categoria categoria, Estado estado){
+        if(codigo <= 0){
             return ERROR_CODIGO;
         }
         if(descripcion == null || descripcion.trim().isEmpty()){
             return ERROR_DESCRIPCION;
         }
-        if(precio<=0){
+        if(precio <= 0){
             return ERROR_PRECIO;
         }
         if(categoria == null){
             return ERROR_CATEGORIA;
         }
-        if(estado==null){
+        if(estado == null){
             return ERROR_ESTADO;
         }
         return VALIDACION_EXITO;
     }
     
-    private String crearArchivo(){
-        try{
-            if(!(L.exists())){
-                if(!(L.createNewFile()))
+    private String crearArchivo() {
+        try {
+            if (!(archivo.exists())) {
+                if (!(archivo.createNewFile())) {
                     return CREACION_ERROR;
-                else return CREACION_OK;
+                } else {
+                    return CREACION_OK;
+                }
+            } else {
+                return CREACION_OK;
             }
-            else return CREACION_OK;
+        } catch (IOException crearArchivo) {
+            return CREACION_ERROR;
         }
-        catch(IOException crearArchivo){return CREACION_ERROR;}
     }
-    
-    private String modificarArchivo(){
-        if(crearArchivo().equals(CREACION_OK)){
-            try(BufferedWriter bw=new BufferedWriter(new FileWriter(L))){
-                    for(Producto p:lista){
-                        bw.write(p.verCodigo()+";"+p.verDescripcion()+";"+p.verCategoria()+";"+p.verEstado()+";"+p.verPrecio()+"\n");
-                    }
-                    return ESCRITURA_OK;
+
+    private String modificarArchivo() {
+        if (crearArchivo().equals(CREACION_OK)) {
+            try (BufferedWriter bw = new BufferedWriter(new FileWriter(archivo))) {
+                for (Producto p : lista) {
+                    bw.write(p.verCodigo() + SEPARADOR
+                            + p.verDescripcion() + SEPARADOR
+                            + p.verCategoria().name() + SEPARADOR
+                            + p.verEstado().name() + SEPARADOR
+                            + p.verPrecio());
+                    bw.newLine();
+                }
+                return ESCRITURA_OK;
+            } catch (IOException modificarArchivo) {
+                return ESCRITURA_ERROR;
             }
-            catch(IOException modificarArchivo){return ESCRITURA_ERROR;}
+        } else {
+            return CREACION_ERROR;
         }
-        else return CREACION_ERROR;
     }
-    
-    private String leerArchivo(){
-        if(crearArchivo().equals(CREACION_OK)){
-            List<Producto> listaLeidos=new ArrayList<>();
-            try(BufferedReader br=new BufferedReader(new FileReader(L))){
+
+    private String leerArchivo() {
+        if (crearArchivo().equals(CREACION_OK)) {
+            List<Producto> listaLeidos = new ArrayList<>();
+            try (BufferedReader br = new BufferedReader(new FileReader(archivo))) {
                 String linea;
-                while((linea=br.readLine())!=null){
-                    String[] dato=linea.split(";");
-                    int codigo=Integer.valueOf(dato[0]);
+                while ((linea = br.readLine()) != null) {
+                    String[] dato = linea.split(SEPARADOR);
+                    int codigo = Integer.valueOf(dato[0]);
                     String descripcion = dato[1];
-                    Categoria categoria=Categoria.valueOf(dato[2]);
-                    Estado estado=Estado.valueOf(dato[3]);
-                    float precio=Float.valueOf(dato[4]);
-                    
-                    Producto p=new Producto(codigo,descripcion,precio,categoria,estado);
+                    Categoria categoria = Categoria.valueOf(dato[2]);
+                    Estado estado = Estado.valueOf(dato[3]);
+                    float precio = Float.valueOf(dato[4]);
+
+                    Producto p = new Producto(codigo, descripcion, precio, categoria, estado);
                     listaLeidos.add(p);
                 }
-                lista.clear();             
-                lista.addAll(listaLeidos); //Para evitar que tenga productos ya colocados en una iretación anterior
+                lista.clear();
+                lista.addAll(listaLeidos);
                 return LECTURA_OK;
+            } catch (IOException | IllegalArgumentException leerArchivo) {
+                return LECTURA_ERROR;
             }
-            catch(IOException leerArchivo){return LECTURA_ERROR;}
+        } else {
+            return CREACION_ERROR;
         }
-        else return CREACION_ERROR;
     }
     
     private final Comparator<Producto> compCategoriaDescripcion = new Comparator<Producto>(){
