@@ -2,6 +2,9 @@ package usuarios.modelos;
 
 import interfaces.IGestorUsuarios;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 
 public class GestorUsuarios implements IGestorUsuarios {
   private GestorUsuarios() {
@@ -46,18 +49,35 @@ public class GestorUsuarios implements IGestorUsuarios {
     return EXITO;
   }
 
-  public ArrayList<Usuario> verUsuarios() {
-    return this.usuarios;
+  public List<Usuario> verUsuarios() {
+    List<Usuario> resultado = new ArrayList<>();
+    resultado.addAll(this.usuarios);
+
+    Comparator<Usuario> apellComp =
+        (u1, u2) -> u1.verApellido().compareToIgnoreCase(u2.verApellido());
+    Collections.sort(resultado, apellComp);
+
+    Comparator<Usuario> nombComp = (u1, u2) -> u1.verNombre().compareToIgnoreCase(u2.verNombre());
+    Collections.sort(resultado, nombComp);
+
+    return resultado;
   }
 
-  public ArrayList<Usuario> buscarUsuarios(String apellido) {
-    ArrayList<Usuario> resultado = new ArrayList<>();
+  public List<Usuario> buscarUsuarios(String apellido) {
+    List<Usuario> resultado = new ArrayList<>();
 
     for (Usuario u : this.usuarios) {
       if (u.verApellido().toLowerCase().equals(apellido.toLowerCase())) {
         resultado.add(u);
       }
     }
+
+    Comparator<Usuario> apellComp =
+        (u1, u2) -> u1.verApellido().compareToIgnoreCase(u2.verApellido());
+    Collections.sort(resultado, apellComp);
+
+    Comparator<Usuario> nombComp = (u1, u2) -> u1.verNombre().compareToIgnoreCase(u2.verNombre());
+    Collections.sort(resultado, nombComp);
 
     return resultado;
   }

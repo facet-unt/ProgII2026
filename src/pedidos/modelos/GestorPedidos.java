@@ -5,6 +5,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import productos.modelos.Producto;
@@ -61,8 +63,14 @@ public class GestorPedidos implements IGestorPedidos {
     return ERROR_ESTADO;
   }
 
-  public ArrayList<Pedido> verPedidos() {
-    return this.pedidos;
+  public List<Pedido> verPedidos() {
+    List<Pedido> resultado = new ArrayList<>();
+    resultado.addAll(this.pedidos);
+
+    Comparator<Pedido> numComp = (p1, p2) -> p1.verNumero() - p2.verNumero();
+    Collections.sort(resultado, numComp);
+
+    return resultado;
   }
 
   public boolean hayPedidosConEsteCliente(Cliente cliente) {

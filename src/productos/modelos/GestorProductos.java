@@ -2,6 +2,9 @@ package productos.modelos;
 
 import interfaces.IGestorProductos;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Objects;
 import pedidos.modelos.GestorPedidos;
 
@@ -54,20 +57,37 @@ public class GestorProductos implements IGestorProductos {
     return EXITO;
   }
 
-  public ArrayList<Producto> menu() {
-    return this.productos;
+  public List<Producto> menu() {
+    List<Producto> resultado = new ArrayList<>();
+    resultado.addAll(this.productos);
+
+    Comparator<Producto> catComp = (p1, p2) -> p1.verCategoria().compareTo(p2.verCategoria());
+    Collections.sort(resultado, catComp);
+
+    Comparator<Producto> descComp =
+        (p1, p2) -> p1.verDescripcion().compareToIgnoreCase(p2.verDescripcion());
+    Collections.sort(resultado, descComp);
+
+    return resultado;
   }
 
   // Devuelve un arrayList con los productos que encajen con la descripcion dada.
   // Devuelve un arrayList vacio si no encuentra nada
-  public ArrayList<Producto> buscarProductos(String descripcion) {
-    ArrayList<Producto> resultado = new ArrayList<>();
+  public List<Producto> buscarProductos(String descripcion) {
+    List<Producto> resultado = new ArrayList<>();
 
     for (Producto p : this.productos) {
       if (p.verDescripcion().toLowerCase().contains(descripcion.toLowerCase())) {
         resultado.add(p);
       }
     }
+
+    Comparator<Producto> catComp = (p1, p2) -> p1.verCategoria().compareTo(p2.verCategoria());
+    Collections.sort(resultado, catComp);
+
+    Comparator<Producto> descComp =
+        (p1, p2) -> p1.verDescripcion().compareToIgnoreCase(p2.verDescripcion());
+    Collections.sort(resultado, descComp);
 
     return resultado;
   }
@@ -82,13 +102,19 @@ public class GestorProductos implements IGestorProductos {
     return resultado;
   }
 
-  public ArrayList<Producto> verProductosPorCategoria(Categoria categoria) {
-    ArrayList<Producto> resultado = new ArrayList<>();
+  public List<Producto> verProductosPorCategoria(Categoria categoria) {
+    List<Producto> resultado = new ArrayList<>();
+
     for (Producto p : productos) {
       if (p.verCategoria().equals(categoria)) {
         resultado.add(p);
       }
     }
+
+    Comparator<Producto> descComp =
+        (p1, p2) -> p1.verDescripcion().compareToIgnoreCase(p2.verDescripcion());
+    Collections.sort(resultado, descComp);
+
     return resultado;
   }
 
