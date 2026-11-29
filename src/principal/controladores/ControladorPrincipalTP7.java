@@ -40,6 +40,7 @@ public class ControladorPrincipalTP7 {
         System.out.println(gp.crearProducto(6, "Pizza6", 4.0f, Categoria.PLATO_PRINCIPAL, Estado.DISPONIBLE));
         //</editor-fold>
         
+        
         //<editor-fold defaultstate="collapsed" desc="Listado ordenado por categoría y descripción">
         List<Producto> productos = gp.menu();
 //        for(Producto p : productos)

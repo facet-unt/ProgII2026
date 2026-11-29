@@ -25,6 +25,7 @@ public interface IGestorProductos {
     public static final String PRODUCTO_INEXISTENTE = "No existe el producto especificado";
     //Constantes para creacion de Productos
     public static final String ARCHIVO = "Productos.txt";
+    public static final String SEPARADOR = ";";
     public static final String LECTURA_ERROR = "Error al leer los productos";
     public static final String CREACION_ERROR ="Error al crear el archivo de productos";
     public static final String LECTURA_OK = "Se pudieron leer los productos";
