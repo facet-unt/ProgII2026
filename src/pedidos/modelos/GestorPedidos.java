@@ -112,6 +112,7 @@ public class GestorPedidos implements IGestorPedidos
         return false;
     }
     
+    @Override
     public boolean hayPedidosConEsteProducto(Producto producto)
     {
         for (Pedido p : pedidos) 
@@ -124,11 +125,13 @@ public class GestorPedidos implements IGestorPedidos
         return false;
     }
     
+    @Override
     public boolean existeEstePedido(Pedido pedido)
     {
         return pedidos.contains(pedido);
     }
     
+    @Override
     public Pedido obtenerPedido(Integer numero)
     {
         for (Pedido p : pedidos) 
@@ -141,6 +144,7 @@ public class GestorPedidos implements IGestorPedidos
         return null;
     }
     
+    @Override
     public String cancelarPedido(Pedido pedido)
     {
         if (pedidos.contains(pedido)) 
