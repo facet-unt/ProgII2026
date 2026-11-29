@@ -51,6 +51,7 @@ public class GestorProductos implements IGestorProductos{
     }
     public String crearProducto(int codigo, String descripcion,
     float precio, Categoria categoria, Estado estado){
+        System.out.println(gestor.leerProductostxt());
         String proceso = verificarDatos(codigo, descripcion, precio, categoria, estado);
         if (proceso.equals(EXITO)){
             Producto p = new Producto(codigo, descripcion,categoria, estado, precio);
@@ -66,6 +67,7 @@ public class GestorProductos implements IGestorProductos{
     public String modificarProducto(Producto productoAModificar,
     int codigo, String descripcion, float precio, Categoria
     categoria, Estado estado){
+        gestor.leerProductostxt();
         String proceso = verificarDatos(codigo, descripcion, precio, categoria, estado);
         if (!prods.contains(productoAModificar)){
             return PRODUCTO_INEXISTENTE;
@@ -75,6 +77,7 @@ public class GestorProductos implements IGestorProductos{
         Producto p = new Producto (codigo, descripcion,categoria, estado, precio);
         prods.set(posicion, p);
         proceso = VALIDACION_EXITO;
+        System.out.println(guardarProductos());
     }
         
         return proceso;
@@ -82,6 +85,7 @@ public class GestorProductos implements IGestorProductos{
     
     public List<Producto> menu()
     {
+        gestor.leerProductostxt();
         List<Producto> ordenado = new ArrayList <>();
         System.out.println("Ordenados por desc.");
         Comparator<Producto> CatYDescComp = new Comparator<Producto>(){
@@ -97,12 +101,13 @@ public class GestorProductos implements IGestorProductos{
         };
         ordenado.addAll(prods);
         ordenado.sort(CatYDescComp);
+        
         return ordenado;
     }
     
     public List<Producto> buscarProductos(String descripcion) {
     List<Producto> encontrados = new ArrayList<>();
-
+    gestor.leerProductostxt();
     for (Producto p : prods) {
         if (p.verDescripcion().contains(descripcion)) {
             encontrados.add(p);
@@ -114,7 +119,6 @@ public class GestorProductos implements IGestorProductos{
         if (comparacion == 0) {
             return p1.verDescripcion().compareTo(p2.verDescripcion());
         }
-        
         return comparacion;
     };
 
@@ -124,10 +128,11 @@ public class GestorProductos implements IGestorProductos{
 }
     
     public boolean existeEsteProducto(Producto producto){
+        gestor.leerProductostxt();
         return prods.contains(producto);
 }
-    public List<Producto> verProductosPorCategoria(Categoria
-    categoria){
+    public List<Producto> verProductosPorCategoria(Categoria categoria){
+        System.out.println(gestor.leerProductostxt());
         List<Producto> encontrados = new ArrayList<>();
         for(Producto p: prods){
             if(p.verCategoria().equals(categoria.toString()) ){
@@ -144,14 +149,15 @@ public class GestorProductos implements IGestorProductos{
         
         return comparacion;
     };
-
-    encontrados.sort(CatYDescComp);
+        encontrados.sort(CatYDescComp);
         return encontrados;
     }
     
     public Producto obtenerProducto(Integer codigo){
+        gestor.leerProductostxt(); 
         for(Producto p: prods){
             if(p.verCodigo() == codigo){
+                System.out.println(guardarProductos());
                 return p;
             }
         }
@@ -160,11 +166,14 @@ public class GestorProductos implements IGestorProductos{
     
     public String borrarProducto(Producto producto)
     {
+        System.out.println(gestor.leerProductostxt()); 
         if(prods.contains(producto))
         {
             prods.remove(producto);
+            System.out.println(guardarProductos());
             return EXITO;
         }
+        System.out.println(guardarProductos());
         return PRODUCTO_INEXISTENTE;
     }
     
@@ -203,8 +212,8 @@ public class GestorProductos implements IGestorProductos{
                     int codigo = Integer.parseInt(Prod[0]);
                     String descripcion = Prod[1];
                     float precio = Float.parseFloat(Prod[2]);
-                    Categoria categoria = Categoria.valueOf(Prod[3].toUpperCase());
-                    Estado estado = Estado.valueOf(Prod[4].toUpperCase());
+                    Categoria categoria = Categoria.valueOf(Prod[3]);
+                    Estado estado = Estado.valueOf(Prod[4]);
                     Producto pAux = new Producto(codigo, descripcion, categoria, estado, precio);
                     if(!(prods.contains(pAux)))
                     {

@@ -9,7 +9,7 @@ package productos.modelos;
  * @author foxeen
  */
 public enum Estado {
-    DISPONIBLE("disponible"),NO_DISPONIBLE("no disponible");
+    DISPONIBLE("DISPONIBLE"),NO_DISPONIBLE("NO_DISPONIBLE");
     
     private final String descripcion;
     
