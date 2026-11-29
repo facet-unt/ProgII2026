@@ -58,6 +58,8 @@ public class GestorProductos implements IGestorProductos{
             }
             prods.add(p);
             }
+        String archivo = cargarProductos();
+        archivo = guardarProductos();
         return proceso;
         }
     
@@ -172,7 +174,7 @@ public class GestorProductos implements IGestorProductos{
         try(BufferedWriter bw = new BufferedWriter(new FileWriter(f))){
             for (Producto p : prods) 
             {
-                String cadena = p.verCodigo() + ";" + p.verDescripcion() + ";" + p.verPrecio() + ";" + p.verCategoria() + ";" + p.verEstado();
+                String cadena = p.verCodigo() + SEPARADOR + p.verDescripcion() + SEPARADOR + p.verPrecio() + SEPARADOR + p.verCategoria() + SEPARADOR + p.verEstado();
                 bw.write(cadena);
                 bw.newLine();
             }
@@ -196,12 +198,16 @@ public class GestorProductos implements IGestorProductos{
                 String linea;
                 while((linea = br.readLine()) != null)
                 {
-                    String Prod[] = linea.split(";");
+                    String Prod[] = linea.split(SEPARADOR);
                     int codigo = Integer.parseInt(Prod[0]);
                     String descripcion = Prod[1];
                     float precio = Float.parseFloat(Prod[2]);
                     Categoria categoria = Categoria.valueOf(Prod[3]);
                     Estado estado = Estado.valueOf(Prod[4]);
+                    Producto pAux = new Producto(codigo, descripcion, categoria, estado, precio);
+                    if(!(prods.contains(pAux))){
+                        prods.add(pAux);
+                    }
                 }
             }
             catch(IOException e)
@@ -212,9 +218,18 @@ public class GestorProductos implements IGestorProductos{
         }
         else
         {
-            File dir = new File(ARCHIVO);
-            dir.mkdir();
+            try{
+                File dir = new File("./src/media");
+                if (!dir.exists()) {
+                    dir.mkdir();
+                }
+                f.createNewFile();
+                System.out.println(CREACION_OK);
+            } catch (IOException ex) {
+                System.out.println(CREACION_ERROR);
+            }
             
         }
+        return LECTURA_OK;
     }
 }
