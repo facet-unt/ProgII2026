@@ -27,6 +27,7 @@ public class GestorProductos implements IGestorProductos{
     public static GestorProductos instanciar(){
         if(gestor == null){
             gestor = new GestorProductos();
+            System.out.println(gestor.leerProductostxt());
         }
         return gestor;
     }
@@ -57,9 +58,8 @@ public class GestorProductos implements IGestorProductos{
                 return PRODUCTOS_DUPLICADOS;
             }
             prods.add(p);
+            System.out.println(guardarProductos());
             }
-        String archivo = cargarProductos();
-        archivo = guardarProductos();
         return proceso;
         }
     
@@ -76,6 +76,7 @@ public class GestorProductos implements IGestorProductos{
         prods.set(posicion, p);
         proceso = VALIDACION_EXITO;
     }
+        
         return proceso;
     }  
     
@@ -187,7 +188,7 @@ public class GestorProductos implements IGestorProductos{
         }
     }
     
-    public String cargarProductos()
+    public String leerProductostxt()
     {
         File f = new File(ARCHIVO);
         
@@ -202,13 +203,15 @@ public class GestorProductos implements IGestorProductos{
                     int codigo = Integer.parseInt(Prod[0]);
                     String descripcion = Prod[1];
                     float precio = Float.parseFloat(Prod[2]);
-                    Categoria categoria = Categoria.valueOf(Prod[3]);
-                    Estado estado = Estado.valueOf(Prod[4]);
+                    Categoria categoria = Categoria.valueOf(Prod[3].toUpperCase());
+                    Estado estado = Estado.valueOf(Prod[4].toUpperCase());
                     Producto pAux = new Producto(codigo, descripcion, categoria, estado, precio);
-                    if(!(prods.contains(pAux))){
+                    if(!(prods.contains(pAux)))
+                    {
                         prods.add(pAux);
                     }
                 }
+                return LECTURA_OK;
             }
             catch(IOException e)
             {
@@ -220,16 +223,19 @@ public class GestorProductos implements IGestorProductos{
         {
             try{
                 File dir = new File("./src/media");
-                if (!dir.exists()) {
+                if (!dir.exists()) 
+                {
                     dir.mkdir();
                 }
                 f.createNewFile();
                 System.out.println(CREACION_OK);
-            } catch (IOException ex) {
+                return CREACION_OK;
+            } 
+            catch (IOException ex) {
                 System.out.println(CREACION_ERROR);
+                return CREACION_ERROR;
             }
-            
         }
-        return LECTURA_OK;
+        
     }
 }

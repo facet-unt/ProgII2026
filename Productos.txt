@@ -1,0 +1,6 @@
+1;Producto1;1.0;ENTRADA;disponible
+2;Pizza2;2.0;PLATO_PRINCIPAL;disponible
+3;Producto3;3.0;POSTRE;disponible
+4;Producto4;4.0;POSTRE;disponible
+5;Producto5;4.0;ENTRADA;disponible
+6;Pizza6;4.0;PLATO_PRINCIPAL;disponible

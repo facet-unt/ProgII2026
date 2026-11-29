@@ -9,7 +9,7 @@ package productos.modelos;
  * @author foxeen
  */
 public enum Categoria {
-    ENTRADA("entrada"),PLATO_PRINCIPAL("plato principal"),POSTRE("postre");
+    ENTRADA("ENTRADA"),PLATO_PRINCIPAL("PLATO_PRINCIPAL"),POSTRE("POSTRE");
     
     private final String descripcion;
     

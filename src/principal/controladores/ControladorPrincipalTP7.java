@@ -1,4 +1,4 @@
-/*
+    /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
@@ -32,19 +32,19 @@ public class ControladorPrincipalTP7 {
         //<editor-fold defaultstate="collapsed" desc="Creación de productos">
         //Ejecutar una única vez y comprobar que se guarden en el archivo los productos
         //Luego comentar todo este bloque para probar las otras secciones
-        System.out.println(gp.crearProducto(1, "Producto1", 1.0f, Categoria.ENTRADA, Estado.DISPONIBLE));
-        System.out.println(gp.crearProducto(2, "Pizza2", 2.0f, Categoria.PLATO_PRINCIPAL, Estado.DISPONIBLE));
-        System.out.println(gp.crearProducto(3, "Producto3", 3.0f, Categoria.POSTRE, Estado.DISPONIBLE));
-        System.out.println(gp.crearProducto(4, "Producto4", 4.0f, Categoria.POSTRE, Estado.DISPONIBLE));
-        System.out.println(gp.crearProducto(5, "Producto5", 4.0f, Categoria.ENTRADA, Estado.DISPONIBLE));
-        System.out.println(gp.crearProducto(6, "Pizza6", 4.0f, Categoria.PLATO_PRINCIPAL, Estado.DISPONIBLE));
-        //</editor-fold>
+//        System.out.println(gp.crearProducto(1, "Producto1", 1.0f, Categoria.ENTRADA, Estado.DISPONIBLE));
+//        System.out.println(gp.crearProducto(2, "Pizza2", 2.0f, Categoria.PLATO_PRINCIPAL, Estado.DISPONIBLE));
+//        System.out.println(gp.crearProducto(3, "Producto3", 3.0f, Categoria.POSTRE, Estado.DISPONIBLE));
+//        System.out.println(gp.crearProducto(4, "Producto4", 4.0f, Categoria.POSTRE, Estado.DISPONIBLE));
+//        System.out.println(gp.crearProducto(5, "Producto5", 4.0f, Categoria.ENTRADA, Estado.DISPONIBLE));
+//        System.out.println(gp.crearProducto(6, "Pizza6", 4.0f, Categoria.PLATO_PRINCIPAL, Estado.DISPONIBLE));
+//        //</editor-fold>
         
         
         //<editor-fold defaultstate="collapsed" desc="Listado ordenado por categoría y descripción">
         List<Producto> productos = gp.menu();
-//        for(Producto p : productos)
-//            p.mostrar();
+        for(Producto p : productos)
+            p.mostrar();
         //</editor-fold>
         
         //<editor-fold defaultstate="collapsed" desc="Listado ordenado alfabéticamente por descripción">
