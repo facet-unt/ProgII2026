@@ -31,10 +31,23 @@ public class GestorProductos implements IGestorProductos {
     private String validacion;
     private String respuestaArchivo;
 
+    // Comparator para ordenar el menú por categoría y luego alfabéticamente por descripción
+    private final Comparator<Producto> compCategoriaDescripcion = new Comparator<Producto>() {
+        @Override
+        public int compare(Producto p1, Producto p2) {
+            int res = p1.verCategoria().compareTo(p2.verCategoria());
+            if (res == 0) {
+                return p1.verDescripcion().compareToIgnoreCase(p2.verDescripcion());
+            }
+            return res;
+        }
+    };
+
     //<editor-fold defaultstate="collapsed" desc="Patrón Singleton">
     private static GestorProductos gestor;
 
     private GestorProductos() {
+        // Carga los productos del archivo en memoria una única vez al instanciar el gestor
         this.respuestaArchivo = leerArchivo();
     }
 
@@ -45,27 +58,168 @@ public class GestorProductos implements IGestorProductos {
         return gestor;
     }
     //</editor-fold>
-    
-    //Verifica que los datos ingresados sean válidos según enunciado
-    private String validarProducto(int codigo, String descripcion, float precio, Categoria categoria, Estado estado){
-        if(codigo <= 0){
+
+    @Override
+    public String crearProducto(int codigo, String descripcion, float precio, Categoria categoria, Estado estado) {
+        validacion = validarProducto(codigo, descripcion, precio, categoria, estado);
+        if (validacion.equals(VALIDACION_EXITO)) {
+            Producto p = new Producto(codigo, descripcion, precio, categoria, estado);
+            if (lista.contains(p)) {
+                return PRODUCTOS_DUPLICADOS;
+            } else {
+                lista.add(p);
+                respuestaArchivo = modificarArchivo();
+                if (respuestaArchivo.equals(ESCRITURA_OK)) {
+                    return EXITO;
+                } else {
+                    // Si falla la escritura en disco, revierte el alta en memoria para mantener sincronización
+                    lista.remove(p);
+                    return respuestaArchivo;
+                }
+            }
+        } else {
+            return validacion;
+        }
+    }
+
+    @Override
+    public String modificarProducto(Producto productoAModificar, int codigo, String descripcion, float precio, Categoria categoria, Estado estado) {
+        if (existeEsteProducto(productoAModificar)) {
+            validacion = validarProducto(productoAModificar.verCodigo(), descripcion, precio, categoria, estado);
+            if (validacion.equals(VALIDACION_EXITO)) {
+                int indice = lista.indexOf(productoAModificar);
+                Producto anterior = lista.get(indice);
+                Producto p = new Producto(productoAModificar.verCodigo(), descripcion, precio, categoria, estado);
+                lista.set(indice, p);
+                respuestaArchivo = modificarArchivo();
+                if (respuestaArchivo.equals(ESCRITURA_OK)) {
+                    return EXITO;
+                } else {
+                    // Si falla el guardado en archivo, restaura el producto original en la lista
+                    lista.set(indice, anterior);
+                    return respuestaArchivo;
+                }
+            } else {
+                return validacion;
+            }
+        } else {
+            return PRODUCTO_INEXISTENTE;
+        }
+    }
+
+    @Override
+    public List<Producto> menu() {
+        // Resuelve la consulta directamente desde la lista en memoria ordenada por categoría y descripción
+        Collections.sort(lista, compCategoriaDescripcion);
+        return lista;
+    }
+
+    @Override
+    public List<Producto> buscarProductos(String descripcion) {
+        List<Producto> productosPorDescripcion = new ArrayList<>();
+        if (descripcion != null && !descripcion.trim().isEmpty()) {
+            String desc = descripcion.toLowerCase();
+            for (Producto p : lista) {
+                String descripcionMinuscula = p.verDescripcion().toLowerCase();
+                if (descripcionMinuscula.contains(desc)) {
+                    productosPorDescripcion.add(p);
+                }
+            }
+            if (productosPorDescripcion.isEmpty()) {
+                System.out.println(PRODUCTO_INEXISTENTE);
+            }
+            Collections.sort(productosPorDescripcion, compCategoriaDescripcion);
+        } else {
+            System.out.println(ERROR_DESCRIPCION);
+        }
+        return productosPorDescripcion;
+    }
+
+    @Override
+    public boolean existeEsteProducto(Producto producto) {
+        if (producto == null) {
+            return false;
+        }
+        return lista.contains(producto);
+    }
+
+    @Override
+    public List<Producto> verProductosPorCategoria(Categoria categoria) {
+        List<Producto> productosPorCategoria = new ArrayList<>();
+        if (categoria != null) {
+            for (Producto p : lista) {
+                if (p.verCategoria() == categoria) {
+                    productosPorCategoria.add(p);
+                }
+            }
+            if (productosPorCategoria.isEmpty()) {
+                System.out.println(PRODUCTO_INEXISTENTE);
+            }
+            // Ordena alfabéticamente por descripción usando el compareTo de Producto
+            Collections.sort(productosPorCategoria);
+        } else {
+            System.out.println(ERROR_CATEGORIA);
+        }
+        return productosPorCategoria;
+    }
+
+    @Override
+    public Producto obtenerProducto(Integer codigo) {
+        if (codigo != null && codigo > 0) {
+            for (Producto p : lista) {
+                if (p.verCodigo() == codigo) {
+                    return p;
+                }
+            }
+        } else {
+            System.out.println(ERROR_CODIGO);
+        }
+        return null;
+    }
+
+    @Override
+    public String borrarProducto(Producto producto) {
+        if (existeEsteProducto(producto)) {
+            IGestorPedidos gp = GestorPedidos.instanciar();
+            // Verifica que el producto no esté en ningún pedido antes de eliminar
+            if (!(gp.hayPedidosConEsteProducto(producto))) {
+                lista.remove(producto);
+                respuestaArchivo = modificarArchivo();
+                if (respuestaArchivo.equals(ESCRITURA_OK)) {
+                    return EXITO;
+                } else {
+                    lista.add(producto);
+                    return respuestaArchivo;
+                }
+            } else {
+                return ERROR_BORRADO;
+            }
+        } else {
+            return PRODUCTO_INEXISTENTE;
+        }
+    }
+
+    // Verifica que los atributos cumplan las reglas del negocio antes de crear o modificar
+    private String validarProducto(int codigo, String descripcion, float precio, Categoria categoria, Estado estado) {
+        if (codigo <= 0) {
             return ERROR_CODIGO;
         }
-        if(descripcion == null || descripcion.trim().isEmpty()){
+        if (descripcion == null || descripcion.trim().isEmpty()) {
             return ERROR_DESCRIPCION;
         }
-        if(precio <= 0){
+        if (precio <= 0) {
             return ERROR_PRECIO;
         }
-        if(categoria == null){
+        if (categoria == null) {
             return ERROR_CATEGORIA;
         }
-        if(estado == null){
+        if (estado == null) {
             return ERROR_ESTADO;
         }
         return VALIDACION_EXITO;
     }
-    
+
+    // Crea el archivo físico en disco si todavía no existe
     private String crearArchivo() {
         try {
             if (!(archivo.exists())) {
@@ -82,10 +236,12 @@ public class GestorProductos implements IGestorProductos {
         }
     }
 
+    // Sobrescribe el archivo con toda la lista actual usando buffer y cierre automático de stream
     private String modificarArchivo() {
         if (crearArchivo().equals(CREACION_OK)) {
             try (BufferedWriter bw = new BufferedWriter(new FileWriter(archivo))) {
                 for (Producto p : lista) {
+                    // Se usa .name() en los enums para guardar el identificador exacto (ej. PLATO_PRINCIPAL)
                     bw.write(p.verCodigo() + SEPARADOR
                             + p.verDescripcion() + SEPARADOR
                             + p.verCategoria().name() + SEPARADOR
@@ -102,12 +258,14 @@ public class GestorProductos implements IGestorProductos {
         }
     }
 
+    // Lee el archivo línea por línea con buffer y reconstruye los objetos Producto en memoria
     private String leerArchivo() {
         if (crearArchivo().equals(CREACION_OK)) {
             List<Producto> listaLeidos = new ArrayList<>();
             try (BufferedReader br = new BufferedReader(new FileReader(archivo))) {
                 String linea;
                 while ((linea = br.readLine()) != null) {
+                    // Separa los campos de la línea usando el delimitador definido
                     String[] dato = linea.split(SEPARADOR);
                     int codigo = Integer.valueOf(dato[0]);
                     String descripcion = dato[1];
@@ -122,189 +280,11 @@ public class GestorProductos implements IGestorProductos {
                 lista.addAll(listaLeidos);
                 return LECTURA_OK;
             } catch (IOException | IllegalArgumentException leerArchivo) {
+                // Captura tanto errores de lectura de disco como líneas con formato inválido
                 return LECTURA_ERROR;
             }
         } else {
             return CREACION_ERROR;
         }
     }
-    
-    private final Comparator<Producto> compCategoriaDescripcion = new Comparator<Producto>(){
-        @Override
-        public int compare(Producto p1, Producto p2) {
-            int res = p1.verCategoria().compareTo(p2.verCategoria());
-            if (res == 0) {
-                return p1.verDescripcion().compareToIgnoreCase(p2.verDescripcion());
-            }
-            return res;
-        }
-    };
-    
-//Crea un nuevo producto, devolviendo una cadena con el resultado de la operación 
-    @Override
-    public String crearProducto(int codigo, String descripcion, float precio, Categoria categoria, Estado estado){
-        validacion=validarProducto(codigo, descripcion, precio, categoria, estado);
-        if (validacion.equals(VALIDACION_EXITO)){
-            respuestaArchivo=leerArchivo();
-            if(respuestaArchivo.equals(LECTURA_OK)){
-                Producto p = new Producto(codigo, descripcion, precio, categoria, estado);
-                if(lista.contains(p)){  
-                    return PRODUCTOS_DUPLICADOS;
-                }
-                else{
-                    lista.add(p);
-                    respuestaArchivo=modificarArchivo();
-                    if(respuestaArchivo.equals(ESCRITURA_OK))
-                        return EXITO;
-                    else return respuestaArchivo;
-                }
-            }
-            else return respuestaArchivo; 
-            }
-        else return validacion;
-    }
-
-    //Modifica un producto, devolviendo una cadena con el resultado de la operación
-    @Override
-    public String modificarProducto(Producto productoAModificar,int codigo, String descripcion, float precio, Categoria categoria, Estado estado){
-        if(existeEsteProducto(productoAModificar)){
-            validacion = validarProducto(productoAModificar.verCodigo(), descripcion, precio, categoria, estado);
-            if(validacion.equals(VALIDACION_EXITO)){
-                respuestaArchivo=leerArchivo();
-                if(respuestaArchivo.equals(LECTURA_OK)){
-                    int indice = lista.indexOf(productoAModificar);
-                    Producto p = new Producto(productoAModificar.verCodigo(), descripcion, precio, categoria, estado);
-                    lista.set(indice, p);
-                    respuestaArchivo=modificarArchivo();
-                    if(respuestaArchivo.equals(ESCRITURA_OK))
-                        return EXITO;
-                    else return respuestaArchivo;
-                }
-                else return respuestaArchivo; 
-            }
-            else return validacion;
-        }
-        else return PRODUCTO_INEXISTENTE;
-    }
-    
-    // Devuelve todos los productos.
-    @Override
-    public List<Producto> menu(){
-        respuestaArchivo=leerArchivo();
-        if(respuestaArchivo.equals(LECTURA_OK)){
-            Collections.sort(lista, compCategoriaDescripcion);
-            return lista;
-        }
-        else{
-            System.out.println(respuestaArchivo);
-            return null;
-        }
-    }
-    
-    //Busca los productos cuya descripción coincida, total o parcialmente, con la especificada
-    @Override
-    public List<Producto> buscarProductos(String descripcion) {
-        List<Producto> productosPorDescripcion = new ArrayList<>();
-            if (descripcion != null && !descripcion.trim().isEmpty()) {
-                respuestaArchivo=leerArchivo();
-                if(respuestaArchivo.equals(LECTURA_OK)){
-                    String desc = descripcion.toLowerCase();
-                    for (Producto p : lista) {
-                        String descripcionMinuscula = p.verDescripcion().toLowerCase();
-                        if (descripcionMinuscula.contains(desc)) {
-                            productosPorDescripcion.add(p);
-                        }
-                    }
-                    if (productosPorDescripcion.isEmpty()) {
-                        System.out.println(PRODUCTO_INEXISTENTE);
-                    }
-                    Collections.sort(productosPorDescripcion, compCategoriaDescripcion);
-                }
-                else System.out.println(respuestaArchivo);
-            } else 
-                System.out.println(ERROR_DESCRIPCION);
-        return productosPorDescripcion;
-    }
-    
-    //Devuelve true si existe el producto especificado, false en caso contrario
-    @Override
-    public boolean existeEsteProducto(Producto producto){
-        respuestaArchivo=leerArchivo();
-        if(respuestaArchivo.equals(LECTURA_OK))
-            return lista.contains(producto);
-        else{
-            System.out.println(respuestaArchivo);
-            return false;
-        }
-        
-    }
-    
-    //Devuelve los productos con la categoría especificada
-    @Override
-    public List<Producto> verProductosPorCategoria(Categoria categoria) {
-    List<Producto> productosPorCategoria = new ArrayList<>();
-    if (categoria != null) {
-        respuestaArchivo=leerArchivo();
-        if(respuestaArchivo.equals(LECTURA_OK)){
-            System.out.println(respuestaArchivo);
-            for (Producto p : lista) {
-                if (p.verCategoria() == categoria) {
-                    productosPorCategoria.add(p);
-                }
-            }
-            if (productosPorCategoria.isEmpty()) {
-                System.out.println(PRODUCTO_INEXISTENTE);
-            }
-            Collections.sort(productosPorCategoria); // usa el compareTo de Producto
-        }
-        else
-            System.out.println(respuestaArchivo);
-    }
-    else 
-        System.out.println(ERROR_CATEGORIA);
-    return productosPorCategoria;
 }
-    
-    //Obtiene el producto con el código especificado. Si no hay un producto con ese código, devuelve null
-    @Override
-    public Producto obtenerProducto(Integer codigo){
-        if(codigo!=null&&codigo>0){
-            respuestaArchivo=leerArchivo();
-            if(respuestaArchivo.equals(LECTURA_OK)){
-                for(Producto p: lista){
-                    if(p.verCodigo() == codigo){
-                        return p;
-                    }
-                }
-            }
-            else System.out.println(respuestaArchivo);
-        }
-        else System.out.println(ERROR_CODIGO);
-        return null;
-    }
-
-    @Override
-    public String borrarProducto(Producto producto) {
-        if(lista.contains(producto)){
-            respuestaArchivo=leerArchivo();
-            if(respuestaArchivo.equals(LECTURA_OK)){
-                IGestorPedidos gp=GestorPedidos.instanciar(); //Busca donde está el pedido al que pertenece el producto
-                if(!(gp.hayPedidosConEsteProducto(producto))){
-                    respuestaArchivo=modificarArchivo();
-                    if(respuestaArchivo.equals(ESCRITURA_OK)){
-                        lista.remove(producto);
-                        return EXITO;
-                    }
-                    else return respuestaArchivo; 
-                }
-                else return ERROR_BORRADO;
-            }
-            return respuestaArchivo;
-        }
-        else return PRODUCTO_INEXISTENTE;
-    }
-    
-    
-}
-//Revisar mejor en qué partes recibe, o modifica la lista del archivo. Se pede seguir utilizando el arrraylist?
-//
