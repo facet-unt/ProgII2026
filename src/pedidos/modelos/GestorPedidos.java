@@ -115,11 +115,13 @@ public class GestorPedidos implements IGestorPedidos
     @Override
     public boolean hayPedidosConEsteProducto(Producto producto)
     {
-        for (Pedido p : pedidos) 
-        {
-            if (p.verProductoDelPedido().contains(producto)) 
-            {
-                return true;
+        if (producto == null){
+            return false;
+        }
+        for (Pedido p : pedidos){
+            for (ProductoDelPedido pdp : p.verProductoDelPedido()){
+                if (producto.equals(pdp.verProducto()))
+                    return true;
             }
         }
         return false;

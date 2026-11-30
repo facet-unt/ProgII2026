@@ -52,6 +52,7 @@ public class GestorProductos implements IGestorProductos{
         }
         return EXITO;
     }
+    
     public String crearProducto(int codigo, String descripcion,
     float precio, Categoria categoria, Estado estado){
         System.out.println(gestor.leerProductostxt());
@@ -134,6 +135,7 @@ public class GestorProductos implements IGestorProductos{
         gestor.leerProductostxt();
         return prods.contains(producto);
 }
+    
     public List<Producto> verProductosPorCategoria(Categoria categoria){
         gestor.leerProductostxt();
         List<Producto> encontrados = new ArrayList<>();
@@ -173,7 +175,7 @@ public class GestorProductos implements IGestorProductos{
         {
             return PRODUCTO_INEXISTENTE;
         }
-        else if(this.gdp.hayPedidosConEsteProducto(producto))
+        if(GestorPedidos.instanciar().hayPedidosConEsteProducto(producto))
         {
             return "No se puede borrar porque este producto esta en un pedido";
         }

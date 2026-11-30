@@ -23,6 +23,7 @@ public interface IGestorProductos {
     public static final String PRODUCTOS_DUPLICADOS = "Ya existe un producto con ese código";
     public static final String VALIDACION_EXITO = "Los datos del producto son correctos";
     public static final String PRODUCTO_INEXISTENTE = "No existe el producto especificado";
+    public static final String ERROR_PRODUCTO_EN_PEDIDO = "No se puede borrar un producto que esta en un pedido";
     //Constantes para creacion de Productos
     public static final String ARCHIVO = "Productos.txt";
     public static final String SEPARADOR = ";";
