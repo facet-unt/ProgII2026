@@ -78,15 +78,15 @@ public class ControladorPrincipalTP7 {
         
         //<editor-fold defaultstate="collapsed" desc="Modificación de productos">
         Producto p1 = gp.obtenerProducto(1);
-        System.out.println("Antes de cambiar los valores");
-        p1.mostrar();
-        System.out.println(gp.modificarProducto(p1, 1, "Producto10", 10.0f, Categoria.PLATO_PRINCIPAL, Estado.NO_DISPONIBLE));
+//        System.out.println("Antes de cambiar los valores");
+//        p1.mostrar();
+//        System.out.println(gp.modificarProducto(p1, 1, "Producto10", 10.0f, Categoria.PLATO_PRINCIPAL, Estado.NO_DISPONIBLE));
         p1 = gp.obtenerProducto(1);
-        System.out.println("Después de cambiar los valores");               
-        p1.mostrar(); //nuevos valores
+//        System.out.println("Después de cambiar los valores");               
+//        p1.mostrar(); //nuevos valores
         
         p1 = gp.obtenerProducto(10);
-        System.out.println(gp.modificarProducto(p1, 1, "Producto10", 10.0f, Categoria.PLATO_PRINCIPAL, Estado.NO_DISPONIBLE));        
+//        System.out.println(gp.modificarProducto(p1, 1, "Producto10", 10.0f, Categoria.PLATO_PRINCIPAL, Estado.NO_DISPONIBLE));        
 
         //</editor-fold>                
         

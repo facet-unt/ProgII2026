@@ -186,6 +186,7 @@ public class GestorProductos implements IGestorProductos {
             return ERROR_ELIMINAR;
         }
         productos.remove(producto);
+        guardarProductosEnArchivo();
         return EXITO;
     }
 
@@ -229,7 +230,7 @@ public class GestorProductos implements IGestorProductos {
             String linea;
             while ((linea = br.readLine()) != null) {
                 String[] datos = linea.split(SEPARADOR);
-
+               
                 int codigo = Integer.parseInt(datos[0]);
                 String descripcion = datos[1];
                 Categoria categoria = Categoria.valueOf(datos[2]);
