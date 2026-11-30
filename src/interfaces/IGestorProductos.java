@@ -25,6 +25,14 @@ public interface IGestorProductos {
     String PRODUCTO_INEXISTENTE = "No existe el producto especificado";
     String ERROR_ELIMINAR = "El producto no se pudo eliminar correctamente";
    
+    String LECTURA_ERROR = "Error al leer los productos";
+    String CREACION_ERROR = "Error al crear el archivo de productos";
+    String LECTURA_OK = "Se pudieron leer los productos";
+    String CREACION_OK = "Se pudo crear el archivo de productos";
+    String ESCRITURA_OK = "Se pudieron guardar los productos";
+    String ESCRITURA_ERROR = "Error al guardar los productos";
+    
+    
     String crearProducto(int codigo, String descripcion, float precio, Categoria categoria,Estado estado);
     String modificarProducto(Producto productoAModificar, int codigo, String descripcion, 
     float precio, Categoria categoria, Estado estado); 
