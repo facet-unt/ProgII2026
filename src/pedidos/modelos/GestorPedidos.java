@@ -12,8 +12,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import productos.modelos.Categoria;
 import productos.modelos.Producto;
 import usuarios.modelos.Cliente;
+
 
 /**
  *
@@ -112,7 +114,9 @@ public class GestorPedidos implements IGestorPedidos{
             return false;
         }
         for (Pedido p : pedidos){
-            for (ProductoDelPedido pdp : p.verProductoDelPedido()){
+            List<ProductoDelPedido> productosLista = p.verProductoDelPedido();
+            
+            for (ProductoDelPedido pdp : productosLista){
                 if (producto.equals(pdp.verProducto()))
                     return true;
             }

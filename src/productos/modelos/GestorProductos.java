@@ -77,6 +77,7 @@ public class GestorProductos implements IGestorProductos{
                 return PRODUCTOS_DUPLICADOS;
             }
             productos.add(p);
+            productos.sort(comparadorCatyDescr);
             escritura = this.subirProductos();
             if (escritura.equals(ESCRITURA_ERROR)) {
                 productos.remove(p);
@@ -174,8 +175,10 @@ public class GestorProductos implements IGestorProductos{
         if (producto == null || !this.productos.contains(producto)){
             return PRODUCTO_INEXISTENTE;
         
-        }else if(this.gdp.hayPedidosConEsteProducto(producto))
+        }
+        if(this.gdp.hayPedidosConEsteProducto(producto))
             return ERROR_PROD_EN_PED;        
+        
         this.productos.remove(producto);
         if(this.subirProductos().equals(ESCRITURA_ERROR)){
             this.productos.add(producto);
