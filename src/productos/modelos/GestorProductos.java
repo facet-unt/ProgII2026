@@ -1,6 +1,12 @@
 package productos.modelos;
 
 import interfaces.IGestorProductos;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -11,7 +17,50 @@ import pedidos.modelos.GestorPedidos;
 public class GestorProductos implements IGestorProductos {
   private GestorProductos() {
     productos = new ArrayList<>();
+    leerArchivo();
   };
+
+  private void leerArchivo() {
+    File archivo = new File(ARCHIVO_PRODUCTOS);
+    if (!archivo.exists()) {
+      try {
+        archivo.createNewFile();
+      } catch (IOException e) {
+        System.out.println("ERROR: " + e.getLocalizedMessage());
+      }
+    } else {
+      try (BufferedReader br = new BufferedReader(new FileReader(archivo))) {
+        String linea;
+        // Leer una linea por vez y crear un producto con cada una
+        while ((linea = br.readLine()) != null) {
+          if (!linea.trim().isEmpty()) {
+            String[] datos = linea.split(SEPARADOR);
+            int codigo = Integer.parseInt(datos[0]);
+            String descripcion = datos[1];
+            float precio = Float.parseFloat(datos[2]);
+            Categoria categoria = Categoria.valueOf(datos[3]);
+            Estado estado = Estado.valueOf(datos[4]);
+            this.productos.add(new Producto(codigo, descripcion, categoria, estado, precio));
+          }
+        }
+      } catch (IOException | IllegalArgumentException e) {
+        System.out.println("ERROR: " + e.getLocalizedMessage());
+      }
+    }
+  }
+
+  private String guardarArchivo() {
+    try (BufferedWriter bw = new BufferedWriter(new FileWriter(ARCHIVO_PRODUCTOS))) {
+      for (Producto p : this.productos) {
+        bw.write(p.verCodigo() + SEPARADOR + p.verDescripcion() + SEPARADOR + p.verPrecio()
+            + SEPARADOR + p.verCategoria().name() + SEPARADOR + p.verEstado().name());
+        bw.newLine();
+      }
+      return ESCRITURA_OK;
+    } catch (IOException e) {
+      return ESCRITURA_ERROR;
+    }
+  }
 
   public static GestorProductos instanciar() {
     if (gestor == null) {
@@ -28,6 +77,7 @@ public class GestorProductos implements IGestorProductos {
     }
 
     productos.add(new Producto(codigo, descripcion, categoria, estado, precio));
+    System.out.println(guardarArchivo());
 
     return EXITO;
   }
@@ -53,6 +103,8 @@ public class GestorProductos implements IGestorProductos {
     this.productos.get(indice).asignarDescripcion(descripcion);
     this.productos.get(indice).asignarEstado(estado);
     this.productos.get(indice).asignarPrecio(precio);
+
+    System.out.println(guardarArchivo());
 
     return EXITO;
   }
@@ -150,6 +202,9 @@ public class GestorProductos implements IGestorProductos {
     // A esta altura se cumplen todos los requisitos de
     // validez para borrar, entonces borro
     this.productos.remove(producto);
+
+    System.out.println(guardarArchivo());
+
     return BORRAR_EXITO;
   }
 
@@ -188,4 +243,7 @@ public class GestorProductos implements IGestorProductos {
 
   private List<Producto> productos;
   private static GestorProductos gestor;
+  private static final String CREADO_CON_EXITO = "EL ARCHIVO FUE CREADO CON EXITO";
+  private static final String ARCHIVO_PRODUCTOS = "productos.txt";
+  private static final String SEPARADOR = ";";
 }
