@@ -13,6 +13,10 @@ import static interfaces.IGestorProductos.ERROR_PRECIO;
 import static interfaces.IGestorProductos.EXITO;
 import static interfaces.IGestorProductos.PRODUCTOS_DUPLICADOS;
 import static interfaces.IGestorProductos.PRODUCTO_INEXISTENTE;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -26,13 +30,17 @@ import pedidos.modelos.GestorPedidos;
 public class GestorProductos implements IGestorProductos {
 
     List<Producto> productos = new ArrayList<>();
-
     //Variable de clase privada
     private static GestorProductos gestor;
+    //Constantes
+    private static final String ARCHIVO_PRODUCTOS = "productos.txt";
+    private final static String SEPARADOR = ",";
 
     //Contructor privado
     private GestorProductos() {
         productos = new ArrayList<>();
+        crearArchivoSiNoExiste();
+        leerProductosEnArchivo();
     }
 
     //Metodo de clase publico
@@ -211,7 +219,34 @@ public class GestorProductos implements IGestorProductos {
         Collections.sort(productosPorCategoria);
         return productosPorCategoria;
     }
-
+    
+    //Métodos p/persistencia 
+    /**
+     * Lee cada linea de un archivo, convierte los datos correspondientes
+     * y crea un objeto de tipo Producto y lo agrega a la coleccion. 
+     * Método para mantener sincronizado el archivo y la lista al arrancar el programa.
+     */
+    private void leerProductosEnArchivo(){
+        try (BufferedReader lectorArchivo = new BufferedReader(new FileReader(ARCHIVO_PRODUCTOS))){
+            String linea;
+            while ((linea = lectorArchivo.readLine()) != null ) {
+               String[] datos = linea.split(SEPARADOR);
+ 
+               int codigo = Integer.parseInt(datos[0]);
+               String descripcion = datos[1];
+               Categoria categoria = Categoria.valueOf(datos[2]);
+               Estado estado = Estado.valueOf(datos[3]);
+               float precio = Float.parseFloat(datos[4]);
+               
+               Producto p = new Producto(codigo, descripcion, categoria, estado, precio);
+               productos.add(p);
+            }
+        } catch (IOException e) {
+            //CAMBIAR
+            System.out.println("Error");
+        }
+    }
+    
     /**
      * Obtiene el producto con el codigo especificado. Si no hay un producto con
      * ese codigo, devuelve null
@@ -310,4 +345,19 @@ public class GestorProductos implements IGestorProductos {
         }
         return p1.verDescripcion().compareTo(p2.verDescripcion());
     };
+
+    /**
+     * Comprobar si un archivo existe, si no existe lo crea.
+     */
+    private void crearArchivoSiNoExiste() {
+        File archivo = new File(ARCHIVO_PRODUCTOS);
+        try {
+            if (!archivo.exists()) {
+                archivo.createNewFile();
+            }
+        } catch (IOException e) {
+            //CAMBIAR
+            System.out.println("Error al crear archivp");
+        }
+    }
 }
