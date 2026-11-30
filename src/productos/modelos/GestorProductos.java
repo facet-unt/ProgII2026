@@ -14,8 +14,10 @@ import static interfaces.IGestorProductos.EXITO;
 import static interfaces.IGestorProductos.PRODUCTOS_DUPLICADOS;
 import static interfaces.IGestorProductos.PRODUCTO_INEXISTENTE;
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -89,6 +91,7 @@ public class GestorProductos implements IGestorProductos {
         }
         Producto nuevoProducto = new Producto(codigo, descripcion, categoria, estado, precio);
         productos.add(nuevoProducto);
+        guardarProductosEnArchivo();
         return EXITO;
     }
 
@@ -219,34 +222,55 @@ public class GestorProductos implements IGestorProductos {
         Collections.sort(productosPorCategoria);
         return productosPorCategoria;
     }
-    
+
     //Métodos p/persistencia 
     /**
-     * Lee cada linea de un archivo, convierte los datos correspondientes
-     * y crea un objeto de tipo Producto y lo agrega a la coleccion. 
-     * Método para mantener sincronizado el archivo y la lista al arrancar el programa.
+     * Lee cada linea de un archivo, convierte los datos correspondientes y crea
+     * un objeto de tipo Producto y lo agrega a la coleccion. Método para
+     * mantener sincronizado el archivo y la lista al arrancar el programa.
      */
-    private void leerProductosEnArchivo(){
-        try (BufferedReader lectorArchivo = new BufferedReader(new FileReader(ARCHIVO_PRODUCTOS))){
+    private void leerProductosEnArchivo() {
+        try (BufferedReader br = new BufferedReader(new FileReader(ARCHIVO_PRODUCTOS))) {
             String linea;
-            while ((linea = lectorArchivo.readLine()) != null ) {
-               String[] datos = linea.split(SEPARADOR);
- 
-               int codigo = Integer.parseInt(datos[0]);
-               String descripcion = datos[1];
-               Categoria categoria = Categoria.valueOf(datos[2]);
-               Estado estado = Estado.valueOf(datos[3]);
-               float precio = Float.parseFloat(datos[4]);
-               
-               Producto p = new Producto(codigo, descripcion, categoria, estado, precio);
-               productos.add(p);
+            while ((linea = br.readLine()) != null) {
+                String[] datos = linea.split(SEPARADOR);
+
+                int codigo = Integer.parseInt(datos[0]);
+                String descripcion = datos[1];
+                Categoria categoria = Categoria.valueOf(datos[2]);
+                Estado estado = Estado.valueOf(datos[3]);
+                float precio = Float.parseFloat(datos[4]);
+
+                Producto p = new Producto(codigo, descripcion, categoria, estado, precio);
+                productos.add(p);
             }
         } catch (IOException e) {
             //CAMBIAR
             System.out.println("Error");
         }
     }
-    
+
+    /**
+     * Guarda todos los productos de la lista en el archivo.
+     * Sobrescribe el contenido existente cada vez que se llama al metodo.
+     */
+    private void guardarProductosEnArchivo() {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(ARCHIVO_PRODUCTOS))) {
+            for (Producto p : productos) {
+                String cadenaProducto = p.verCodigo()
+                        + SEPARADOR + p.verDescripcion()
+                        + SEPARADOR + p.verCategoria().name()
+                        + SEPARADOR + p.verEstado().name()
+                        + SEPARADOR + p.verPrecio();
+                bw.write(cadenaProducto);
+                bw.newLine();
+            }
+        } catch (IOException e) {
+            //CAMBIAR
+            System.out.println("Error");
+        }
+    }
+
     /**
      * Obtiene el producto con el codigo especificado. Si no hay un producto con
      * ese codigo, devuelve null
