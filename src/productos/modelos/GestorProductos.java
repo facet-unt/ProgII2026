@@ -119,28 +119,23 @@ public class GestorProductos implements IGestorProductos {
 
         if (desripcionInvalida(descripcion)) {
             return ERROR_DESCRIPCION;
-        } else {
-            productoAModificar.asignarDescripcion(descripcion);
         }
-
         if (precioInvalido(precio)) {
             return ERROR_PRECIO;
-        } else {
-            productoAModificar.asignarPrecio(precio);
         }
-
         if (categoriaInvalida(categoria)) {
             return ERROR_CATEGORIA;
-        } else {
-            productoAModificar.asignarCategoria(categoria);
         }
-
         if (estadoInavlido(estado)) {
             return ERROR_ESTADO;
-        } else {
-            productoAModificar.asignarEstado(estado);
         }
 
+        productoAModificar.asignarDescripcion(descripcion);
+        productoAModificar.asignarPrecio(precio);
+        productoAModificar.asignarCategoria(categoria);
+        productoAModificar.asignarEstado(estado);
+
+        guardarProductosEnArchivo();
         return EXITO;
     }
 
@@ -251,8 +246,8 @@ public class GestorProductos implements IGestorProductos {
     }
 
     /**
-     * Guarda todos los productos de la lista en el archivo.
-     * Sobrescribe el contenido existente cada vez que se llama al metodo.
+     * Guarda todos los productos de la lista en el archivo. Sobrescribe el
+     * contenido existente cada vez que se llama al metodo.
      */
     private void guardarProductosEnArchivo() {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(ARCHIVO_PRODUCTOS))) {
@@ -271,6 +266,7 @@ public class GestorProductos implements IGestorProductos {
         }
     }
 
+    //Metodos auxiliares.
     /**
      * Obtiene el producto con el codigo especificado. Si no hay un producto con
      * ese codigo, devuelve null
