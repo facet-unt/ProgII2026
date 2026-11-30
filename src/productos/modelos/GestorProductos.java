@@ -9,6 +9,12 @@ import java.util.List;
 import interfaces.IGestorProductos;
 import pedidos.modelos.GestorPedidos;
 import java.util.Collections;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
 /**
  *
  * @author lourdes
@@ -35,11 +41,77 @@ public class GestorProductos implements IGestorProductos {
     public static final String VALIDACION_EXITO = "Los datos del producto son correctos";
 
     public static final String PRODUCTO_INEXISTENTE = "No existe el producto especificado";
+    
+    private static final String ARCHIVO_PRODUCTOS = "productos.txt";
+
+private static final String SEPARADOR = ";";
 
     private GestorProductos() {
         productos = new ArrayList<>();
+          crearArchivoSiNoExiste();
+          cargarProductos();
     }
+    
+private void crearArchivoSiNoExiste() {
+    File archivo = new File(ARCHIVO_PRODUCTOS);
+    
 
+    if (!archivo.exists()) {
+        try {
+            archivo.createNewFile();
+            System.out.println(CREACION_OK);
+        } catch (IOException e) {
+            System.out.println(CREACION_ERROR);
+        }
+    }
+}
+private void cargarProductos() {
+    File archivo = new File(ARCHIVO_PRODUCTOS);
+
+    try (BufferedReader lector = new BufferedReader(new FileReader(archivo))) {
+        String linea;
+
+        while ((linea = lector.readLine()) != null) {
+            String[] datos = linea.split(SEPARADOR);
+            if (datos.length != 5) {
+    throw new IllegalArgumentException();
+}
+
+           int codigo = Integer.parseInt(datos[0]);
+
+if (codigo <= 0) {
+    throw new IllegalArgumentException();
+}
+
+if (obtenerProducto(codigo) != null) {
+    throw new IllegalArgumentException();
+}
+            String descripcion = datos[1];
+            if (descripcion == null || descripcion.isEmpty()) {
+    throw new IllegalArgumentException();
+}
+          Categoria categoria = Categoria.desdeDescripcion(datos[2]);
+Estado estado = Estado.desdeDescripcion(datos[3]);
+if (categoria == null || estado == null) {
+    throw new IllegalArgumentException();
+}
+            float precio = Float.parseFloat(datos[4]);
+            if (precio <= 0) {
+    throw new IllegalArgumentException();
+}
+
+            Producto producto = new Producto(
+                    codigo, descripcion, categoria, estado, precio);
+
+            productos.add(producto);
+        }
+
+        System.out.println(LECTURA_OK);
+
+    } catch (IOException | IllegalArgumentException e) {
+    System.out.println(LECTURA_ERROR);
+}
+}
     public static GestorProductos instanciar() {
         if (instancia == null) {
             instancia = new GestorProductos();
@@ -97,9 +169,7 @@ public class GestorProductos implements IGestorProductos {
         Producto nuevoProducto = new Producto(codigo, descripcion, categoria, estado, precio);
 
         productos.add(nuevoProducto);
-
-        return EXITO;
-
+return guardarProductos();
     }
 
    @Override
@@ -172,7 +242,7 @@ public List<Producto> menu() {
         productoAModificar.asignarCategoria(categoria);
         productoAModificar.asignarEstado(estado);
 
-        return EXITO;
+       return guardarProductos();
     }
 
     public List<Producto> buscarProductos(String descripcion) {
@@ -211,7 +281,29 @@ public List<Producto> menu() {
             return "No se puede borrar el producto porque tiene pedidos asociados";
         }
 
-        productos.remove(producto);
-        return "Producto eliminado con éxito";
+      productos.remove(producto);
+return guardarProductos();
     }
+    private String guardarProductos() {
+    try (BufferedWriter escritor = new BufferedWriter(
+            new FileWriter(ARCHIVO_PRODUCTOS))) {
+
+        for (Producto producto : productos) {
+            escritor.write(
+                    producto.verCodigo() + SEPARADOR
+                    + producto.verDescripcion() + SEPARADOR
+                    + producto.verCategoria() + SEPARADOR
+                    + producto.verEstado() + SEPARADOR
+                    + producto.verPrecio()
+            );
+
+            escritor.newLine();
+        }
+
+        return ESCRITURA_OK;
+
+    } catch (IOException e) {
+        return ESCRITURA_ERROR;
+    }
+}
 }

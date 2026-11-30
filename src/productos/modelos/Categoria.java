@@ -6,7 +6,7 @@ package productos.modelos;
 
 /**
  *
- * @author foxeen
+ * @author lourdes
  */
 public enum Categoria {
     ENTRADA("entrada"),PLATO_PRINCIPAL("plato principal"),POSTRE("postre");
@@ -29,4 +29,12 @@ public enum Categoria {
         this.descripcion = descripcion;
         
     }
+    public static Categoria desdeDescripcion(String descripcion) {
+    for (Categoria categoria : Categoria.values()) {
+        if (categoria.descripcion.equals(descripcion)) {
+            return categoria;
+        }
+    }
+    return null;
+}
 }

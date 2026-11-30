@@ -6,7 +6,7 @@ package productos.modelos;
 
 /**
  *
- * @author foxeen
+ * @author lourdes
  */
 public enum Estado {
     DISPONIBLE("disponible"),NO_DISPONIBLE("no disponible");
@@ -29,5 +29,13 @@ public enum Estado {
     Estado(String descripcion){
         this.descripcion = descripcion;
     }
+    public static Estado desdeDescripcion(String descripcion) {
+    for (Estado estado : Estado.values()) {
+        if (estado.descripcion.equals(descripcion)) {
+            return estado;
+        }
+    }
+    return null;
+}
 }
 

@@ -1,0 +1,4 @@
+1;Producto1;entrada;disponible;1.0
+3;Producto3;postre;disponible;3.0
+4;Producto4;postre;disponible;4.0
+5;Producto5;entrada;disponible;4.0
