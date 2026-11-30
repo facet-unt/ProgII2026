@@ -18,21 +18,43 @@ import usuarios.modelos.Cliente;
 
 
 /**
+ * Gestiona la creación, actualización de estado, cancelación y consulta de los
+ * {@link Pedido pedidos} del sistema.
+ * <p>
+ * Implementa {@link IGestorPedidos} aplicando el patrón Singleton y asigna
+ * automáticamente un número incremental a cada pedido creado.
  *
  * @author foxeen
  */
 public class GestorPedidos implements IGestorPedidos{
+    
+    /** Lista en memoria que almacena los pedidos registrados. */
     private static final List<Pedido> pedidos = new ArrayList<>();
+    
+    /** Contador incremental utilizado para asignar el número único de cada pedido. */
     private static int cantidadDePedidos = 0;
+    
+    /** Comparador que ordena pedidos de forma ascendente según su número identificador. */
     private final Comparator<Pedido> comparadorNumAsc = Comparator.comparing(Pedido::verNumero);
     
 
     //=====================
     //      Singleton
     //=====================
+    
+    /** Instancia única de {@link GestorPedidos} creada de forma anticipada. */
     private static final GestorPedidos instancia = new GestorPedidos();
+    
+    /**
+     * Inicializa la instancia única del gestor de pedidos.
+     */
     private GestorPedidos(){}
     
+    /**
+     * Obtiene la instancia única de {@link GestorPedidos}.
+     *
+     * @return instancia única del gestor de pedidos
+     */
     public static GestorPedidos instanciar(){
         return instancia;
     }
@@ -41,6 +63,15 @@ public class GestorPedidos implements IGestorPedidos{
     //      Metodos
     //=================
     
+    /**
+     * Valida los datos obligatorios para registrar un nuevo {@link Pedido}.
+     *
+     * @param fecha fecha del pedido, no {@code null}
+     * @param hora hora del pedido, no {@code null}
+     * @param productosDelPedido listado de {@link ProductoDelPedido}, no {@code null} ni vacío
+     * @param cliente {@link Cliente} solicitante, no {@code null}
+     * @return {@link #VALIDACION_EXITO} si todos los datos son válidos, o la constante de error correspondiente
+     */
     private String corroborarDatos(LocalDate fecha, LocalTime hora, List<ProductoDelPedido> productosDelPedido, Cliente cliente) {
         if (fecha == null)
             return ERROR_FECHA;
@@ -54,6 +85,9 @@ public class GestorPedidos implements IGestorPedidos{
         return VALIDACION_EXITO;
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String crearPedido(LocalDate fecha, LocalTime hora, List<ProductoDelPedido> productosDelPedido, Cliente cliente) {
         String proceso = corroborarDatos(fecha, hora, productosDelPedido, cliente);
@@ -69,6 +103,9 @@ public class GestorPedidos implements IGestorPedidos{
         return proceso;
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String cambiarEstado(Pedido pedidoAModificar) {
         if (pedidoAModificar == null || !pedidos.contains(pedidoAModificar)) {
@@ -89,12 +126,18 @@ public class GestorPedidos implements IGestorPedidos{
         return EXITO;
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<Pedido> verPedidos(){
         Collections.sort(GestorPedidos.pedidos,comparadorNumAsc);
         return GestorPedidos.pedidos;
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean hayPedidosConEsteCliente(Cliente cliente) {
         if (cliente == null) {
@@ -108,6 +151,9 @@ public class GestorPedidos implements IGestorPedidos{
         return false;
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean hayPedidosConEsteProducto(Producto producto) {
         if (producto == null){
@@ -124,12 +170,17 @@ public class GestorPedidos implements IGestorPedidos{
         return false;
     }
     
-
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean existeEstePedido(Pedido pedido) {
         return pedidos.contains(pedido);
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Pedido obtenerPedido(Integer numero){
         if (numero == null) {
@@ -141,7 +192,13 @@ public class GestorPedidos implements IGestorPedidos{
         }
         return null;
     }
-
+    
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Solo permite la cancelación cuando el pedido se encuentra en estado
+     * {@link Estado#CREADO}.
+     */
     @Override
     public String cancelarPedido(Pedido pedido) {
         if (pedido == null || !pedidos.contains(pedido)) {

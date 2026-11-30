@@ -12,37 +12,52 @@ import java.util.List;
 import pedidos.modelos.GestorPedidos;
 
 /**
+ * Gestiona el alta, baja y consulta de los {@link Usuario usuarios} del sistema
+ * ({@link Cliente}, {@link Empleado} y {@link Encargado}).
+ * <p>
+ * Implementa {@link IGestorUsuarios} aplicando el patrón Singleton y garantiza
+ * la unicidad de los usuarios según su dirección de correo electrónico.
  *
  * @author homep
  */
 public class GestorUsuarios implements IGestorUsuarios{
+     /** Lista en memoria que almacena los usuarios registrados. */
     private static final List<Usuario> usuarios = new ArrayList<>();
-//    private final Comparator<Usuario> comparadorApellyNom = (Usuario u1,Usuario u2)->{
-//        int compApellido = u1.verApellido().compareToIgnoreCase(u2.verApellido());
-//        if (compApellido != 0){
-//            return compApellido;
-//        }
-//        return u1.verNombre().compareToIgnoreCase(u2.verNombre());
-//    };
-    // El metodo estatico comparing hace lo mismo que usar una clase anonima con una expresion lambda
-    // Usuario::verApellido es una referencia a metodo que hace basicamene u -> u.verApelido 
-    // string.CASE_INSENSITIVE_ORDER es una constante de la clase string la cual es un comparator<string>
-    // Es el equivalente a usar el metodo compareToIgnoreCase
-    // thencomparing Permite Añadir un Criterio Secundario, terciario de comparacion
+    /** Comparador que ordena usuarios alfabéticamente por apellido y luego por nombre sin distinguir mayúsculas. */
     private final Comparator<Usuario> comparadorApellyNom = Comparator.comparing(Usuario::verApellido,String.CASE_INSENSITIVE_ORDER).thenComparing(Usuario::verNombre,String.CASE_INSENSITIVE_ORDER);
-    
-    //deberiamos poner collection.sort dsp de que agregamos un producto o etc
 
     //=======================
     //      Singleton
     //=======================
-    private static final GestorUsuarios instancia = new GestorUsuarios();
-    private GestorUsuarios(){}
     
+    /**
+     * Instancia única de {@link GestorUsuarios} creada de forma anticipada.
+     */
+    private static final GestorUsuarios instancia = new GestorUsuarios();
+    /**
+     * Inicializa la instancia única del gestor de usuarios.
+     */
+    private GestorUsuarios(){}
+    /**
+     * Obtiene la instancia única de {@link GestorUsuarios}.
+     *
+     * @return instancia única del gestor de usuarios
+     */
     public static GestorUsuarios instanciar(){
         return instancia;
     }
-    
+    /**
+     * Valida los datos requeridos para crear un nuevo {@link Usuario} y comprueba
+     * que no exista otro usuario registrado con el mismo correo electrónico.
+     *
+     * @param correo dirección de correo electrónico, no {@code null} y con carácter {@code @}
+     * @param apellido apellido del usuario, no {@code null} ni vacío
+     * @param nombre nombre del usuario, no {@code null} ni vacío
+     * @param perfil {@link Perfil} del usuario, no {@code null}
+     * @param clave contraseña de acceso, no {@code null} ni vacía
+     * @param claveRepetida confirmación de la contraseña, igual a {@code clave}
+     * @return {@link #VALIDACION_EXITO} si todos los datos son válidos, o la constante de error correspondiente
+     */
     private String corroborarDatos(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida){
         if (correo == null || !correo.contains("@"))
             return ERROR_CORREO;
@@ -62,7 +77,9 @@ public class GestorUsuarios implements IGestorUsuarios{
         return VALIDACION_EXITO;
     }
     
-    
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String crearUsuario(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida){
         String proceso = corroborarDatos(correo, apellido, nombre, perfil, clave, claveRepetida);
@@ -92,13 +109,17 @@ public class GestorUsuarios implements IGestorUsuarios{
         }
         return proceso;
     }
-    
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<Usuario> verUsuarios(){
         Collections.sort(GestorUsuarios.usuarios,comparadorApellyNom);
         return GestorUsuarios.usuarios;
     }
-    
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<Usuario> buscarUsuarios(String apellido) {
         List<Usuario> usuariosCoincidentes = new ArrayList<>();
@@ -113,12 +134,16 @@ public class GestorUsuarios implements IGestorUsuarios{
         Collections.sort(usuariosCoincidentes, comparadorApellyNom);
         return usuariosCoincidentes;
     }
-    
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean existeEsteUsuario(Usuario usuario){
         return usuarios.contains(usuario);
     }
-    
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Usuario obtenerUsuario(String correo){
         if (correo == null) {
@@ -131,7 +156,12 @@ public class GestorUsuarios implements IGestorUsuarios{
         }
         return null;
     }
-    
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Si el usuario es un {@link Cliente}, verifica previamente mediante
+     * {@link GestorPedidos#hayPedidosConEsteCliente(Cliente)} que no posea pedidos asociados.
+     */
     @Override
     public String borrarUsuario(Usuario usuario) {
         if (usuario == null || !usuarios.contains(usuario)) {

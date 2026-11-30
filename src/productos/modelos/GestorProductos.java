@@ -19,11 +19,20 @@ import java.util.List;
 import pedidos.modelos.GestorPedidos;
 
 /**
+ * Gestiona el alta, baja, modificación, consulta y persistencia en archivo de texto
+ * de los {@link Producto productos} del sistema.
+ * <p>
+ * Implementa {@link IGestorProductos} aplicando el patrón Singleton y mantiene
+ * sincronizada la lista en memoria con el archivo definido en {@link #BASE_DE_DATOS}.
  *
  * @author homep
  */
 public class GestorProductos implements IGestorProductos{
+    
+    /** Lista en memoria que almacena los productos registrados. */
     private final List<Producto> productos = new ArrayList<>();
+    
+    /** Comparador que ordena productos por {@link Categoria} y luego por descripción sin distinguir mayúsculas. */
     private final Comparator <Producto> comparadorCatyDescr = (p1,p2) -> {
         int compCategoria = p1.verCategoria().compareTo(p2.verCategoria());
         if (compCategoria != 0){
@@ -33,18 +42,34 @@ public class GestorProductos implements IGestorProductos{
         return p1.verDescripcion().compareToIgnoreCase(p2.verDescripcion());
     };
     
+    /** Comparador que ordena productos alfabéticamente por descripción sin distinguir mayúsculas. */
     private final Comparator <Producto> comparadorDescripcion = Comparator.comparing(Producto::verDescripcion,String.CASE_INSENSITIVE_ORDER);
+    
+    /** Comparador que ordena productos de forma ascendente por código. */
+    private final Comparator <Producto> comparadorCodigo = Comparator.comparing(Producto::verCodigo);
+    
+    /** Referencia al gestor de pedidos utilizada para validar dependencias antes de eliminar productos. */
     private final IGestorPedidos gdp = GestorPedidos.instanciar();
-    private static final String BASE_DE_DATOS = "./src/media/productos.txt";
     
     //=============================
     //      Singleton
     //=============================
+    
+    /** Instancia única de {@link GestorProductos} creada de forma anticipada. */
     private static final GestorProductos instancia = new GestorProductos();
+    
+    /**
+     * Inicializa la instancia única del gestor cargando los productos persistidos
+     * desde el archivo de texto en la lista en memoria.
+     */
     private GestorProductos(){
         obtenerProductosdesdeTXT(productos);
     };
-    
+    /**
+     * Obtiene la instancia única de {@link GestorProductos}.
+     *
+     * @return instancia única del gestor de productos
+     */
     public static GestorProductos instanciar(){
         return instancia;
     }
@@ -52,6 +77,20 @@ public class GestorProductos implements IGestorProductos{
     //==============================
     //          Metodos
     //==============================
+    
+    /**
+     * Valida los datos requeridos para crear o modificar un {@link Producto}.
+     *
+     * @param codigo identificador numérico del producto, que debe ser positivo
+     * @param descripcion descripción del producto, no {@code null}, no vacía y
+     * sin {@link Producto#SEPARADOR}
+     * @param precio precio unitario, que debe ser positivo
+     * @param categoria {@link Categoria} del producto, no {@code null}
+     * @param estado {@link Estado} del producto, no {@code null}
+     * @return {@link #VALIDACION_EXITO} si todos los datos son válidos, o la
+     * constante de error correspondiente
+     */
+    
     private String corroborarDatos(int codigo, String descripcion, float precio, Categoria categoria, Estado estado){
         if (codigo <= 0)
             return ERROR_CODIGO;
@@ -67,6 +106,12 @@ public class GestorProductos implements IGestorProductos{
         return VALIDACION_EXITO;
     }
     
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Persiste el alta en {@link #BASE_DE_DATOS} y revierte la inserción en memoria
+     * si se produce un error de escritura.
+     */
     @Override
     public String crearProducto(int codigo, String descripcion, float precio, Categoria categoria, Estado estado){
         String escritura;
@@ -77,7 +122,6 @@ public class GestorProductos implements IGestorProductos{
                 return PRODUCTOS_DUPLICADOS;
             }
             productos.add(p);
-            productos.sort(comparadorCatyDescr);
             escritura = this.subirProductos();
             if (escritura.equals(ESCRITURA_ERROR)) {
                 productos.remove(p);
@@ -88,6 +132,12 @@ public class GestorProductos implements IGestorProductos{
         return proceso;
     }
     
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Actualiza la instancia registrada en memoria, sincroniza los cambios en
+     * {@link #BASE_DE_DATOS} y restaura los valores previos si falla la escritura.
+     */
     @Override
     public String modificarProducto(Producto productoAModificar, int codigo, String descripcion, float precio, Categoria categoria, Estado estado) {
         if (productoAModificar == null || !productos.contains(productoAModificar)) {
@@ -119,6 +169,9 @@ public class GestorProductos implements IGestorProductos{
         return EXITO;
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<Producto> menu() {
         List<Producto> resultado = new ArrayList<>(productos);
@@ -126,6 +179,9 @@ public class GestorProductos implements IGestorProductos{
         return resultado;
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<Producto> buscarProductos(String descripcion){
         List<Producto> pdp = new ArrayList<>();
@@ -140,11 +196,17 @@ public class GestorProductos implements IGestorProductos{
         return pdp;
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean existeEsteProducto(Producto producto){
         return productos.contains(producto);
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<Producto> verProductosPorCategoria(Categoria categoria){
         List<Producto> pdp = new ArrayList<>();
@@ -159,6 +221,9 @@ public class GestorProductos implements IGestorProductos{
         return pdp;
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Producto obtenerProducto(Integer codigo){
         for (Producto p: productos){
@@ -169,7 +234,12 @@ public class GestorProductos implements IGestorProductos{
         return null;
     }
     
-   
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Actualiza {@link #BASE_DE_DATOS} tras eliminar el producto y revierte la baja
+     * en memoria si falla la escritura.
+     */
     @Override
     public String borrarProducto(Producto producto){
         if (producto == null || !this.productos.contains(producto)){
@@ -187,6 +257,16 @@ public class GestorProductos implements IGestorProductos{
         return EXITO_BORRAR;
     }
     
+    /**
+     * Lee los productos almacenados en {@link #BASE_DE_DATOS} utilizando un buffer
+     * y los carga en la lista indicada.
+     * <p>
+     * Si el archivo no existe, crea el directorio {@link #DIR} (en caso necesario)
+     * y genera un archivo vacío.
+     *
+     * @param prods lista donde se cargarán los productos leídos desde el archivo
+     * @return la lista recibida, cargada con los productos válidos encontrados
+     */
     public List<Producto> obtenerProductosdesdeTXT(List<Producto> prods){
         File f = new File (BASE_DE_DATOS);
         if (f.exists()) {
@@ -207,7 +287,7 @@ public class GestorProductos implements IGestorProductos{
             }
         }else{
             try{
-                File dir = new File("./src/media");
+                File dir = new File(DIR);
                 if (!dir.exists()) {
                     dir.mkdir();
                 }
@@ -221,9 +301,16 @@ public class GestorProductos implements IGestorProductos{
         
     }
     
-    
+    /**
+     * Ordena la lista de productos por código y sobrescribe {@link #BASE_DE_DATOS}
+     * utilizando un buffer de escritura.
+     *
+     * @return {@link #ESCRITURA_OK} si el archivo se guardó correctamente;
+     *         {@link #ESCRITURA_ERROR} si ocurrió un error de entrada/salida
+     */
     public String subirProductos(){
         File f = new File (BASE_DE_DATOS);
+        Collections.sort(productos,comparadorCodigo);
         try (BufferedWriter bw = new BufferedWriter (new FileWriter(f))){
            for (Producto p : productos) {
             bw.write(p.concatenar());
