@@ -126,7 +126,7 @@ public class GestorProductos implements IGestorProductos {
         return productosBuscados;
     }
 @Override    
-    public Producto obtenerProducto(Integer codigo){
+    public Producto obtenerProducto(int codigo){
         for(Producto p : productos){
             if(p.verCodigo() == codigo){
                 return p;
@@ -134,7 +134,19 @@ public class GestorProductos implements IGestorProductos {
         }
         return null;        
     }
-    
+@Override
+public String borrarProducto(Producto producto) {
+        if (producto == null || !this.productos.contains(producto)) {
+            return PRODUCTO_INEXISTENTE;
+        }
+        IGestorPedidos gp = GestorPedidos.instanciar();
+        if (gp.hayPedidosConEsteProducto(producto)) {
+            return ERROR_BORRAR_PRODUCTO;
+        }
+        this.productos.remove(producto);
+        this.guardarArchivo();
+        return PRODUCTO_BORRADO;
+    }
     
 public void abrirArchivo(){
    File f = new File(NOMBRE_ARCHIVO);
@@ -181,17 +193,7 @@ public void guardarArchivo(){
             }
         }
     }
-public String borrarProducto(Producto producto) {
-        if (producto == null || !this.productos.contains(producto)) {
-            return PRODUCTO_INEXISTENTE;
-        }
-        IGestorPedidos gp = GestorPedidos.instanciar();
-        if (gp.hayPedidosConEsteProducto(producto)) {
-            return ERROR_BORRAR_PRODUCTO;
-        }
-        this.productos.remove(producto);
-        this.guardarArchivo();
-        return PRODUCTO_BORRADO;
-    }
+
+
 }
         

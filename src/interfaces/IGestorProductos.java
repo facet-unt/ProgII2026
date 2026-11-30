@@ -44,7 +44,7 @@ public interface IGestorProductos {
     public String borrarProducto(Producto producto);
     public boolean existeEsteProducto(Producto producto);
     public List<Producto> verProductosPorCategoria(Categoria categoria);
-    public Producto obtenerProducto(Integer codigo);
+    public Producto obtenerProducto(int codigo);
 }
 
   
