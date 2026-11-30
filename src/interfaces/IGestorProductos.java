@@ -32,6 +32,8 @@ public interface IGestorProductos {
     String ESCRITURA_OK = "Se pudieron guardar los productos";
     String ESCRITURA_ERROR = "Error al guardar los productos";
     
+    String ARCHIVO_PRODUCTOS = "productos.txt";
+    String SEPARADOR = ",";
     
     String crearProducto(int codigo, String descripcion, float precio, Categoria categoria,Estado estado);
     String modificarProducto(Producto productoAModificar, int codigo, String descripcion, 

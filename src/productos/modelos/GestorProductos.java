@@ -32,20 +32,15 @@ import pedidos.modelos.GestorPedidos;
 public class GestorProductos implements IGestorProductos {
 
     List<Producto> productos = new ArrayList<>();
-    //Variable de clase privada
+    
     private static GestorProductos gestor;
-    //Constantes
-    private static final String ARCHIVO_PRODUCTOS = "productos.txt";
-    private final static String SEPARADOR = ",";
-
-    //Contructor privado
+    
     private GestorProductos() {
         productos = new ArrayList<>();
         crearArchivoSiNoExiste();
         leerProductosEnArchivo();
     }
 
-    //Metodo de clase publico
     public static GestorProductos instanciar() {
         if (gestor == null) {
             gestor = new GestorProductos();
@@ -54,15 +49,16 @@ public class GestorProductos implements IGestorProductos {
     }
 
     /**
-     * Crea un nuevo producto, devolviendo una cadena con el resultado
+     * Crea un nuevo producto
      *
      * @param codigo
      * @param descripcion
      * @param precio
      * @param categoria
      * @param estado
-     * @return
+     * @return String con el resultado si fue exitoso
      */
+    @Override
     public String crearProducto(int codigo, String descripcion, float precio, Categoria categoria, Estado estado) {
         for (Producto p : productos) {
             if (p.verCodigo() == codigo) {
@@ -96,8 +92,7 @@ public class GestorProductos implements IGestorProductos {
     }
 
     /**
-     * Modifica un producto, devolviendo una cadena con el resultado de la
-     * operacion.
+     * Modifica un producto
      *
      * @param productoAModificar
      * @param codigo
@@ -105,7 +100,7 @@ public class GestorProductos implements IGestorProductos {
      * @param precio
      * @param categoria
      * @param estado
-     * @return
+     * @return String,segun si fue existosa la operacion o no
      */
     @Override
     public String modificarProducto(Producto productoAModificar, int codigo, String descripcion, float precio, Categoria categoria, Estado estado) {
@@ -140,10 +135,8 @@ public class GestorProductos implements IGestorProductos {
     }
 
     /**
-     * Devuelve todos los productos ordenados por categoría y luego
-     * alfabeticamente por la descripción.
-     *
-     * @return
+     *Menu,ordena alfabeticamente por la descripción
+     * @return lista con todos los productos
      */
     @Override
     public List<Producto> menu() {
@@ -156,7 +149,7 @@ public class GestorProductos implements IGestorProductos {
      * la especificada
      *
      * @param descripcion
-     * @return
+     * @return lista de productos especificados
      */
     @Override
     public List<Producto> buscarProductos(String descripcion) {
@@ -171,11 +164,10 @@ public class GestorProductos implements IGestorProductos {
     }
 
     /**
-     * Borra un producto siempre y cuando no haya pedidos con el mismo. Devuelve
-     * una cadena con el resultado de la operación.
+     * Borra un producto siempre y cuando no haya pedidos con el mismo
      *
      * @param producto
-     * @return
+     * @return una cadena con el resultado de la operación
      */
     @Override
     public String borrarProducto(Producto producto) {
@@ -191,10 +183,10 @@ public class GestorProductos implements IGestorProductos {
     }
 
     /**
-     * Devuelve true si existe el producto especificado, false en caso contrario
+     * Verifica la existencvia de un producto
      *
      * @param producto
-     * @return
+     * @return true si existe el producto especificado, false en caso contrario
      */
     @Override
     public boolean existeEsteProducto(Producto producto) {
@@ -202,10 +194,10 @@ public class GestorProductos implements IGestorProductos {
     }
 
     /**
-     * Devuelve los productos con la categoria especificada
+     * Muestra los productos de una categoria especifica
      *
      * @param categoria
-     * @return
+     * @return Devuelve los productos con la categoria especificada
      */
     @Override
     public List<Producto> verProductosPorCategoria(Categoria categoria) {
@@ -219,7 +211,7 @@ public class GestorProductos implements IGestorProductos {
         return productosPorCategoria;
     }
 
-    //Métodos p/persistencia 
+    
     /**
      * Lee cada linea de un archivo, convierte los datos correspondientes y crea
      * un objeto de tipo Producto y lo agrega a la coleccion. Método para
@@ -229,20 +221,25 @@ public class GestorProductos implements IGestorProductos {
         try (BufferedReader br = new BufferedReader(new FileReader(ARCHIVO_PRODUCTOS))) {
             String linea;
             while ((linea = br.readLine()) != null) {
+                
+                if (linea.trim().isEmpty()) {
+                    continue;
+                }
+                
                 String[] datos = linea.split(SEPARADOR);
                
-                int codigo = Integer.parseInt(datos[0]);
-                String descripcion = datos[1];
-                Categoria categoria = Categoria.valueOf(datos[2]);
-                Estado estado = Estado.valueOf(datos[3]);
-                float precio = Float.parseFloat(datos[4]);
+                int codigo = Integer.parseInt(datos[0].trim());
+                String descripcion = datos[1].trim();
+                Categoria categoria = Categoria.valueOf(datos[2].trim());
+                Estado estado = Estado.valueOf(datos[3].trim());
+                float precio = Float.parseFloat(datos[4].trim());
 
                 Producto p = new Producto(codigo, descripcion, categoria, estado, precio);
                 productos.add(p);
             }
         } catch (IOException e) {
-            //CAMBIAR
-            System.out.println("Error");
+            
+            System.out.println(LECTURA_ERROR);
         }
     }
 
@@ -261,19 +258,16 @@ public class GestorProductos implements IGestorProductos {
                 bw.write(cadenaProducto);
                 bw.newLine();
             }
+            System.out.println(ESCRITURA_OK);
         } catch (IOException e) {
-            //CAMBIAR
-            System.out.println("Error");
+            System.out.println(ESCRITURA_ERROR);
         }
     }
 
-    //Metodos auxiliares.
     /**
-     * Obtiene el producto con el codigo especificado. Si no hay un producto con
-     * ese codigo, devuelve null
      *
      * @param codigo
-     * @return
+     * @return el producto con el codigo,en caso contrario null si no hay pedidos con el codigo solicitado,
      */
     @Override
     public Producto obtenerProducto(Integer codigo) {
@@ -286,53 +280,38 @@ public class GestorProductos implements IGestorProductos {
     }
 
     /**
-     * Valida que el codigo sea un entero positivo. Si el codigo no cumple con
-     * la validacion devuelve true, caso contrario false.
+     * Valida que el codigo sea un entero positivo. 
      *
      * @param codigo
-     * @return
+     * @return true si el codigo es valido,false en caso contrario
      */
     private boolean codigoInvalido(int codigo) {
-        if (codigo <= 0) {
-            return true;
-        }
-        return false;
+        return codigo <= 0;
     }
 
     /**
-     * Valida que la descripción no sea una cadena vacia o null. Si el String no
-     * cumple con la validacion devuelve true, caso contrario false.
-     *
+     * Valida que la descripción no sea una cadena vacia o null.
      * @param descripcion
-     * @return
+     * @return true si la descripcion pedida cumple con la validacion,false en caso contrario
      */
     private boolean desripcionInvalida(String descripcion) {
-        if (descripcion == null || descripcion.isEmpty()) {
-            return true;
-        }
-        return false;
+        return descripcion == null || descripcion.isEmpty();
     }
 
     /**
-     * Valida que el precio sea mayor que 0. Si el precio no cumple con la
-     * validacion devuelve true, caso contrario false.
-     *
+     * Valida que el precio sea mayor que 0.
      * @param precio
-     * @return
+     * @returntrue en caso de que el precio cumpla con la validacion,false en caso contrario
      */
     private boolean precioInvalido(float precio) {
-        if (precio <= 0) {
-            return true;
-        }
-        return false;
+        return precio <= 0;
     }
 
     /**
-     * Valida que categoria no es null. Si la categoria no cumple con la
-     * validacion devuelve true, caso contrario false.
+     * Valida que categoria no es null. 
      *
      * @param categoria
-     * @return
+     * @return true en caso de que la categoria sea valida,false en caso contrario
      */
     private boolean categoriaInvalida(Categoria categoria) {
         if (categoria == null) {
@@ -342,11 +321,10 @@ public class GestorProductos implements IGestorProductos {
     }
 
     /**
-     * Valida que estado no es null. Si el estado no cumple con la validacion
-     * devuelve true, caso contrario false.
+     * Valida que estado no es null.
      *
      * @param estado
-     * @return
+     * @return true si el estado es valido,false en caso contrario
      */
     private boolean estadoInavlido(Estado estado) {
         if (estado == null) {
@@ -368,17 +346,20 @@ public class GestorProductos implements IGestorProductos {
     };
 
     /**
-     * Comprobar si un archivo existe, si no existe lo crea.
+     * Comprueba si un archivo existe, si no existe lo crea.
      */
     private void crearArchivoSiNoExiste() {
         File archivo = new File(ARCHIVO_PRODUCTOS);
         try {
             if (!archivo.exists()) {
-                archivo.createNewFile();
+                if(archivo.createNewFile()){
+                    System.out.println(CREACION_OK);
+                }
+                
             }
         } catch (IOException e) {
-            //CAMBIAR
-            System.out.println("Error al crear archivp");
+            
+            System.out.println(CREACION_ERROR);
         }
     }
 }
