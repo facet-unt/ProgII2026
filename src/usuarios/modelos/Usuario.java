@@ -21,6 +21,13 @@ public abstract class Usuario implements Comparable<Usuario> {
     
     public abstract List<Pedido> verPedidos();
     
+    /**
+     * Constructor Usuario.
+     * @param correo
+     * @param clave
+     * @param apellido
+     * @param nombre 
+     */
     public Usuario(String correo, String clave,String apellido, String nombre){
         this.correo=correo;
         this.clave=clave;

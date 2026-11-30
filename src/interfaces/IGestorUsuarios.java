@@ -13,7 +13,7 @@ import usuarios.modelos.Usuario;
  * @author ramir
  */
 public interface IGestorUsuarios {
-    public static final String EXITO = "Usuario creado/modificado con éxito";
+    public static final String EXITO = "Usuario creado/modificado con exito";
     public static final String ERROR_CORREO = "El correo del usuario es incorrecto";
     public static final String ERROR_APELLIDO = "El apellido del usuario es incorrecto";
     public static final String ERROR_NOMBRE = "El nombre del usuario es incorrecto";

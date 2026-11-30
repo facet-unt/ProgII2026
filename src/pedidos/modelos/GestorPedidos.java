@@ -25,7 +25,10 @@ public class GestorPedidos implements IGestorPedidos{
     private static GestorPedidos gestor;
     private GestorPedidos() {
     }
-    
+    /**
+     * Patrón Sigleton.
+     * @return Un gestor.
+     */
     public static GestorPedidos instanciar() {
         if (gestor == null)
         gestor = new GestorPedidos();
@@ -33,6 +36,14 @@ public class GestorPedidos implements IGestorPedidos{
     }
     //</editor-fold>    
     
+    /**
+     * Verifica que el metodo que crea los pedidos reciba valores correctos.
+     * @param fecha.
+     * @param hora.
+     * @param productosDelPedido.
+     * @param cliente.
+     * @return String con información de si hubo un error o no.
+     */
     public String validarPedido(LocalDate fecha, LocalTime hora, List<ProductoDelPedido> productosDelPedido, Cliente cliente){
         if(fecha==null)
             return ERROR_FECHA;
@@ -44,9 +55,15 @@ public class GestorPedidos implements IGestorPedidos{
             return ERROR_PRODUCTOS_DEL_PEDIDO;
         return VALIDACION_EXITO;
     }
-    
-    /*Crea un nuevo pedido, devolviendo el resultado de la operación.
-    Al crearlo, el pedido se agrega al cliente especificado (con el método agregarPedido() definido en la clase Cliente).*/
+    /**
+     * Crea un nuevo pedido, devolviendo el resultado de la operación.
+     * Al crearlo, el pedido se agrega al cliente especificado (con el método agregarPedido() definido en la clase Cliente).
+     * @param fecha de creación del pedido.
+     * @param hora La hora del pedido.
+     * @param productosDelPedido ArrayList de los productos del pedido. 
+     * @param cliente Un cliente.
+     * @return Una cadena referente al error ocurrido o al exito en la operación.
+     */
     @Override
     public String crearPedido(LocalDate fecha,LocalTime hora, List<ProductoDelPedido> productosDelPedido, Cliente cliente){
         String validacion = validarPedido(fecha, hora, productosDelPedido, cliente);
@@ -63,32 +80,48 @@ public class GestorPedidos implements IGestorPedidos{
         else return validacion;
     }
             
-    /*Cambia el estado de un pedido: si está en Estado.CREADO lo pasa a Estado.PROCESANDO;
-    si está en Estado.PROCESANDO lo pasa a Estado.ENTREGADO. Devuelve el resultado de la operación.*/
+    /**
+     * Cambia el estado de un pedido: si está en Estado.CREADO lo pasa a Estado.PROCESANDO;
+     * si está en Estado.PROCESANDO lo pasa a Estado.ENTREGADO.
+     * @param pedidoAModificar (pedido que se modificará)
+     * @return Strign con mensaje de error o exito de la operación.
+     */
     @Override
     public String cambiarEstado(Pedido pedidoAModificar){
         if(pedidoAModificar!=null){
-            if(pedidoAModificar.verEstado()== Estado.CREADO){
-                pedidoAModificar.asignarEstado(Estado.PROCESANDO);
-                return EXITO;
+            if(null== pedidoAModificar.verEstado())return "Error al cambiar de estado";
+            else switch (pedidoAModificar.verEstado()) {
+                case CREADO -> {
+                    pedidoAModificar.asignarEstado(Estado.PROCESANDO);
+                    return EXITO;
+                }
+                case PROCESANDO -> {
+                    pedidoAModificar.asignarEstado(Estado.ENTREGADO);
+                    return EXITO;
+                }
+                default -> {
+                    return "Error al cambiar de estado";
+                }
             }
-            else if(pedidoAModificar.verEstado()==Estado.PROCESANDO){
-                pedidoAModificar.asignarEstado(Estado.ENTREGADO);
-                return EXITO;
-            }
-            else return "Error al cambiar de estado";
         }
         return PEDIDO_INEXISTENTE;
     }
 
-    //Devuelve todos los pedidos.
+    /**
+     * Devuelve todos los pedidos.
+     * @return Lista con pedidos ordenada.
+     */
     @Override
     public List<Pedido> verPedidos(){
         Collections.sort(GestorPedidos.listaPedidos);
         return GestorPedidos.listaPedidos;
     }
             
-    //Devuelve true si hay al menos un pedido con el cliente especificado, false en caso contrario.
+    /**
+     * Devuelve true si hay al menos un pedido con el cliente especificado, false en caso contrario.
+     * @param cliente comparar.
+     * @return booleano respondiendo la pregunta: ¿Hay pedidos con este cliente?
+     */
     @Override
     public boolean hayPedidosConEsteCliente(Cliente cliente){
         for(Pedido p:listaPedidos){
@@ -98,8 +131,12 @@ public class GestorPedidos implements IGestorPedidos{
         }
         return false;
     }
-            
-    //Devuelve true si hay al menos un pedido con el producto especificado, false en caso contrario.
+    
+    /**
+     * Devuelve true si hay al menos un pedido con el producto especificado, false en caso contrario.
+     * @param producto
+     * @return booleano respondiendo la pregunta: ¿Hay pedidos con este producto?
+     */
     @Override
     public boolean hayPedidosConEsteProducto(Producto producto){
         for(Pedido p: listaPedidos){
@@ -110,14 +147,22 @@ public class GestorPedidos implements IGestorPedidos{
         }
         return false;
     }
-            
-    //Devuelve true si existe el pedido especificado, false en caso contrario.
+       
+    /**
+     * Devuelve true si existe el pedido especificado, false en caso contrario.
+     * @param pedido
+     * @return booleano respondiendo la pregunta: ¿Existe este pedido?
+     */
     @Override
     public boolean existeEstePedido(Pedido pedido){
         return listaPedidos.contains(pedido);
     }
-                    
-    //Obtiene el pedido con el número especificado. Si no hay un pedido con ese número, devuelve null.
+         
+    /**
+     * Obtiene el pedido con el número especificado. Si no hay un pedido con ese número, devuelve null.
+     * @param numero de pedido.
+     * @return pedido buscado o null si no existe.
+     */
     @Override
     public Pedido obtenerPedido(Integer numero){
         for(Pedido p:listaPedidos){
@@ -128,6 +173,11 @@ public class GestorPedidos implements IGestorPedidos{
         return null;
     }
     
+    /**
+     * Cancela un pedido.
+     * @param unPedido, pedido a cancelar.
+     * @return Strign con mensaje de error o exito de la operación.
+     */
     @Override
     public String cancelarPedido(Pedido unPedido){
         if(unPedido.verEstado()==Estado.CREADO){
@@ -140,6 +190,5 @@ public class GestorPedidos implements IGestorPedidos{
             return PEDIDO_INEXISTENTE;
         }
         else return ERROR_CANCELAR;
-    }
-    
+    } 
 }

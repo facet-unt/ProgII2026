@@ -46,11 +46,20 @@ public class GestorProductos implements IGestorProductos {
     //<editor-fold defaultstate="collapsed" desc="Patrón Singleton">
     private static GestorProductos gestor;
 
+    /**
+     * Costructor de clase GestorProductos
+     * solo se encarga de que al inicializarse se copie el contenido del archivo con los productos
+     * 
+     */
     private GestorProductos() {
         // Carga los productos del archivo en memoria una única vez al instanciar el gestor
         this.respuestaArchivo = leerArchivo();
     }
 
+    /**
+     * Patron Singletone
+     * @return Un Gestor.
+     */
     public static GestorProductos instanciar() {
         if (gestor == null) {
             gestor = new GestorProductos();
@@ -59,6 +68,15 @@ public class GestorProductos implements IGestorProductos {
     }
     //</editor-fold>
 
+    /**
+     * Crea un producto luego de recibir que los datos entregados sean validos y luego lo sube al archivo.
+     * @param codigo
+     * @param descripcion
+     * @param precio
+     * @param categoria
+     * @param estado
+     * @return Strign con mensaje de error o exito de la operación.
+     */
     @Override
     public String crearProducto(int codigo, String descripcion, float precio, Categoria categoria, Estado estado) {
         validacion = validarProducto(codigo, descripcion, precio, categoria, estado);
@@ -82,6 +100,17 @@ public class GestorProductos implements IGestorProductos {
         }
     }
 
+    /**
+     * Modifica un producto con las nuevas características dadas.
+     * No modifica el código, utiliza el que usaba el anterior producto.
+     * @param productoAModificar
+     * @param codigo
+     * @param descripcion
+     * @param precio
+     * @param categoria
+     * @param estado
+     * @return Strign con mensaje de error o exito de la operación.
+     */
     @Override
     public String modificarProducto(Producto productoAModificar, int codigo, String descripcion, float precio, Categoria categoria, Estado estado) {
         if (existeEsteProducto(productoAModificar)) {
@@ -107,13 +136,21 @@ public class GestorProductos implements IGestorProductos {
         }
     }
 
+    /**
+     * Muestra la lista de productos ordenada por categoría y descripción 
+     * @return un ArrayList con los productos.
+     */
     @Override
     public List<Producto> menu() {
-        // Resuelve la consulta directamente desde la lista en memoria ordenada por categoría y descripción
         Collections.sort(lista, compCategoriaDescripcion);
         return lista;
     }
 
+    /**
+     * Busca productos según la descripción (nombre)
+     * @param descripcion
+     * @return devuelve una lista de aquellos que conciden parcial o totalmente con la busqueda o muestra un String de error.
+     */
     @Override
     public List<Producto> buscarProductos(String descripcion) {
         List<Producto> productosPorDescripcion = new ArrayList<>();
@@ -134,7 +171,11 @@ public class GestorProductos implements IGestorProductos {
         }
         return productosPorDescripcion;
     }
-
+    /**
+     * Verifica si existe en la lista de productos el producto buscado.
+     * @param producto
+     * @return Boolean con respuesta a la pregunta: ¿Está este producto en su inventario?
+     */
     @Override
     public boolean existeEsteProducto(Producto producto) {
         if (producto == null) {
@@ -143,6 +184,11 @@ public class GestorProductos implements IGestorProductos {
         return lista.contains(producto);
     }
 
+    /**
+     * Filtro para la lsta de productos, para buscar según la categoría de los productos.
+     * @param categoria
+     * @return ArrayList con los productos filtrados por la categoria buscada
+     */
     @Override
     public List<Producto> verProductosPorCategoria(Categoria categoria) {
         List<Producto> productosPorCategoria = new ArrayList<>();
@@ -163,6 +209,11 @@ public class GestorProductos implements IGestorProductos {
         return productosPorCategoria;
     }
 
+    /**
+     * Verifica en la lista de productos si se encuentra el que corresponda con el codigo brindado.
+     * @param codigo del producto.
+     * @return Producto que coincida con código brindado. 
+     */
     @Override
     public Producto obtenerProducto(Integer codigo) {
         if (codigo != null && codigo > 0) {
@@ -177,11 +228,15 @@ public class GestorProductos implements IGestorProductos {
         return null;
     }
 
+    /**
+     * Borra un producto de la lista verificando que no pertenezca a ningún pedido.
+     * @param producto a borrar.
+     * @return Strign con mensaje de error o exito de la operación.
+     */
     @Override
     public String borrarProducto(Producto producto) {
         if (existeEsteProducto(producto)) {
             IGestorPedidos gp = GestorPedidos.instanciar();
-            // Verifica que el producto no esté en ningún pedido antes de eliminar
             if (!(gp.hayPedidosConEsteProducto(producto))) {
                 lista.remove(producto);
                 respuestaArchivo = modificarArchivo();
@@ -199,7 +254,16 @@ public class GestorProductos implements IGestorProductos {
         }
     }
 
-    // Verifica que los atributos cumplan las reglas del negocio antes de crear o modificar
+    /**
+     * Verifica que los datos brindados cumplan las reglas antes de crear o modificar un producto
+     * @param codigo
+     * @param descripcion
+     * @param precio
+     * @param categoria
+     * @param estado
+     * @return Strign con mensaje de error o exito de la operación.
+     */
+    // 
     private String validarProducto(int codigo, String descripcion, float precio, Categoria categoria, Estado estado) {
         if (codigo <= 0) {
             return ERROR_CODIGO;
@@ -219,7 +283,10 @@ public class GestorProductos implements IGestorProductos {
         return VALIDACION_EXITO;
     }
 
-    // Crea el archivo físico en disco si todavía no existe
+    /**
+     * Crea el archivo físico en disco si todavía no existe
+     * @return Strign con mensaje de error o exito de la operación.
+     */
     private String crearArchivo() {
         try {
             if (!(archivo.exists())) {
@@ -236,7 +303,10 @@ public class GestorProductos implements IGestorProductos {
         }
     }
 
-    // Sobrescribe el archivo con toda la lista actual usando buffer y cierre automático de stream
+    /**
+     * Sobrescribe el archivo con toda la lista actual de productos.
+     * @return Strign con mensaje de error o exito de la operación.
+     */
     private String modificarArchivo() {
         if (crearArchivo().equals(CREACION_OK)) {
             try (BufferedWriter bw = new BufferedWriter(new FileWriter(archivo))) {
@@ -258,7 +328,10 @@ public class GestorProductos implements IGestorProductos {
         }
     }
 
-    // Lee el archivo línea por línea con buffer y reconstruye los objetos Producto en memoria
+    /**
+     * Lee el archivo línea por línea con buffer y reconstruye los Productos en memoria, mediante un ArrayList.
+     * @return Strign con mensaje de error o exito de la operación.
+     */
     private String leerArchivo() {
         if (crearArchivo().equals(CREACION_OK)) {
             List<Producto> listaLeidos = new ArrayList<>();

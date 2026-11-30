@@ -17,6 +17,14 @@ public class Producto implements Comparable<Producto>{
     private Categoria categoria;
     private Estado estado;
 
+    /**
+     * Cosntructor Producto
+     * @param codigo
+     * @param descripcion
+     * @param precio
+     * @param categoria
+     * @param estado 
+     */
     public Producto(int codigo, String descripcion, float precio,Categoria categoria, Estado estado) {
         this.codigo = codigo;
         this.descripcion = descripcion;

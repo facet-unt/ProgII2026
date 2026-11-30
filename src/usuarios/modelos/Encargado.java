@@ -16,6 +16,13 @@ import pedidos.modelos.Pedido;
 public class Encargado extends Usuario{
     private final GestorPedidos gdp = GestorPedidos.instanciar();
     
+    /**
+     * Constructor Encargado.
+     * @param correo
+     * @param clave
+     * @param apellido
+     * @param nombre 
+     */
     public Encargado(String correo, String clave, String apellido, String nombre) {
         super(correo, clave, apellido, nombre);
     }

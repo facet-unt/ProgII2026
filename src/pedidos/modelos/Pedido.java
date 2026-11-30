@@ -85,7 +85,7 @@ public class Pedido implements Comparable<Pedido>{
         this.listaProductos.add(pdp);
     }
     public List<ProductoDelPedido> verListaProductos() {
-        return listaProductos;
+        return this.listaProductos;
     }
     
     public Estado verEstado(){
@@ -101,9 +101,6 @@ public class Pedido implements Comparable<Pedido>{
     public void asignarCliente(Cliente cliente) {
         this.cliente = cliente;
     }
-    
-    
-    
     //</editor-fold>
 
 
@@ -131,5 +128,4 @@ public class Pedido implements Comparable<Pedido>{
         return this.numero == other.numero;
     }
     //</editor-fold>
-    
 }
