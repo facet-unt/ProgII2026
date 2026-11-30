@@ -1,6 +1,7 @@
 package interfaces;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 import pedidos.modelos.Pedido;
@@ -11,6 +12,9 @@ import usuarios.modelos.Cliente;
 public interface IGestorPedidos {
   String crearPedido(
       LocalDate fecha, LocalTime hora, List<ProductoDelPedido> productosDelPedido, Cliente cliente);
+
+  String crearPedido(
+      LocalDateTime fechaYHora, List<ProductoDelPedido> productosDelPedido, Cliente cliente);
 
   String cambiarEstado(Pedido pedidoAModificar);
 

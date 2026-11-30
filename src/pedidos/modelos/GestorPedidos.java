@@ -40,6 +40,12 @@ public class GestorPedidos implements IGestorPedidos {
     return EXITO;
   }
 
+  public String crearPedido(
+      LocalDateTime fechaYHora, List<ProductoDelPedido> productosDelPedido, Cliente cliente) {
+    return crearPedido(
+        LocalDate.from(fechaYHora), LocalTime.from(fechaYHora), productosDelPedido, cliente);
+  }
+
   public String cambiarEstado(Pedido pedidoAModificar) {
     if (pedidoAModificar == null) {
       return PEDIDO_INEXISTENTE;
@@ -94,7 +100,7 @@ public class GestorPedidos implements IGestorPedidos {
 
     for (Pedido p : this.pedidos) {
       for (ProductoDelPedido pdp : p.verProductos()) {
-        if (pdp.verProducto().equals(producto)) {
+        if (pdp.verProducto() != null && pdp.verProducto().equals(producto)) {
           return true;
         }
       }
