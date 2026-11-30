@@ -4,13 +4,14 @@
  */
 package principal.controladores;
 
+import interfaces.IGestorPedidos;
 import interfaces.IGestorProductos;
 import interfaces.IGestorUsuarios;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
-import pedidos.modelos.Pedido;
+import pedidos.modelos.GestorPedidos;
 import pedidos.modelos.ProductoDelPedido;
 import productos.modelos.Categoria;
 import productos.modelos.Estado;
@@ -29,7 +30,8 @@ public class ControladorPrincipalTP7 {
     public static void main(String[] args) {
         IGestorProductos gp = GestorProductos.instanciar();
         IGestorUsuarios gu = GestorUsuarios.instanciar();
-    
+        IGestorPedidos gpe = GestorPedidos.instanciar();
+        
         //<editor-fold defaultstate="collapsed" desc="Creación de productos">
         //Ejecutar una única vez y comprobar que se guarden en el archivo los productos
         //Luego comentar todo este bloque para probar las otras secciones
@@ -82,7 +84,7 @@ public class ControladorPrincipalTP7 {
 //        p1.mostrar();
 //        System.out.println(gp.modificarProducto(p1, 1, "Producto10", 10.0f, Categoria.PLATO_PRINCIPAL, Estado.NO_DISPONIBLE));
         p1 = gp.obtenerProducto(1);
-//        System.out.println("Después de cambiar los valores");               
+//        System.out.println("Despues de cambiar los valores");               
 //        p1.mostrar(); //nuevos valores
         
         p1 = gp.obtenerProducto(10);
@@ -92,7 +94,7 @@ public class ControladorPrincipalTP7 {
         
         //<editor-fold defaultstate="collapsed" desc="Borrado de productos:">
         Producto p6 = gp.obtenerProducto(6);
-        System.out.println(gp.borrarProducto(p6)); //sí se puede borrar
+//        System.out.println(gp.borrarProducto(p6)); //sí se puede borrar
 //        productos = gp.menu();
 //        System.out.println("Cantidad de productos luego de borrar uno: " + productos.size());
 //        for(Producto p : productos)
@@ -101,13 +103,12 @@ public class ControladorPrincipalTP7 {
         System.out.println(gu.crearUsuario("correo5.cliente@bar.com", "ApeCli5", "NomCli5", Perfil.CLIENTE, "123456", "123456"));
         Usuario u = gu.obtenerUsuario("correo5.cliente@bar.com");
         Cliente cliente = (Cliente)gu.obtenerUsuario("correo5.cliente@bar.com");
+        
+        p1 = gp.obtenerProducto(1);
         Producto p2 = gp.obtenerProducto(2);
-        //Se modificaron los parametros segun el contructor de pedidos. 
-        Pedido pe1 = new Pedido(LocalDate.now(), 
-            LocalTime.now(),             
-            new ArrayList<>(List.of(new ProductoDelPedido(p1, 1), new ProductoDelPedido(p2, 2))), 
-            cliente
-        );
+        
+        gpe.crearPedido(LocalDate.now(), LocalTime.now(), new ArrayList<>(List.of(new ProductoDelPedido(p1, 1), new ProductoDelPedido(p2, 2))), cliente);
+        
         System.out.println(gp.borrarProducto(p2)); //no se debe poder borrar este producto
         
         productos = gp.menu();
