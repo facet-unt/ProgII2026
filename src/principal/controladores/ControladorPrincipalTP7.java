@@ -63,12 +63,12 @@ public class ControladorPrincipalTP7 {
 //        System.out.println("Cantidad de productos: " + productos.size()); //1
 //        for(Producto p : productos)
 //            p.mostrar();
-        
+//        
 //        productos = gp.buscarProductos("Producto");
 //        System.out.println("Cantidad de productos: " + productos.size()); //4
 //        for(Producto p : productos)
 //            p.mostrar();
-        
+//        
 //        productos = gp.buscarProductos("Coca"); //debe devolver una lista vacía
 //        System.out.println("Cantidad de productos: " + productos.size()); //0
 //        for(Producto p : productos)
@@ -83,7 +83,7 @@ public class ControladorPrincipalTP7 {
 //        p1 = gp.obtenerProducto(1);
 //        System.out.println("Después de cambiar los valores");               
 //        p1.mostrar(); //nuevos valores
-        
+//        
 //        p1 = gp.obtenerProducto(10);
 //        System.out.println(gp.modificarProducto(p1, 1, "Producto10", 10.0f, Categoria.PLATO_PRINCIPAL, Estado.NO_DISPONIBLE));        
 
@@ -96,7 +96,7 @@ public class ControladorPrincipalTP7 {
 //        System.out.println("Cantidad de productos luego de borrar uno: " + productos.size());
 //        for(Producto p : productos)
 //            p.mostrar();
-        
+//        
 //        System.out.println(gu.crearUsuario("correo5.cliente@bar.com", "ApeCli5", "NomCli5", Perfil.CLIENTE, "123456", "123456"));
 //        Usuario u = gu.obtenerUsuario("correo5.cliente@bar.com");
 //        Cliente cliente = (Cliente)gu.obtenerUsuario("correo5.cliente@bar.com");
