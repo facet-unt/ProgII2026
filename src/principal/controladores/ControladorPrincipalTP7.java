@@ -4,11 +4,15 @@
  */
 package principal.controladores;
 
+import interfaces.IGestorPedidos;
 import interfaces.IGestorProductos;
 import interfaces.IGestorUsuarios;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import pedidos.modelos.GestorPedidos;
 import pedidos.modelos.Pedido;
 import pedidos.modelos.ProductoDelPedido;
 import productos.modelos.Categoria;
@@ -28,16 +32,17 @@ public class ControladorPrincipalTP7 {
     public static void main(String[] args) {
         IGestorProductos gp = GestorProductos.instanciar();
         IGestorUsuarios gu = GestorUsuarios.instanciar();
+        IGestorPedidos gpe = GestorPedidos.instanciar();
     
         //<editor-fold defaultstate="collapsed" desc="Creación de productos">
         //Ejecutar una única vez y comprobar que se guarden en el archivo los productos
         //Luego comentar todo este bloque para probar las otras secciones
-//        System.out.println(gp.crearProducto(1, "Producto1", 1.0f, Categoria.ENTRADA, Estado.DISPONIBLE));
-//        System.out.println(gp.crearProducto(2, "Pizza2", 2.0f, Categoria.PLATO_PRINCIPAL, Estado.DISPONIBLE));
-//        System.out.println(gp.crearProducto(3, "Producto3", 3.0f, Categoria.POSTRE, Estado.DISPONIBLE));
-//        System.out.println(gp.crearProducto(4, "Producto4", 4.0f, Categoria.POSTRE, Estado.DISPONIBLE));
-//        System.out.println(gp.crearProducto(5, "Producto5", 4.0f, Categoria.ENTRADA, Estado.DISPONIBLE));
-//        System.out.println(gp.crearProducto(6, "Pizza6", 4.0f, Categoria.PLATO_PRINCIPAL, Estado.DISPONIBLE));
+        System.out.println(gp.crearProducto(1, "Producto1", 1.0f, Categoria.ENTRADA, Estado.DISPONIBLE));
+        System.out.println(gp.crearProducto(2, "Pizza2", 2.0f, Categoria.PLATO_PRINCIPAL, Estado.DISPONIBLE));
+        System.out.println(gp.crearProducto(3, "Producto3", 3.0f, Categoria.POSTRE, Estado.DISPONIBLE));
+        System.out.println(gp.crearProducto(4, "Producto4", 4.0f, Categoria.POSTRE, Estado.DISPONIBLE));
+        System.out.println(gp.crearProducto(5, "Producto5", 4.0f, Categoria.ENTRADA, Estado.DISPONIBLE));
+        System.out.println(gp.crearProducto(6, "Pizza6", 4.0f, Categoria.PLATO_PRINCIPAL, Estado.DISPONIBLE));
 //        //</editor-fold>
         
         
@@ -57,7 +62,7 @@ public class ControladorPrincipalTP7 {
         //<editor-fold defaultstate="collapsed" desc="Verificación de la existencia de un producto">
         System.out.println(gp.existeEsteProducto(gp.obtenerProducto(6))); //true
         System.out.println(gp.existeEsteProducto(gp.obtenerProducto(10))); //false
-        //</editor-fold>
+//        //</editor-fold>
         
         //<editor-fold defaultstate="collapsed" desc="Búsqueda de productos total o parcialmente por su descripción">
         productos = gp.buscarProductos("Producto1");
@@ -102,11 +107,9 @@ public class ControladorPrincipalTP7 {
         Usuario u = gu.obtenerUsuario("correo5.cliente@bar.com");
         Cliente cliente = (Cliente)gu.obtenerUsuario("correo5.cliente@bar.com");
         Producto p2 = gp.obtenerProducto(2);
-        Pedido pe1 = new Pedido(1, 
-            LocalDateTime.now(),             
-            new ArrayList<>(List.of(new ProductoDelPedido(p1, 1), new ProductoDelPedido(p2, 2))), 
-            cliente
-        );
+        Pedido pe1 = new Pedido(1, LocalDateTime.now(), new ArrayList<>(List.of(new ProductoDelPedido(p1, 1), new ProductoDelPedido(p2, 2))), cliente);
+        System.out.println(gpe.crearPedido(LocalDate.now(), LocalTime.now(),new ArrayList<>(List.of(new ProductoDelPedido(p1, 1), new ProductoDelPedido(p2, 2))), cliente));
+        Pedido pe2 = gpe.obtenerPedido(1);
         System.out.println(gp.borrarProducto(p2)); //no se debe poder borrar este producto
         
         productos = gp.menu();

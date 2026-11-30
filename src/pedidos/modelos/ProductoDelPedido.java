@@ -38,8 +38,6 @@ public class ProductoDelPedido {
     public String toString() {
         return "Producto: " + producto +" - Cant: " + cantidad;
     }
-
-    
     
     @Override
     public int hashCode() {

@@ -106,6 +106,7 @@ public class GestorProductos implements IGestorProductos{
         ordenado.addAll(prods);
         ordenado.sort(CatYDescComp);
         
+        System.out.println(guardarProductos());
         return ordenado;
     }
     

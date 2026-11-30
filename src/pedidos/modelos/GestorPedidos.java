@@ -105,7 +105,8 @@ public class GestorPedidos implements IGestorPedidos
     public boolean hayPedidosConEsteCliente(Cliente cliente)
     {
         for(Pedido p: pedidos){
-           if(p.verCliente().equals(cliente)){
+           if(p.verCliente().equals(cliente))
+           {
                return true;
            } 
     }
@@ -115,13 +116,18 @@ public class GestorPedidos implements IGestorPedidos
     @Override
     public boolean hayPedidosConEsteProducto(Producto producto)
     {
-        if (producto == null){
+        if (producto == null) 
+        {
             return false;
         }
-        for (Pedido p : pedidos){
-            for (ProductoDelPedido pdp : p.verProductoDelPedido()){
-                if (producto.equals(pdp.verProducto()))
+        for (Pedido p : pedidos) 
+        {
+            for (ProductoDelPedido pdp : p.verProductoDelPedido()) 
+            {
+                if (pdp.verProducto()!= null && pdp.verProducto().equals(producto)) 
+                {
                     return true;
+                }
             }
         }
         return false;
