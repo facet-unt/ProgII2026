@@ -9,33 +9,31 @@ package productos.modelos;
  * @author lourdes
  */
 public enum Estado {
-    DISPONIBLE("disponible"),NO_DISPONIBLE("no disponible");
-    
+    DISPONIBLE("disponible"), NO_DISPONIBLE("no disponible");
+
     private final String descripcion;
-    
-    
+
     //====================================
     //      Metodos de Estado
     //====================================
-    
-@Override
-    public String toString(){
+    @Override
+    public String toString() {
         return descripcion;
     }
     //====================================
     //      Constructor de Estado
     //====================================
-    
-    Estado(String descripcion){
+
+    Estado(String descripcion) {
         this.descripcion = descripcion;
     }
-    public static Estado desdeDescripcion(String descripcion) {
-    for (Estado estado : Estado.values()) {
-        if (estado.descripcion.equals(descripcion)) {
-            return estado;
-        }
-    }
-    return null;
-}
-}
 
+    public static Estado desdeDescripcion(String descripcion) {
+        for (Estado estado : Estado.values()) {
+            if (estado.descripcion.equals(descripcion)) {
+                return estado;
+            }
+        }
+        return null;
+    }
+}

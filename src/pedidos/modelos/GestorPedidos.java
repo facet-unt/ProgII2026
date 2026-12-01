@@ -21,7 +21,7 @@ import java.util.Collections;
 public class GestorPedidos implements IGestorPedidos {
 
     private static GestorPedidos instancia;
-   private List<Pedido> pedidos;
+    private List<Pedido> pedidos;
 
     public static final String EXITO = "Pedido creado/modificado con éxito";
     public static final String ERROR_FECHA = "La fecha del pedido es incorrecta";
@@ -47,7 +47,7 @@ public class GestorPedidos implements IGestorPedidos {
 
     @Override
     public String crearPedido(LocalDate fecha, LocalTime hora,
-        List<ProductoDelPedido> productosDelPedido, Cliente cliente) {
+            List<ProductoDelPedido> productosDelPedido, Cliente cliente) {
         if (fecha == null) {
             return ERROR_FECHA;
         }
@@ -70,15 +70,15 @@ public class GestorPedidos implements IGestorPedidos {
     }
 
     @Override
-public List<Pedido> verPedidos() {
-    List<Pedido> pedidosOrdenados = new ArrayList<>(pedidos);
+    public List<Pedido> verPedidos() {
+        List<Pedido> pedidosOrdenados = new ArrayList<>(pedidos);
 
-    Collections.sort(pedidosOrdenados,
-        (p1, p2) -> p1.verNumero() - p2.verNumero()
-    );
+        Collections.sort(pedidosOrdenados,
+                (p1, p2) -> p1.verNumero() - p2.verNumero()
+        );
 
-    return pedidosOrdenados;
-}
+        return pedidosOrdenados;
+    }
 
     @Override
     public boolean existeEstePedido(Pedido pedido) {

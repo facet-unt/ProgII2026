@@ -1,6 +1,13 @@
-
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Enum.java to edit this template
+ */
 package pedidos.modelos;
 
+/**
+ *
+ * @author lourdes
+ */
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import usuarios.modelos.Cliente;
@@ -19,7 +26,6 @@ public class Pedido {
     //====================================
     //      Métodos de Pedido
     //====================================
-
     public void mostrar() {
         System.out.printf("\nNro: %d                      Estado: %s", numero, estado);
         System.out.printf("\nFecha: %tF       \tHora: %tR \n", fechaYHora, fechaYHora);
@@ -70,9 +76,8 @@ public class Pedido {
     }
 
     public List<ProductoDelPedido> verProductoDelPedido() {
-    return productos;
-}
-    
+        return productos;
+    }
 
     public void asignarProductoDelPedido(int cantidad, Producto p) {
         ProductoDelPedido pdp = new ProductoDelPedido(p, cantidad);
@@ -107,7 +112,6 @@ public class Pedido {
     //====================================
     //      Constructores de Pedido
     //====================================
-
     public Pedido(int numero, LocalDateTime fechaYHora, List<ProductoDelPedido> pdp, Cliente cliente) {
         this.numero = numero;
         this.cliente = cliente;

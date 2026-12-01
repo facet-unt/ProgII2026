@@ -1,6 +1,13 @@
-
+ ///*
+// * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+// * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+// */
 package productos.modelos;
 
+/**
+ *
+ * @author lourdes
+ */
 public class Producto {
 
     private int codigo;
@@ -12,7 +19,6 @@ public class Producto {
     //====================================
     //      Métodos de Producto
     //====================================
-
     public int verCodigo() {
         return codigo;
     }
@@ -56,7 +62,6 @@ public class Producto {
     //====================================
     //      Constructor de Producto
     //====================================
-
     public Producto(int codigo, String descripcion,
             Categoria categoria, Estado estado, float precio) {
         this.codigo = codigo;

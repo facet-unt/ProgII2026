@@ -9,6 +9,7 @@ import interfaces.IGestorUsuarios;
 import pedidos.modelos.GestorPedidos;
 import java.util.List;
 import java.util.Collections;
+
 /**
  *
  * @author lourdes
@@ -76,42 +77,42 @@ public class GestorUsuarios implements IGestorUsuarios {
     }
 
     public List<Usuario> verUsuarios() {
-    List<Usuario> usuariosOrdenados = new ArrayList<>(usuarios);
+        List<Usuario> usuariosOrdenados = new ArrayList<>(usuarios);
 
-    Collections.sort(usuariosOrdenados, (u1, u2) -> {
-        int resultado = u1.verApellido().compareTo(u2.verApellido());
+        Collections.sort(usuariosOrdenados, (u1, u2) -> {
+            int resultado = u1.verApellido().compareTo(u2.verApellido());
 
-        if (resultado == 0) {
-            return u1.verNombre().compareTo(u2.verNombre());
-        }
+            if (resultado == 0) {
+                return u1.verNombre().compareTo(u2.verNombre());
+            }
 
-        return resultado;
-    });
+            return resultado;
+        });
 
-    return usuariosOrdenados;
-}
-
-    public List<Usuario> buscarUsuarios(String apellido) {
-    List<Usuario> encontrados = new ArrayList<>();
-
-    for (Usuario usuario : usuarios) {
-        if (usuario.verApellido().contains(apellido)) {
-            encontrados.add(usuario);
-        }
+        return usuariosOrdenados;
     }
 
-    Collections.sort(encontrados, (u1, u2) -> {
-        int resultado = u1.verApellido().compareTo(u2.verApellido());
+    public List<Usuario> buscarUsuarios(String apellido) {
+        List<Usuario> encontrados = new ArrayList<>();
 
-        if (resultado == 0) {
-            return u1.verNombre().compareTo(u2.verNombre());
+        for (Usuario usuario : usuarios) {
+            if (usuario.verApellido().contains(apellido)) {
+                encontrados.add(usuario);
+            }
         }
 
-        return resultado;
-    });
+        Collections.sort(encontrados, (u1, u2) -> {
+            int resultado = u1.verApellido().compareTo(u2.verApellido());
 
-    return encontrados;
-}
+            if (resultado == 0) {
+                return u1.verNombre().compareTo(u2.verNombre());
+            }
+
+            return resultado;
+        });
+
+        return encontrados;
+    }
 
     public boolean existeEsteUsuario(Usuario usuario) {
         for (Usuario unUsuario : usuarios) {
@@ -130,22 +131,23 @@ public class GestorUsuarios implements IGestorUsuarios {
         }
         return null;
     }
+
     @Override
-public String borrarUsuario(Usuario usuario) {
-    if (!usuarios.contains(usuario)) {
-        return "No existe el usuario especificado";
-    }
-
-    if (usuario instanceof Cliente) {
-        Cliente cliente = (Cliente) usuario;
-
-        if (GestorPedidos.instanciar().hayPedidosConEsteCliente(cliente)) {
-            return "No se puede borrar el usuario porque tiene pedidos asociados";
+    public String borrarUsuario(Usuario usuario) {
+        if (!usuarios.contains(usuario)) {
+            return "No existe el usuario especificado";
         }
-    }
 
-    usuarios.remove(usuario);
-    return "Usuario eliminado con éxito";
-}
+        if (usuario instanceof Cliente) {
+            Cliente cliente = (Cliente) usuario;
+
+            if (GestorPedidos.instanciar().hayPedidosConEsteCliente(cliente)) {
+                return "No se puede borrar el usuario porque tiene pedidos asociados";
+            }
+        }
+
+        usuarios.remove(usuario);
+        return "Usuario eliminado con éxito";
+    }
 
 }

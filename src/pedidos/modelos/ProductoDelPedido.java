@@ -9,15 +9,17 @@ import productos.modelos.Producto;
 
 /**
  *
- * @author foxeen
+ * @author lourdes
  */
 public class ProductoDelPedido {
+
     int cantidad;
     private Producto producto;
-    
-    public void  mostrar(){
-        System.out.println("["+ producto.verCodigo() + "] "+producto.verDescripcion()+ "    $"+ String.format("%.2f",producto.verPrecio()) + "             " +  this.cantidad);
+
+    public void mostrar() {
+        System.out.println("[" + producto.verCodigo() + "] " + producto.verDescripcion() + "    $" + String.format("%.2f", producto.verPrecio()) + "             " + this.cantidad);
     }
+
     public int verCantidad() {
         return cantidad;
     }
@@ -36,11 +38,9 @@ public class ProductoDelPedido {
 
     @Override
     public String toString() {
-        return "Producto: " + producto +" - Cant: " + cantidad;
+        return "Producto: " + producto + " - Cant: " + cantidad;
     }
 
-    
-    
     @Override
     public int hashCode() {
         int hash = 3;
@@ -63,12 +63,9 @@ public class ProductoDelPedido {
         return Objects.equals(this.producto, other.producto);
     }
 
-    
-    
     public ProductoDelPedido(Producto producto, int cantidad) {
         this.cantidad = cantidad;
         this.producto = producto;
     }
-    
-    
+
 }
