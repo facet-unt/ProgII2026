@@ -235,7 +235,7 @@ public class GestorProductos implements IGestorProductos {
      */
     @Override
     public String borrarProducto(Producto producto) {
-        if (existeEsteProducto(producto)) {
+        if (existeEsteProducto(producto)){
             IGestorPedidos gp = GestorPedidos.instanciar();
             if (!(gp.hayPedidosConEsteProducto(producto))) {
                 lista.remove(producto);

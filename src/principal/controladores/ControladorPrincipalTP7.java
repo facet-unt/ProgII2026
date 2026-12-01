@@ -4,14 +4,14 @@
  */
 package principal.controladores;
 
+import interfaces.IGestorPedidos;
 import interfaces.IGestorProductos;
 import interfaces.IGestorUsuarios;
-import java.time.LocalDateTime;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
-import pedidos.modelos.Pedido;
+import pedidos.modelos.GestorPedidos;
 import pedidos.modelos.ProductoDelPedido;
 import productos.modelos.Categoria;
 import productos.modelos.Estado;
@@ -30,6 +30,7 @@ public class ControladorPrincipalTP7 {
     public static void main(String[] args) {
         IGestorProductos gp = GestorProductos.instanciar();
         IGestorUsuarios gu = GestorUsuarios.instanciar();
+        IGestorPedidos gped= GestorPedidos.instanciar();
     
         //<editor-fold defaultstate="collapsed" desc="Creación de productos">
         //Ejecutar una única vez y comprobar que se guarden en el archivo los productos
@@ -104,7 +105,8 @@ public class ControladorPrincipalTP7 {
         Usuario u = gu.obtenerUsuario("correo5.cliente@bar.com");
         Cliente cliente = (Cliente)gu.obtenerUsuario("correo5.cliente@bar.com");
         Producto p2 = gp.obtenerProducto(2);
-        Pedido pe1 = new Pedido(1, LocalDate.now(), LocalTime.now(), new ArrayList<>(List.of(new ProductoDelPedido(p1, 1), new ProductoDelPedido(p2, 2))), cliente);
+        p1 = gp.obtenerProducto(1);
+        System.out.println(gped.crearPedido(LocalDate.now(), LocalTime.now(), new ArrayList<>(List.of(new ProductoDelPedido(p1, 1), new ProductoDelPedido(p2, 2))), cliente));
         System.out.println(gp.borrarProducto(p2)); //no se debe poder borrar este producto
         
         productos = gp.menu();
