@@ -7,10 +7,10 @@ import interfaces.IControladorUsuarios;
 import java.awt.event.ActionEvent;
 import javax.swing.JOptionPane;
 import javax.swing.UIManager;
-//import pedidos.controladores.ControladorPedidos;
+import pedidos.controladores.ControladorPedidos;
 import principal.vistas.VentanaPrincipal;
 import productos.controladores.ControladorProductos;
-//import usuarios.controladores.ControladorUsuarios;
+import usuarios.controladores.ControladorUsuarios;
 
 public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal {
     private VentanaPrincipal ventana;
@@ -36,7 +36,7 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
 
     @Override
     public void btnUsuariosClic(ActionEvent evt) {
-//        new ControladorUsuarios(this.ventana);
+        new ControladorUsuarios(this.ventana);
     }
 
     @Override
@@ -46,7 +46,7 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
 
     @Override
     public void btnPedidosClic(ActionEvent evt) {
-//        new ControladorPedidos(this.ventana);
+        new ControladorPedidos(this.ventana);
     }
     
     

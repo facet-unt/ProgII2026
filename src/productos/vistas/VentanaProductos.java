@@ -6,12 +6,13 @@ package productos.vistas;
 
 import interfaces.IControladorProductos;
 import java.awt.Frame;
+import javax.swing.JDialog;
 
 /**
  *
  * @author tobias150
  */
-public class VentanaProductos extends javax.swing.JDialog {
+public class VentanaProductos extends JDialog {
     private IControladorProductos controlador;
     /**
      * Creates new form VentanaProductos
