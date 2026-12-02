@@ -6,6 +6,9 @@ package productos.controladores;
 
 import java.util.Map;
 import javax.swing.JOptionPane;
+import interfaces.IControladorAMProducto;
+import interfaces.IGestorProductos;
+import java.awt.event.ActionEvent;
 import productos.modelos.Categoria;
 import productos.modelos.Estado;
 import productos.modelos.GestorProductos;
@@ -16,9 +19,11 @@ import productos.vistas.VentanaMDProducto;
  *
  * @author tinytuber2
  */
-public class ControladorMDProducto {
+public class ControladorMDProducto implements IControladorAMProducto {
+
     private VentanaMDProducto vista;
     private Producto producto;
+    private final IGestorProductos gp = GestorProductos.instanciar();
     
     public ControladorMDProducto(VentanaMDProducto vista, Producto producto){
             this.vista = vista;
@@ -26,39 +31,41 @@ public class ControladorMDProducto {
 
     }
     
-    public void iniciarVista(){
-        if (this.vista != null){
+    public void iniciarVista() {
+        if (this.vista != null) {
+            this.vista.setTitle(TITULO_MODIFICAR);
+            this.vista.cargarProducto(this.producto);
             this.vista.setLocationRelativeTo(null);
             this.vista.setVisible(true);
         }
     }
     
-    public void btnCancelarClic(){
+    @Override
+    public void btnCancelarClic(ActionEvent evt) {
         this.vista.dispose();
     }
     
-    public void btnAceptarClic(){
+    @Override
+    public void btnAceptarClic(ActionEvent evt) {
         Map<String, Object> datos = this.vista.verDatos();
-        try{
-           //Se comprueban los datos que nos envia la lista
-           String descripcion = (String) datos.get("descripcion");
-           float precio = Float.parseFloat((String)datos.get("precio"));
-           Categoria categoria = (Categoria) datos.get("categoria");
-           Estado estado = (Estado) datos.get("Estado");
-           String proceso = GestorProductos.instanciar().modificarProducto(this.producto, this.producto.verCodigo(), descripcion, precio, categoria, estado);
-           //Intentamos crear un producto, si no se hace se vera en la terminal
-           System.out.println(proceso);
-           
-           if (proceso.equals(GestorProductos.EXITO))
-               this.vista.dispose();
-       } catch (NumberFormatException ex) {
+        try {
+            String descripcion = (String) datos.get("descripcion");
+            float precio = Float.parseFloat((String) datos.get("precio"));
+            Categoria categoria = (Categoria) datos.get("categoria");
+            Estado estado = (Estado) datos.get("estado");
+            String proceso = this.gp.modificarProducto(this.producto, descripcion, precio, categoria, estado);
+            if (proceso.equals(IGestorProductos.EXITO)) {
+                this.vista.dispose();
+            } else {
+                JOptionPane.showMessageDialog(this.vista, proceso, TITULO_MODIFICAR, JOptionPane.ERROR_MESSAGE);
+            }
+        } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(
-            vista,
-            "Código y precio deben ser números válidos.",
-            "Error de formato",
-            JOptionPane.ERROR_MESSAGE
-        );
-       }
-       
+                    this.vista,
+                    "El precio debe ser un número válido.",
+                    TITULO_MODIFICAR,
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
     }
 }

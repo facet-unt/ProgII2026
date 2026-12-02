@@ -4,15 +4,9 @@
  */
 package productos.modelos;
 
-import static interfaces.IGestorProductos.CREACION_ERROR;
-import static interfaces.IGestorProductos.CREACION_OK;
-import static interfaces.IGestorProductos.ERROR_PROD_EN_PED;
-import static interfaces.IGestorProductos.ESCRITURA_ERROR;
-import static interfaces.IGestorProductos.ESCRITURA_OK;
-import static interfaces.IGestorProductos.LECTURA_ERROR;
-import static interfaces.IGestorProductos.LECTURA_OK;
-import principal.controladores.interfaces.IGestorPedidos;
-import principal.controladores.interfaces.IGestorProductos;
+
+import interfaces.IGestorPedidos;
+import interfaces.IGestorProductos;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -35,6 +29,16 @@ import pedidos.modelos.GestorPedidos;
  * @author homep
  */
 public class GestorProductos implements IGestorProductos{
+    
+    private static final String BASE_DE_DATOS = "./src/media/productos.txt";
+    private static final String DIR = "./src/media";
+    private static final String LECTURA_OK = "Se pudieron leer los productos";
+    private static final String LECTURA_ERROR = "Error al leer los productos";
+    private static final String CREACION_OK = "Se pudo crear el archivo de productos";
+    private static final String CREACION_ERROR = "Error al crear el archivo de productos";
+    private static final String ESCRITURA_OK = "Se pudieron guardar los productos";
+    private static final String ESCRITURA_ERROR = "Error al guardar los productos";
+    private static final String ERROR_PROD_EN_PED = "No se puede borrar el producto porque hay pedidos con el mismo";
     
     /** Lista en memoria que almacena los productos registrados. */
     private final List<Producto> productos = new ArrayList<>();
@@ -139,8 +143,7 @@ public class GestorProductos implements IGestorProductos{
         return proceso;
     }
     
-<<<<<<< HEAD
-=======
+
     /**
      * {@inheritDoc}
      * <p>
@@ -148,12 +151,11 @@ public class GestorProductos implements IGestorProductos{
      * {@link #BASE_DE_DATOS} y restaura los valores previos si falla la escritura.
      */
     @Override
->>>>>>> 51de186c92a2d132dc56cedc02f7e45b7b1e58c8
-    public String modificarProducto(Producto productoAModificar, int codigo, String descripcion, float precio, Categoria categoria, Estado estado) {
+    public String modificarProducto(Producto productoAModificar, String descripcion, float precio, Categoria categoria, Estado estado) {
         if (productoAModificar == null || !productos.contains(productoAModificar)) {
             return PRODUCTO_INEXISTENTE;
         }
-        String proceso = corroborarDatos(codigo, descripcion, precio, categoria, estado);
+        String proceso = corroborarDatos(productoAModificar.verCodigo(), descripcion, precio, categoria, estado);
         if (!proceso.equals(VALIDACION_EXITO)) {
             return proceso;
         }
@@ -336,8 +338,5 @@ public class GestorProductos implements IGestorProductos{
        return this.productos;
    }
 
-    @Override
-    public String modificarProducto(Producto productoAModificar, String descripcion, float precio, Categoria categoria, Estado estado) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
+    
 }

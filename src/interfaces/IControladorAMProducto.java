@@ -1,4 +1,4 @@
-package principal.controladores.interfaces;
+package interfaces;
 
 import java.awt.event.ActionEvent;
 

@@ -4,7 +4,7 @@
  */
 package pedidos.modelos;
 
-import principal.controladores.interfaces.IGestorPedidos;
+import interfaces.IGestorPedidos;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;

@@ -8,14 +8,12 @@ import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.util.List;
 import javax.swing.JOptionPane;
-import principal.controladores.interfaces.IControladorProductos;
-import principal.controladores.interfaces.IGestorProductos;
-import productos.interfaces.IControladorDLProductoConfirmar;
-import productos.interfaces.IControladorMDProducto;
+import interfaces.IControladorProductos;
+import interfaces.IGestorProductos;
+import javax.swing.JFrame;
 import productos.modelos.GestorProductos;
 import productos.modelos.Producto;
-import productos.vistas.ProductosTabelModel;
-import productos.vistas.VentanaDLProductoConfirmar;
+import productos.modelos.ModeloTablaProductos;
 import productos.vistas.VentanaMDProducto;
 import productos.vistas.VentanaNWProducto;
 import productos.vistas.VentanaProductos;
@@ -24,18 +22,18 @@ import productos.vistas.VentanaProductos;
  *
  * @author tinytuber2
  */
-public class ControladorProducto implements IControladorProductos{
+public class ControladorProductos implements IControladorProductos{
     private  VentanaProductos vista;
-    private final IGestorProductos gprod = (IGestorProductos) GestorProductos.instanciar();
+    private final IGestorProductos gprod = GestorProductos.instanciar();    
     
-    
-    public ControladorProducto(VentanaProductos vista) {
-        this.vista = vista;
+    public ControladorProductos(JFrame ventanaPadre) {
+        this.vista = new VentanaProductos(ventanaPadre,this);
+        this.iniciarVista();
     }
     
     public void iniciarVista() {
         vista.setTitle(TITULO_VENTANA);
-        vista.asignarModeloTabla(new ProductosTabelModel(gprod.verProductos()));
+        vista.asignarModeloTabla(new ModeloTablaProductos(gprod.menu()));
         vista.setLocationRelativeTo(null);
         vista.setVisible(true);
     }
@@ -51,8 +49,8 @@ public class ControladorProducto implements IControladorProductos{
         VentanaNWProducto vnw  = new VentanaNWProducto(vista);
         ControladorNWProducto controlNW = new ControladorNWProducto(vnw);
         vnw.asignarControlador(controlNW);
-        this.vista.verModeloTabla().actualizarLista();
         controlNW.iniciarVista();
+        this.vista.verModeloTabla().actualizarLista();
     }
 
     @Override
@@ -64,12 +62,13 @@ public class ControladorProducto implements IControladorProductos{
         }
 
         VentanaMDProducto vmd = new VentanaMDProducto(vista);
-        IControladorMDProducto ctrl = (IControladorMDProducto) new ControladorMDProducto(vmd, seleccionado);
+        ControladorMDProducto ctrl = new ControladorMDProducto(vmd, seleccionado);
         vmd.asignarControlador(ctrl);
         ctrl.iniciarVista();
         this.actualizarTabla();
     }
 
+    
     @Override
     public void btnBorrarClic(ActionEvent evt) {
         Producto seleccionado = vista.verProductoSeleccionado();
@@ -77,9 +76,19 @@ public class ControladorProducto implements IControladorProductos{
             mostrarAvisoSeleccion("Selecciona un producto para borrar.");
             return;
         }
-        VentanaDLProductoConfirmar vdl = new VentanaDLProductoConfirmar(this.vista);
-        IControladorDLProductoConfirmar ctrl = new ControladorDLProductoConfirmar(vdl, seleccionado);
-        vdl.asignarControlador(ctrl);
+        int opcion = JOptionPane.showConfirmDialog(
+                this.vista,
+                MENSAJE_CONFIRMACION,
+                TITULO_VENTANA,
+                JOptionPane.YES_NO_OPTION
+        );
+        if (opcion == JOptionPane.YES_OPTION) {
+            String resultado = this.gprod.borrarProducto(seleccionado);
+            if (!resultado.equals(IGestorProductos.EXITO_BORRAR)) {
+                JOptionPane.showMessageDialog(this.vista, resultado, TITULO_VENTANA, JOptionPane.ERROR_MESSAGE);
+            }
+            this.actualizarTabla();
+        }
     }
 
     @Override
@@ -95,25 +104,16 @@ public class ControladorProducto implements IControladorProductos{
     }
     
     private void filtrarPorDescripcion() {
-        String texto = vista.verTextoDescripcion().trim().toLowerCase();
-        List<Producto> todos = gprod.verProductos();
-
+        String texto = vista.verTextoDescripcion().trim();
         if (texto.isEmpty()) {
-            vista.verModeloTabla().actualizarLista(todos);
-            return;
+            vista.verModeloTabla().actualizarLista(this.gprod.menu());
+        } else {
+            vista.verModeloTabla().actualizarLista(this.gprod.buscarProductos(texto));
         }
-    
-        //Esto lo hizo la Ia, hay que comprenderlo aun
-        List<Producto> filtrados = todos.stream()
-            .filter(p -> p.verDescripcion() != null
-                    && p.verDescripcion().toLowerCase().contains(texto))
-            .toList();
-
-        vista.verModeloTabla().actualizarLista(filtrados);
     }
 
     private void actualizarTabla() {
-        vista.verModeloTabla().actualizarLista(this.gprod.verProductos());
+        vista.verModeloTabla().actualizarLista(this.gprod.menu());
     }
 
     private void mostrarAvisoSeleccion(String mensaje) {

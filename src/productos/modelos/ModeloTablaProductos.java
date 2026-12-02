@@ -1,10 +1,10 @@
-package productos.vistas;
+package productos.modelos;
 
 
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.table.DefaultTableModel;
-import principal.controladores.interfaces.IGestorProductos;
+import javax.swing.table.AbstractTableModel;
+import interfaces.IGestorProductos;
 import productos.modelos.GestorProductos;
 import productos.modelos.Producto;
 import usuarios.modelos.Usuario;
@@ -18,13 +18,13 @@ import usuarios.modelos.Usuario;
  *
  * @author tinytuber2
  */
-public final class ProductosTabelModel extends DefaultTableModel {
+public final class ModeloTablaProductos extends AbstractTableModel {
     private final String[] columnas = {"Codigo", "Descripcion", "Categoria", "Estado", "Precio"};
-    private final IGestorProductos gp = (IGestorProductos) GestorProductos.instanciar();
+    private final IGestorProductos gp = GestorProductos.instanciar();
     private  List<Producto> listaProductos;
     
     
-    public ProductosTabelModel (List<Producto> listaDeProductos){
+    public ModeloTablaProductos (List<Producto> listaDeProductos){
         this.listaProductos = new ArrayList<>();
         actualizarLista();
     }
@@ -34,7 +34,7 @@ public final class ProductosTabelModel extends DefaultTableModel {
     //======================
     //Actualiza la lista con los datos actuales de gestor de productos
     public void actualizarLista() {
-        List<Producto> listaActualizada = gp.verProductos();
+        List<Producto> listaActualizada = gp.menu();
         this.listaProductos = (listaActualizada != null)? new ArrayList<>(listaActualizada) : new ArrayList<>();
         fireTableDataChanged();
     }

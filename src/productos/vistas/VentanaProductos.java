@@ -4,10 +4,9 @@
  */
 package productos.vistas;
 
-import java.util.Comparator;
-import principal.controladores.interfaces.IControladorProductos;
-import principal.controladores.interfaces.IGestorProductos;
-import productos.modelos.Categoria;
+import productos.modelos.ModeloTablaProductos;
+import interfaces.IControladorProductos;
+import javax.swing.JFrame;
 import productos.modelos.GestorProductos;
 import productos.modelos.Producto;
 
@@ -20,14 +19,14 @@ public class VentanaProductos extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaProductos.class.getName());
     private IControladorProductos controlador;
-    private ProductosTabelModel modeloTabla;
+    private ModeloTablaProductos modeloTabla;
     
     /**
      * Creates new form VentanaAMUsuarios
      */
         
-public VentanaProductos(java.awt.Frame parent, boolean modal, IControladorProductos controlador) {
-        super(parent, modal);
+public VentanaProductos(JFrame parent, IControladorProductos controlador) {
+        super(parent,true);
         initComponents();
         this.controlador = controlador;
         this.iniciarTabla();
@@ -44,7 +43,7 @@ public VentanaProductos(java.awt.Frame parent, boolean modal, IControladorProduc
 
         btnBuscar = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        txtDescripcion = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         btnNuevo = new javax.swing.JButton();
@@ -59,8 +58,7 @@ public VentanaProductos(java.awt.Frame parent, boolean modal, IControladorProduc
 
         jLabel1.setText("Descripcion");
 
-        jTextField1.setText("jTextField1");
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
+        txtDescripcion.addActionListener(this::txtDescripcionActionPerformed);
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -97,7 +95,7 @@ public VentanaProductos(java.awt.Frame parent, boolean modal, IControladorProduc
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel1)
                         .addGap(18, 18, 18)
-                        .addComponent(jTextField1))
+                        .addComponent(txtDescripcion))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 375, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -115,7 +113,7 @@ public VentanaProductos(java.awt.Frame parent, boolean modal, IControladorProduc
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnBuscar)
                     .addComponent(jLabel1)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -153,9 +151,9 @@ public VentanaProductos(java.awt.Frame parent, boolean modal, IControladorProduc
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
         controlador.btnBuscarClic(evt);    }//GEN-LAST:event_btnBuscarActionPerformed
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void txtDescripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDescripcionActionPerformed
         this.controlador.btnBuscarClic(evt);
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_txtDescripcionActionPerformed
 
     /**
      * @param args the command line arguments
@@ -163,21 +161,21 @@ public VentanaProductos(java.awt.Frame parent, boolean modal, IControladorProduc
     
     
     private void iniciarTabla(){
-        this.modeloTabla = new ProductosTabelModel(GestorProductos.instanciar().verProductos());
+        this.modeloTabla = new ModeloTablaProductos(GestorProductos.instanciar().menu());
         jTable1.setModel(modeloTabla);
     }
     
-    public void asignarModeloTabla(ProductosTabelModel modelo) {
+    public void asignarModeloTabla(ModeloTablaProductos modelo) {
         this.modeloTabla = modelo;
         jTable1.setModel(modelo);
     }
     
-    public ProductosTabelModel verModeloTabla() {
+    public ModeloTablaProductos verModeloTabla() {
         return modeloTabla;
     }
 
     public String verTextoDescripcion() {
-        return jTextField1.getText();
+        return txtDescripcion.getText();
     }
 
     public Producto verProductoSeleccionado() {
@@ -198,7 +196,7 @@ public VentanaProductos(java.awt.Frame parent, boolean modal, IControladorProduc
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTextField txtDescripcion;
     // End of variables declaration//GEN-END:variables
 
     

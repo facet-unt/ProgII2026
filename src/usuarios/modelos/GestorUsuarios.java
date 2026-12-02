@@ -4,7 +4,9 @@
  */
 package usuarios.modelos;
 
-import principal.controladores.interfaces.IGestorUsuarios;
+
+import interfaces.IGestorUsuarios;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -25,15 +27,18 @@ public class GestorUsuarios implements IGestorUsuarios{
     private static final List<Usuario> usuarios = new ArrayList<>();
     /** Comparador que ordena usuarios alfabéticamente por apellido y luego por nombre sin distinguir mayúsculas. */
     private final Comparator<Usuario> comparadorApellyNom = Comparator.comparing(Usuario::verApellido,String.CASE_INSENSITIVE_ORDER).thenComparing(Usuario::verNombre,String.CASE_INSENSITIVE_ORDER);
-
+    
+    private static final String BASE_DE_DATOS = "./src/media/usuarios.txt";
+    private static final String DIR = "./src/media";
+    private static final String LECTURA_OK = "Se pudieron leer los usuarios";
+    private static final String LECTURA_ERROR = "Error al leer los usuarios";
+    private static final String CREACION_OK = "Se pudo crear el archivo de usuarios";
+    private static final String CREACION_ERROR = "Error al crear el archivo de usuarios";
+    private static final String ESCRITURA_OK = "Se pudieron guardar los usuarios";
+    private static final String ESCRITURA_ERROR = "Error al guardar los usuarios";
     //=======================
     //      Singleton
     //=======================
-<<<<<<< HEAD
-    private static final GestorUsuarios instancia = new GestorUsuarios();
-    public GestorUsuarios(){}
-=======
->>>>>>> 51de186c92a2d132dc56cedc02f7e45b7b1e58c8
     
     /**
      * Instancia única de {@link GestorUsuarios} creada de forma anticipada.
@@ -42,7 +47,9 @@ public class GestorUsuarios implements IGestorUsuarios{
     /**
      * Inicializa la instancia única del gestor de usuarios.
      */
-    private GestorUsuarios(){}
+    private GestorUsuarios(){
+        obtenerUsuariosDesdeTXT();
+    }
     /**
      * Obtiene la instancia única de {@link GestorUsuarios}.
      *
@@ -64,14 +71,14 @@ public class GestorUsuarios implements IGestorUsuarios{
      * @return {@link #VALIDACION_EXITO} si todos los datos son válidos, o la constante de error correspondiente
      */
     private String corroborarDatos(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida){
-        if (correo == null || !correo.contains("@"))
+        if (correo == null || !correo.contains("@") || correo.contains(Usuario.SEPARADOR))
             return ERROR_CORREO;
-        if (apellido == null || apellido.isBlank())
+        if (apellido == null || apellido.isBlank() || apellido.contains(Usuario.SEPARADOR))
             return ERROR_APELLIDO;
-        if (nombre == null || nombre.isBlank()){
+        if (nombre == null || nombre.isBlank() || nombre.contains(Usuario.SEPARADOR)){
             return ERROR_NOMBRE;
         }
-        if (clave == null|| clave.isBlank() || !clave.equals(claveRepetida) || claveRepetida == null || claveRepetida.isBlank())
+        if (clave == null || clave.isBlank() || claveRepetida == null || claveRepetida.isBlank() || !clave.equals(claveRepetida) || clave.contains(Usuario.SEPARADOR))
             return ERROR_CLAVES;
         if (perfil == null)
             return ERROR_PERFIL;
@@ -80,8 +87,7 @@ public class GestorUsuarios implements IGestorUsuarios{
             return USUARIOS_DUPLICADOS;
         
         return VALIDACION_EXITO;
-    }
-    
+    }    
     /**
      * {@inheritDoc}
      */
@@ -90,30 +96,70 @@ public class GestorUsuarios implements IGestorUsuarios{
         String proceso = corroborarDatos(correo, apellido, nombre, perfil, clave, claveRepetida);
         System.out.println();
         
-        if (proceso.equals(VALIDACION_EXITO)){
+        if(proceso.equals(VALIDACION_EXITO)){
             switch (perfil){
                 case Perfil.CLIENTE -> {
                     Usuario u = new Cliente(correo, clave, apellido, nombre);
                     GestorUsuarios.usuarios.add(u);
-                    return EXITO;
                 }
                 
                 case Perfil.EMPLEADO -> {
                     Usuario u1 = new Empleado(correo, clave, apellido, nombre);
                     GestorUsuarios.usuarios.add(u1);
-                    return EXITO;
                 }
                 
                 case Perfil.ENCARGADO -> {
                     Usuario u2 = new Encargado(correo, clave, apellido, nombre);
                     GestorUsuarios.usuarios.add(u2);
-                    return EXITO;
                 }
             }
+            if(this.subirUsuarios().equals(ESCRITURA_ERROR)) {
+                    GestorUsuarios.usuarios.remove(obtenerUsuario(correo));
+                    return ESCRITURA_ERROR;
+                }
+                return EXITO;
+            }
+            return proceso;
             
         }
-        return proceso;
-    }
+        
+        @Override
+        public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida) {
+            if (usuario == null || !usuarios.contains(usuario)) {
+                return USUARIO_INEXISTENTE;
+            }
+            if (apellido == null || apellido.isBlank() || apellido.contains(Usuario.SEPARADOR)) {
+                return ERROR_APELLIDO;
+            }
+            if (nombre == null || nombre.isBlank() || nombre.contains(Usuario.SEPARADOR)) {
+                return ERROR_NOMBRE;
+            }
+            if (clave == null || clave.isBlank() || claveRepetida == null || claveRepetida.isBlank() || !clave.equals(claveRepetida) || clave.contains(Usuario.SEPARADOR)) {
+                return ERROR_CLAVES;
+            }
+            Usuario u = usuarios.get(usuarios.indexOf(usuario));
+            
+            String apellidoAnterior = u.verApellido();
+            String nombreAnterior = u.verNombre();
+            String claveAnterior = u.verClave();
+
+            u.asignarApellido(apellido);
+            u.asignarNombre(nombre);
+            u.asignarClave(clave);
+
+            if (this.subirUsuarios().equals(ESCRITURA_ERROR)) {
+                u.asignarApellido(apellidoAnterior);
+                u.asignarNombre(nombreAnterior);
+                u.asignarClave(claveAnterior);
+                return ESCRITURA_ERROR;
+            }
+            return EXITO;
+        }
+
+    
+    
+    
+    
     /**
      * {@inheritDoc}
      */
@@ -161,6 +207,67 @@ public class GestorUsuarios implements IGestorUsuarios{
         }
         return null;
     }
+    
+    /**
+     * Lee los usuarios almacenados en {@link #BASE_DE_DATOS} utilizando un buffer
+     * y los carga en la lista en memoria. Si el archivo no existe, lo crea vacío.
+     */
+    private void obtenerUsuariosDesdeTXT() {
+        File f = new File(BASE_DE_DATOS);
+        if (f.exists()) {
+            usuarios.clear();
+            try (BufferedReader br = new BufferedReader(new FileReader(f))) {
+                String linea;
+                while ((linea = br.readLine()) != null) {
+                    if (!linea.isBlank()) {
+                        Usuario u = Usuario.desconcatenar(linea);
+                        if (u != null && !usuarios.contains(u)) {
+                            usuarios.add(u);
+                        }
+                    }
+                }
+                System.out.println(LECTURA_OK);
+            } catch (IOException ex) {
+                System.out.println(LECTURA_ERROR);
+            }
+        } else {
+            try {
+                File dir = new File(DIR);
+                if (!dir.exists()) {
+                    dir.mkdirs();
+                }
+                f.createNewFile();
+                System.out.println(CREACION_OK);
+            } catch (IOException ex) {
+                System.out.println(CREACION_ERROR);
+            }
+        }
+    }
+    
+    /**
+     * Guarda la lista actual de usuarios en el archivo {@link #BASE_DE_DATOS}
+     * utilizando un buffer.
+     *
+     * @return {@link #ESCRITURA_OK} si se pudo guardar correctamente, o {@link #ESCRITURA_ERROR} si ocurrió un error
+     */
+    private String subirUsuarios() {
+        File dir = new File(DIR);
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+        Collections.sort(usuarios, comparadorApellyNom);
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(BASE_DE_DATOS))) {
+            for (Usuario u : usuarios) {
+                bw.write(u.concatenar());
+                bw.newLine();
+            }
+            System.out.println(ESCRITURA_OK);
+            return ESCRITURA_OK;
+        } catch (IOException ex) {
+            System.out.println(ESCRITURA_ERROR);
+            return ESCRITURA_ERROR;
+        }
+    }
     /**
      * {@inheritDoc}
      * <p>
@@ -170,12 +277,16 @@ public class GestorUsuarios implements IGestorUsuarios{
     @Override
     public String borrarUsuario(Usuario usuario) {
         if (usuario == null || !usuarios.contains(usuario)) {
-            return ERROR_NO_EXISTE;
+            return USUARIO_INEXISTENTE;
         }
         if (usuario instanceof Cliente && GestorPedidos.instanciar().hayPedidosConEsteCliente((Cliente) usuario)) {
-            return ERROR_USUARIO_CON_PEDIDOS;
+            return PEDIDO_CON_CLIENTE;
         }
         usuarios.remove(usuario);
-        return EXITO_BORRAR;
+        if (this.subirUsuarios().equals(ESCRITURA_ERROR)) {
+            usuarios.add(usuario);
+            return ESCRITURA_ERROR;
+        }
+        return EXITO;
     }
 }

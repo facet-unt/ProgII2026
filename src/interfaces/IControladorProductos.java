@@ -1,15 +1,15 @@
-package principal.controladores.interfaces;
+package interfaces;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 
-public interface IControladorUsuarios {
-    public static final String TITULO_VENTANA = "Usuarios";
-    public static final String MENSAJE_CONFIRMACION = "¿Desea borrar el usuario especificado?";
+public interface IControladorProductos {
+    public static final String TITULO_VENTANA = "Productos";
+    public static final String MENSAJE_CONFIRMACION = "¿Desea borrar el producto especificado?";
 
     /**
      * Acción a ejecutar cuando se selecciona el botón Buscar
-     * Permite filtrar los usuarios según lo escrito en el campo de texto txtApellido
+     * Permite filtrar los productos según lo escrito en el campo de texto txtDescripcion
      * @param evt evento
     */                        
     public void btnBuscarClic(ActionEvent evt);
@@ -17,7 +17,7 @@ public interface IControladorUsuarios {
     /**
      * Acción a ejecutar cuando se selecciona el botón Nuevo
      * @param evt evento
-    */                        
+     */                        
     public void btnNuevoClic(ActionEvent evt);
     
     /**
@@ -37,12 +37,12 @@ public interface IControladorUsuarios {
      * @param evt evento
     */                        
     public void btnVolverClic(ActionEvent evt);
-            
+        
     /**
-     * Acción a ejecutar cuando se presiona Enter en el campo txtApellido
-     * Permite filtrar los usuarios según lo escrito en el campo de texto txtApellido cuando se presiona Enter
+     * Acción a ejecutar cuando se presiona Enter en el campo txtDescripcion
+     * Permite filtrar los productos según lo escrito en el campo de texto txtDescripcion cuando se presiona Enter
      * @param evt evento
     */
-    public void txtApellidoPresionarEnter(KeyEvent evt);
+    public void txtDescripcionPresionarEnter(KeyEvent evt);
     
 }

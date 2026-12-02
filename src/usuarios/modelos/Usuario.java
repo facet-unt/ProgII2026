@@ -13,7 +13,8 @@ import pedidos.modelos.Pedido;
  * @author tinytuber2
  */
 public abstract class Usuario {
-    
+    /** Separador utilizado para serializar y deserializar usuarios en archivo de texto. */
+    public static final String SEPARADOR = ";";
     /** Correo electrónico único del usuario utilizado como identificador de acceso. */
     private String correo;
 
@@ -84,6 +85,7 @@ public abstract class Usuario {
     public String verNombre() {
         return nombre;
     }
+    public abstract Perfil verPerfil();
     
     //====================================
     //      Métodos Set de Usuario
@@ -123,6 +125,42 @@ public abstract class Usuario {
      */
     public void asignarNombre(String nombre) {
         this.nombre = nombre;
+    }
+    
+    public String concatenar() {
+        return correo + SEPARADOR + apellido + SEPARADOR + nombre + SEPARADOR + verPerfil() + SEPARADOR + clave;
+    }
+    
+    /**
+     * Reconstruye una instancia de {@link Usuario} ({@link Cliente}, {@link Empleado}
+     * o {@link Encargado}) a partir de una línea de texto.
+     *
+     * @param linea línea leída desde el archivo de usuarios
+     * @return usuario reconstruido si la línea es válida; {@code null} en caso contrario
+     */
+    public static Usuario desconcatenar(String linea) {
+        if (linea == null || linea.isBlank()) {
+            return null;
+        }
+        String[] datos = linea.split(SEPARADOR);
+        if (datos.length != 5) {
+            return null;
+        }
+        String correo = datos[0].trim();
+        String apellido = datos[1].trim();
+        String nombre = datos[2].trim();
+        Perfil perfil = Perfil.esValido(datos[3].trim());
+        String clave = datos[4].trim();
+
+        if (correo.isBlank() || !correo.contains("@") || apellido.isBlank() || nombre.isBlank() || clave.isBlank() || perfil == null) {
+            return null;
+        }
+        switch (perfil) {
+            case CLIENTE -> { return new Cliente(correo, clave, apellido, nombre); }
+            case EMPLEADO -> { return new Empleado(correo, clave, apellido, nombre); }
+            case ENCARGADO -> { return new Encargado(correo, clave, apellido, nombre); }
+            default -> { return null; }
+        }
     }
     
     // ====================================

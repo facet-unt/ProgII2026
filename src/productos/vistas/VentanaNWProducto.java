@@ -5,11 +5,11 @@
  */
 package productos.vistas;
 
+import interfaces.IControladorAMProducto;
 import java.awt.Dialog;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.JDialog;
-import principal.controladores.interfaces.IControladorAMProducto;
 import productos.modelos.ModeloComboCategorias;
 import productos.modelos.ModeloComboEstados;
 
@@ -27,8 +27,7 @@ public class VentanaNWProducto extends JDialog {
         initComponents();       
         this.comboCategorias.setModel(mcc);
         this.comboEstado.setModel(mce);
-        this.setLocationRelativeTo(null);
-        this.setVisible(true);
+        
     }
     
       

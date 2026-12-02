@@ -1,15 +1,12 @@
 package principal.controladores;
 
-import principal.controladores.interfaces.IControladorPedidos;
-import principal.controladores.interfaces.IControladorPrincipal;
-import principal.controladores.interfaces.IControladorProductos;
-import principal.controladores.interfaces.IControladorUsuarios;
+
+import interfaces.IControladorPrincipal;
 import java.awt.event.ActionEvent;
 import javax.swing.JOptionPane;
 import javax.swing.UIManager;
-import pedidos.controladores.ControladorPedidos;
 import principal.vistas.VentanaPrincipal;
-import productos.controladores.ControladorProducto;
+import productos.controladores.ControladorProductos;
 import usuarios.controladores.ControladorUsuarios;
 
 public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal {
@@ -23,22 +20,31 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
 
     @Override
     public void btnSalirClic(ActionEvent evt) {
-        //Completar
+        int opcion = JOptionPane.showConfirmDialog(this.ventana,
+        MENSAJE_CONFIRMACION,
+        TITULO_VENTANA,
+        JOptionPane.YES_NO_OPTION
+        );
+        if (opcion == JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
     }
 
     @Override
     public void btnUsuariosClic(ActionEvent evt) {
-        new ControladorUsuarios(this.ventana);
+        new ControladorUsuarios(this.ventana);   
+
     }
 
     @Override
     public void btnProductosClic(ActionEvent evt) {
-        new ControladorProducto(this.ventana);
+        new ControladorProductos(this.ventana);
     }
 
     @Override
     public void btnPedidosClic(ActionEvent evt) {
-        new ControladorPedidos(this.ventana);
+//        new ControladorPedidos(this.ventana);
+
     }
     
     

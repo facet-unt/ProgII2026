@@ -36,6 +36,11 @@ public class Cliente extends Usuario {
         this.pedidos = new ArrayList<>();
     }
     
+    @Override
+    public Perfil verPerfil() {
+        return Perfil.CLIENTE;
+    }
+    
     
     //==================================================
     //               Métodos de Pedidos
