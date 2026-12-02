@@ -1,10 +1,12 @@
 package principal.controladores;
 
+
 import interfaces.IControladorPrincipal;
 import java.awt.event.ActionEvent;
 import javax.swing.JOptionPane;
 import javax.swing.UIManager;
 import principal.vistas.VentanaPrincipal;
+import productos.controladores.ControladorProductos;
 import usuarios.controladores.ControladorUsuarios;
 
 public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal {
@@ -31,16 +33,18 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
     @Override
     public void btnUsuariosClic(ActionEvent evt) {
         new ControladorUsuarios(this.ventana);   
+
     }
 
     @Override
     public void btnProductosClic(ActionEvent evt) {
-//        new ControladorProductos(this.ventana);
+        new ControladorProductos(this.ventana);
     }
 
     @Override
     public void btnPedidosClic(ActionEvent evt) {
 //        new ControladorPedidos(this.ventana);
+
     }
     
     

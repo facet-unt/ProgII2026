@@ -12,7 +12,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-import productos.modelos.Categoria;
 import productos.modelos.Producto;
 import usuarios.modelos.Cliente;
 

@@ -4,6 +4,7 @@
  */
 package productos.modelos;
 
+
 import interfaces.IGestorPedidos;
 import interfaces.IGestorProductos;
 import java.io.BufferedReader;
@@ -142,6 +143,7 @@ public class GestorProductos implements IGestorProductos{
         return proceso;
     }
     
+
     /**
      * {@inheritDoc}
      * <p>
@@ -329,8 +331,12 @@ public class GestorProductos implements IGestorProductos{
             return ESCRITURA_OK;
         } catch (IOException ex) {
             return ESCRITURA_ERROR;
+        }
     }
-    }
+    
+   public List<Producto> verProductos(){
+       return this.productos;
+   }
 
-  
+    
 }

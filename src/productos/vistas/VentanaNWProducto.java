@@ -5,31 +5,28 @@
  */
 package productos.vistas;
 
+import interfaces.IControladorAMProducto;
 import java.awt.Dialog;
-import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 import javax.swing.JDialog;
-import productos.modelos.Categoria;
-import productos.modelos.Estado;
 import productos.modelos.ModeloComboCategorias;
 import productos.modelos.ModeloComboEstados;
-import productos.modelos.Producto;
 
-public class VentanaAMProducto extends JDialog {
-    private ArrayList<Producto> productos = new ArrayList<>();
-    
+public class VentanaNWProducto extends JDialog {
+    private final ModeloComboCategorias mcc = new ModeloComboCategorias();
+    private final ModeloComboEstados mce = new ModeloComboEstados();
+    private IControladorAMProducto controlador = null;
     /**
      * Constructor
      * @param ventanaPadre ventana padre (VentanaUsuarios en este caso)
+     * @param ctlP
      */
-    public VentanaAMProducto(Dialog ventanaPadre) {
+    public VentanaNWProducto(Dialog ventanaPadre) {
         super(ventanaPadre, true);
-        initComponents();
-        ModeloComboCategorias mcc = new ModeloComboCategorias();
+        initComponents();       
         this.comboCategorias.setModel(mcc);
-        ModeloComboEstados mce = new ModeloComboEstados();
         this.comboEstado.setModel(mce);
-        this.setLocationRelativeTo(null);
-        this.setVisible(true);
     }
     
       
@@ -163,34 +160,34 @@ public class VentanaAMProducto extends JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCancelarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarClic
-        this.dispose();
+        if (this.controlador != null)
+            this.controlador.btnCancelarClic(evt);
     }//GEN-LAST:event_btnCancelarClic
 
+    
+    //Exepcion necesaria para comprobar que el producto se cree de forma correcta
     private void btnGuardarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarClic
-        int codigo = Integer.parseInt(this.txtCodigo.getText().trim());
-        String descripcion = this.txtDescripcion.getText().trim();
-        float precio = Float.parseFloat(this.txtPrecio.getText().trim());
-        Categoria c = ((ModeloComboCategorias)this.comboCategorias.getModel()).obtenerCategoria();
-        Estado e = ((ModeloComboEstados)this.comboEstado.getModel()).obtenerEstado();
-        
-//        System.out.println(c);
-//        String categoria = this.txtCategoria.getText().trim();
-//        String estado  = this.txtEstado.getText().trim();
-        Producto unProducto = new Producto(codigo, descripcion, c, e, precio);
-        this.productos.add(unProducto);
-        
-        System.out.println("Productos");
-        System.out.println("=========");
-        for(Producto p : this.productos) {
-            p.mostrar();
-            System.out.println();
-        }
+        if (this.controlador != null)
+            this.controlador.btnAceptarClic(evt);
     }//GEN-LAST:event_btnGuardarClic
 
     private void txtDescripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDescripcionActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtDescripcionActionPerformed
-
+    
+    public Map<String, Object> verDatos(){
+        Map<String, Object> datos = new HashMap<>();
+        datos.put("codigo", this.txtCodigo.getText().trim());
+        datos.put("descripcion", this.txtDescripcion.getText().trim());
+        datos.put("precio", this.txtPrecio.getText().trim());
+        datos.put("categoria", ((ModeloComboCategorias) this.comboCategorias.getModel()).obtenerCategoria());
+        datos.put("estado", ((ModeloComboEstados) this.comboEstado.getModel()).obtenerEstado());
+        return datos;
+    }
+    
+    public void asignarControlador(IControladorAMProducto controlador){
+        this.controlador = controlador;
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;
