@@ -34,6 +34,15 @@ public enum Categoria {
         this.descripcion = descripcion;
     }
     
+    /**
+     * Busca la constante de {@link Categoria} cuya descripción coincide con el
+     * texto indicado, ignorando mayúsculas, minúsculas y espacios en los
+     * extremos.
+     *
+     * @param s texto que representa una categoría
+     * @return constante de {@link Categoria} correspondiente, o {@code null} si
+     * no existe coincidencia
+     */
     public static Categoria esValido(String s){
         if (s == null) return null;
         for (Categoria c : Categoria.values()) {

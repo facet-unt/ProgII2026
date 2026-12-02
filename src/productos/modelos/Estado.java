@@ -43,6 +43,13 @@ public enum Estado {
         return descripcion;
     }
     
+    /**
+    * Busca la constante de {@link Estado} cuya descripción coincide con el texto
+    * indicado, ignorando mayúsculas, minúsculas y espacios en los extremos.
+    *
+    * @param s texto que representa un estado de producto
+    * @return constante de {@link Estado} correspondiente, o {@code null} si no existe coincidencia
+    */
     public static Estado esValido(String s){
         if (s == null) {
             return null;

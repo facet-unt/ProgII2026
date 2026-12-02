@@ -7,10 +7,13 @@ package pedidos.modelos;
  * @author foxeen
  */
 public enum Estado {
+    
     /** Indica que el pedido se encuentra creado */
     CREADO("creado"),
+    
     /** Indica que el pedido está siendo procesado */
     PROCESANDO("procesando"),
+    
     /** Indica que el pedido se entregó */
     ENTREGADO("entregado");
     

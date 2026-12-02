@@ -17,6 +17,7 @@ import pedidos.modelos.Pedido;
  * @author foxeen
  */
 public class Empleado extends Usuario {
+    /** Referencia al gestor de pedidos utilizada para consultar todos los pedidos del sistema. */
     private final GestorPedidos gdp = GestorPedidos.instanciar();
     //==================================================
     //             Constructor de Empleado
@@ -41,10 +42,11 @@ public class Empleado extends Usuario {
     //==================================================
 
     /**
-     * Devuelve la lista de pedidos (Por el momento es una lista vacia)
-     *
-     * @return lista de instancias de {@link Pedido} asociadas al empleado
-     */
+    * Devuelve todos los pedidos registrados en el sistema mediante
+    * {@link GestorPedidos#verPedidos()}.
+    *
+    * @return listado completo de {@link Pedido pedidos} del sistema
+    */
     @Override
     public List<Pedido> verPedidos() {
         return gdp.verPedidos();
