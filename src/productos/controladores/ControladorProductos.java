@@ -6,7 +6,6 @@ package productos.controladores;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
-import java.util.List;
 import javax.swing.JOptionPane;
 import interfaces.IControladorProductos;
 import interfaces.IGestorProductos;

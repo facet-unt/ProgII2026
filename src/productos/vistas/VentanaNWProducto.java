@@ -20,7 +20,6 @@ public class VentanaNWProducto extends JDialog {
     /**
      * Constructor
      * @param ventanaPadre ventana padre (VentanaUsuarios en este caso)
-     * @param ctlP
      */
     public VentanaNWProducto(Dialog ventanaPadre) {
         super(ventanaPadre, true);
