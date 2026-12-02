@@ -4,8 +4,15 @@
  */
 package productos.modelos;
 
-import interfaces.IGestorPedidos;
-import interfaces.IGestorProductos;
+import static interfaces.IGestorProductos.CREACION_ERROR;
+import static interfaces.IGestorProductos.CREACION_OK;
+import static interfaces.IGestorProductos.ERROR_PROD_EN_PED;
+import static interfaces.IGestorProductos.ESCRITURA_ERROR;
+import static interfaces.IGestorProductos.ESCRITURA_OK;
+import static interfaces.IGestorProductos.LECTURA_ERROR;
+import static interfaces.IGestorProductos.LECTURA_OK;
+import principal.controladores.interfaces.IGestorPedidos;
+import principal.controladores.interfaces.IGestorProductos;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -88,7 +95,6 @@ public class GestorProductos implements IGestorProductos{
         return proceso;
     }
     
-    @Override
     public String modificarProducto(Producto productoAModificar, int codigo, String descripcion, float precio, Categoria categoria, Estado estado) {
         if (productoAModificar == null || !productos.contains(productoAModificar)) {
             return PRODUCTO_INEXISTENTE;
@@ -232,7 +238,15 @@ public class GestorProductos implements IGestorProductos{
             return ESCRITURA_OK;
         } catch (IOException ex) {
             return ESCRITURA_ERROR;
+        }
     }
+    
+   public List<Producto> verProductos(){
+       return this.productos;
+   }
+
+    @Override
+    public String modificarProducto(Producto productoAModificar, String descripcion, float precio, Categoria categoria, Estado estado) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
-   
 }

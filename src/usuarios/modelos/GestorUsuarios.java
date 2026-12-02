@@ -4,7 +4,7 @@
  */
 package usuarios.modelos;
 
-import interfaces.IGestorUsuarios;
+import principal.controladores.interfaces.IGestorUsuarios;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -37,7 +37,7 @@ public class GestorUsuarios implements IGestorUsuarios{
     //      Singleton
     //=======================
     private static final GestorUsuarios instancia = new GestorUsuarios();
-    private GestorUsuarios(){}
+    public GestorUsuarios(){}
     
     public static GestorUsuarios instanciar(){
         return instancia;

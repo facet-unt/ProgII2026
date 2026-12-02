@@ -4,7 +4,7 @@
  */
 package pedidos.modelos;
 
-import interfaces.IGestorPedidos;
+import principal.controladores.interfaces.IGestorPedidos;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -12,7 +12,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-import productos.modelos.Categoria;
 import productos.modelos.Producto;
 import usuarios.modelos.Cliente;
 
@@ -157,5 +156,15 @@ public class GestorPedidos implements IGestorPedidos{
         pedidos.remove(p);
         
         return EXITO;
+    }
+
+    @Override
+    public Pedido crearPedido() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public String modificarPedido(Pedido pedidoAModificar, List<ProductoDelPedido> productosDelPedido, Estado estado) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 }
