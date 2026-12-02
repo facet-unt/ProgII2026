@@ -38,6 +38,25 @@ public enum Perfil {
     }
     
     /**
+     * Busca la constante de {@link Perfil} cuya descripción coincide con el texto
+     * indicado, ignorando mayúsculas, minúsculas y espacios en los extremos.
+     *
+     * @param s texto que representa un perfil de usuario
+     * @return constante de {@link Perfil} correspondiente, o {@code null} si no existe coincidencia
+     */
+    public static Perfil esValido(String s) {
+        if (s == null) {
+            return null;
+        }
+        for (Perfil p : Perfil.values()) {
+            if (p.toString().equalsIgnoreCase(s.trim())) {
+                return p;
+            }
+        }
+        return null;
+    }
+    
+    /**
      * Devuelve la descripción legible del perfil.
      *
      * @return texto asociado al perfil

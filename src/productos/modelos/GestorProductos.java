@@ -29,6 +29,16 @@ import pedidos.modelos.GestorPedidos;
  */
 public class GestorProductos implements IGestorProductos{
     
+    private static final String BASE_DE_DATOS = "./src/media/productos.txt";
+    private static final String DIR = "./src/media";
+    private static final String LECTURA_OK = "Se pudieron leer los productos";
+    private static final String LECTURA_ERROR = "Error al leer los productos";
+    private static final String CREACION_OK = "Se pudo crear el archivo de productos";
+    private static final String CREACION_ERROR = "Error al crear el archivo de productos";
+    private static final String ESCRITURA_OK = "Se pudieron guardar los productos";
+    private static final String ESCRITURA_ERROR = "Error al guardar los productos";
+    private static final String ERROR_PROD_EN_PED = "No se puede borrar el producto porque hay pedidos con el mismo";
+    
     /** Lista en memoria que almacena los productos registrados. */
     private final List<Producto> productos = new ArrayList<>();
     
@@ -139,11 +149,11 @@ public class GestorProductos implements IGestorProductos{
      * {@link #BASE_DE_DATOS} y restaura los valores previos si falla la escritura.
      */
     @Override
-    public String modificarProducto(Producto productoAModificar, int codigo, String descripcion, float precio, Categoria categoria, Estado estado) {
+    public String modificarProducto(Producto productoAModificar, String descripcion, float precio, Categoria categoria, Estado estado) {
         if (productoAModificar == null || !productos.contains(productoAModificar)) {
             return PRODUCTO_INEXISTENTE;
         }
-        String proceso = corroborarDatos(codigo, descripcion, precio, categoria, estado);
+        String proceso = corroborarDatos(productoAModificar.verCodigo(), descripcion, precio, categoria, estado);
         if (!proceso.equals(VALIDACION_EXITO)) {
             return proceso;
         }
@@ -321,5 +331,6 @@ public class GestorProductos implements IGestorProductos{
             return ESCRITURA_ERROR;
     }
     }
-   
+
+  
 }

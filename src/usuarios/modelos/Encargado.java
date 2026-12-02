@@ -32,7 +32,11 @@ public class Encargado extends Usuario {
     public Encargado(String correo, String clave, String apellido, String nombre) {
         super(correo, clave, apellido, nombre);
     }
-    
+    @Override
+    public Perfil verPerfil() {
+        return Perfil.ENCARGADO;
+    }
+  
     //==================================================
     //               Métodos de Encargado
     //==================================================
