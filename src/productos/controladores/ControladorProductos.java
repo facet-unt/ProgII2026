@@ -5,17 +5,44 @@
 package productos.controladores;
 
 import interfaces.IControladorProductos;
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
 import principal.vistas.VentanaPrincipal;
+import productos.vistas.VentanaProductos;
 
 /**
  *
  * @author Usuario
  */
 public class ControladorProductos implements IControladorProductos {
+    private VentanaProductos ventana;
     IControladorProductos cop ;
 
-    public ControladorProductos(VentanaPrincipal ventana) {
+    public ControladorProductos(VentanaPrincipal ventanaPadre) {
+//        this.ventana = new VentanaProductos();
     }
     
+    public void btnBuscarClic(ActionEvent evt){
+        
+    }
     
+    public void btnNuevoClic(ActionEvent evt){
+        
+    }
+    
+    public void btnModificarClic(ActionEvent evt){
+        
+    }
+    
+    public void btnBorrarClic(ActionEvent evt){
+        
+    }
+    
+    public void btnVolverClic(ActionEvent evt){
+        ventana.dispose();
+    }
+    
+    public void txtDescripcionPresionarEnter(KeyEvent evt){
+        
+    }
 }

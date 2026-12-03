@@ -5,6 +5,8 @@
 package usuarios.controladores;
 
 import interfaces.IControladorUsuarios;
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
 import principal.vistas.VentanaPrincipal;
 
 /**
@@ -18,5 +20,28 @@ public class ControladorUsuarios implements IControladorUsuarios {
     public ControladorUsuarios(VentanaPrincipal ventana) {
     }
     
+    public void btnBuscarClic(ActionEvent evt){
+        
+    }
     
+    public void btnNuevoClic(ActionEvent evt){
+        
+    }
+    
+     public void btnModificarClic(ActionEvent evt){
+         
+     }
+     
+     public void btnBorrarClic(ActionEvent evt){
+         
+     }
+     
+     public void btnVolverClic(ActionEvent evt){
+         
+     }
+     
+     public void txtApellidoPresionarEnter(KeyEvent evt){
+         
+     }
+     
 }

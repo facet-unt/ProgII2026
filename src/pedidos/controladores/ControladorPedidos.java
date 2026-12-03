@@ -6,6 +6,7 @@ package pedidos.controladores;
 
 import interfaces.IControladorPedidos;
 import java.awt.event.ActionEvent;
+import principal.vistas.VentanaPrincipal;
 
 /**
  *
@@ -15,7 +16,7 @@ public class ControladorPedidos implements IControladorPedidos{
     
     IControladorPedidos cep;
     
-    public ControladorPedidos() {
+    public ControladorPedidos(VentanaPrincipal ventana) {
     }
     
     public void btnNuevoClic(ActionEvent evt){
