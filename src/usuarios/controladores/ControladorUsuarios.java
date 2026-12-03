@@ -31,8 +31,9 @@ public class ControladorUsuarios implements IControladorUsuarios{
 
     @Override
     public void btnNuevoClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        new ControladorAMUsuarios(this.ventana);
     }
+    
 
     @Override
     public void btnModificarClic(ActionEvent evt) {
