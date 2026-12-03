@@ -7,6 +7,7 @@ package usuarios.vistas;
 import interfaces.IControladorUsuarios;
 import java.awt.Frame;
 import javax.swing.JDialog;
+import javax.swing.table.AbstractTableModel;
 
 /**
  *
@@ -145,7 +146,10 @@ public class VentanaUsuarios extends JDialog {
         this.controlador.btnVolverClic(evt);
     }//GEN-LAST:event_btnVolverClic
 
-
+    public void asignarModeloTablaUsuarios(AbstractTableModel modelo){
+        this.tablaUsuarios.setModel(modelo);
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBorrar;
     private javax.swing.JButton btnBuscar;

@@ -8,6 +8,7 @@ package productos.vistas;
 import interfaces.IControladorAMProducto;
 import java.awt.Dialog;
 import java.util.ArrayList;
+import javax.swing.ComboBoxModel;
 import javax.swing.JDialog;
 import productos.modelos.Categoria;
 import productos.modelos.Estado;
@@ -183,6 +184,14 @@ public class VentanaAMProductos extends JDialog {
     
     public Estado obtenerEstado(){
         return (Estado)this.comboEstado.getSelectedItem();
+    }
+    
+    public void asignarModeloComboCategorias(ComboBoxModel modelo){
+        this.comboCategorias.setModel(modelo);
+    }
+    
+    public void asignarModeloComboEstados(ComboBoxModel modelo){
+        this.comboEstado.setModel(modelo);
     }
     
     private void txtDescripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDescripcionActionPerformed

@@ -7,6 +7,7 @@ package productos.vistas;
 import interfaces.IControladorProductos;
 import java.awt.Frame;
 import javax.swing.JDialog;
+import javax.swing.table.AbstractTableModel;
 
 /**
  *
@@ -129,21 +130,25 @@ public class VentanaProductos extends JDialog {
     }//GEN-LAST:event_btnVolverClic
 
     private void btnBuscarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarClic
-        // TODO add your handling code here:
+        this.controlador.btnBuscarClic(evt);
     }//GEN-LAST:event_btnBuscarClic
 
     private void btnNuevoClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoClic
-        // TODO add your handling code here:
+        this.controlador.btnNuevoClic(evt);
     }//GEN-LAST:event_btnNuevoClic
 
     private void btnModificarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarClic
-        // TODO add your handling code here:
+        this.controlador.btnModificarClic(evt);
     }//GEN-LAST:event_btnModificarClic
 
     private void btnBorrarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBorrarClic
-        // TODO add your handling code here:
+        this.controlador.btnBorrarClic(evt);
     }//GEN-LAST:event_btnBorrarClic
 
+    public void asignarModeloTablaProductos(AbstractTableModel modelo){
+        this.tablaProductos.setModel(modelo);
+    }
+    
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBorrar;

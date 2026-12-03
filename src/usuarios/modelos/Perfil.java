@@ -27,5 +27,4 @@ public enum Perfil {
         return perfil;
     }
     
-    
 }

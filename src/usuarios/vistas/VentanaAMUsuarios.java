@@ -38,7 +38,7 @@ public class VentanaAMUsuarios extends javax.swing.JDialog {
     }
 
     // Metodo para implementar el ModeloComboPerfil
-    public void agregarModeloComboPerfil(DefaultComboBoxModel modelo) {
+    public void asignarModeloComboPerfil(DefaultComboBoxModel modelo) {
         this.comboPerfiles.setModel(modelo);
     }
 
