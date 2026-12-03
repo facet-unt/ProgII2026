@@ -107,7 +107,7 @@ public class ControladorPrincipalTP7 {
         Usuario u = gu.obtenerUsuario("correo5.cliente@bar.com");
         Cliente cliente = (Cliente)gu.obtenerUsuario("correo5.cliente@bar.com");
         Producto p2 = gp.obtenerProducto(2);
-        Pedido pe1 = new Pedido(1, LocalDateTime.now(), new ArrayList<>(List.of(new ProductoDelPedido(p1, 1), new ProductoDelPedido(p2, 2))), cliente);
+//       ============ Creacion del pedido mediante gestor pedidos (se ha borrado el pedido creado sin gestor pedidos)============
         System.out.println(gpe.crearPedido(LocalDate.now(), LocalTime.now(),new ArrayList<>(List.of(new ProductoDelPedido(p1, 1), new ProductoDelPedido(p2, 2))), cliente));
         Pedido pe2 = gpe.obtenerPedido(1);
         System.out.println(gp.borrarProducto(p2)); //no se debe poder borrar este producto

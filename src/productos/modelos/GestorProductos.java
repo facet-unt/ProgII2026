@@ -268,7 +268,8 @@ public class GestorProductos implements IGestorProductos
         }
         else
         {
-            try{
+            try
+            {
                 File dir = new File("./src/media"); //en caso que no haya un archivo tratara de crearlo
                 if (!dir.exists()) 
                 {
@@ -278,7 +279,8 @@ public class GestorProductos implements IGestorProductos
                 System.out.println(CREACION_OK);
                 return CREACION_OK;
             } 
-            catch (IOException ex) {
+            catch (IOException ex) 
+            {
                 System.out.println(CREACION_ERROR);
                 return CREACION_ERROR;
             }
