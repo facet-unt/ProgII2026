@@ -18,18 +18,18 @@ import productos.modelos.Producto;
 public class VentanaProductos extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaProductos.class.getName());
-    private IControladorProductos controlador;
+    private final IControladorProductos controlador;
     private ModeloTablaProductos modeloTabla;
     
     /**
      * Creates new form VentanaAMUsuarios
+     * @param parent
      */
         
 public VentanaProductos(JFrame parent, IControladorProductos controlador) {
         super(parent,true);
         initComponents();
         this.controlador = controlador;
-        this.iniciarTabla();
     }
 
     /**
@@ -156,18 +156,15 @@ public VentanaProductos(JFrame parent, IControladorProductos controlador) {
     }//GEN-LAST:event_txtDescripcionActionPerformed
 
     /**
-     * @param args the command line arguments
+     * @param modelo
     */
     
     
-    private void iniciarTabla(){
-        this.modeloTabla = new ModeloTablaProductos(GestorProductos.instanciar().menu());
-        jTable1.setModel(modeloTabla);
-    }
+   
     
     public void asignarModeloTabla(ModeloTablaProductos modelo) {
         this.modeloTabla = modelo;
-        jTable1.setModel(modelo);
+        jTable1.setModel(modeloTabla);
     }
     
     public ModeloTablaProductos verModeloTabla() {

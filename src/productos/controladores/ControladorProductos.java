@@ -22,7 +22,7 @@ import productos.vistas.VentanaProductos;
  * @author tinytuber2
  */
 public class ControladorProductos implements IControladorProductos{
-    private  VentanaProductos vista;
+    private final  VentanaProductos vista;
     private final IGestorProductos gprod = GestorProductos.instanciar();    
     
     public ControladorProductos(JFrame ventanaPadre) {
@@ -32,7 +32,7 @@ public class ControladorProductos implements IControladorProductos{
     
     public void iniciarVista() {
         vista.setTitle(TITULO_VENTANA);
-        vista.asignarModeloTabla(new ModeloTablaProductos(gprod.menu()));
+        vista.asignarModeloTabla(new ModeloTablaProductos());
         vista.setLocationRelativeTo(null);
         vista.setVisible(true);
     }

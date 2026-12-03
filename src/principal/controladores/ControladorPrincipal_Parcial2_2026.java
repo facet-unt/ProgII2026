@@ -5,6 +5,7 @@ import interfaces.IControladorPrincipal;
 import java.awt.event.ActionEvent;
 import javax.swing.JOptionPane;
 import javax.swing.UIManager;
+import pedidos.controladores.ControladorPedidos;
 import principal.vistas.VentanaPrincipal;
 import productos.controladores.ControladorProductos;
 import usuarios.controladores.ControladorUsuarios;
@@ -43,7 +44,7 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
 
     @Override
     public void btnPedidosClic(ActionEvent evt) {
-//        new ControladorPedidos(this.ventana);
+        new ControladorPedidos(this.ventana);
 
     }
     

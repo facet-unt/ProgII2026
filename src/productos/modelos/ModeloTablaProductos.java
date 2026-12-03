@@ -5,9 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 import interfaces.IGestorProductos;
-import productos.modelos.GestorProductos;
-import productos.modelos.Producto;
-import usuarios.modelos.Usuario;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -24,9 +21,8 @@ public final class ModeloTablaProductos extends AbstractTableModel {
     private  List<Producto> listaProductos;
     
     
-    public ModeloTablaProductos (List<Producto> listaDeProductos){
-        this.listaProductos = new ArrayList<>();
-        actualizarLista();
+    public ModeloTablaProductos (){
+        this.actualizarLista();
     }
     
     //======================

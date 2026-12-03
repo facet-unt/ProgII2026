@@ -5,9 +5,16 @@
 package pedidos.vistas;
 
 import interfaces.IControladorAMPedido;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JTextField;
+import pedidos.modelos.ModeloComboPedido;
+import pedidos.modelos.ModeloTablaProductoDelPedido;
+import productos.modelos.Estado;
+import productos.modelos.ModeloComboEstados;
 
 /**
  *
@@ -15,10 +22,14 @@ import javax.swing.JTextField;
  */
 public class VentanaAMPedido extends javax.swing.JDialog {
     private IControladorAMPedido controladorAMPedido;
+    private ModeloTablaProductoDelPedido modeloTabla;
+    private ModeloComboPedido mcp;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaAMPedido.class.getName());
 
     /**
      * Creates new form VentanaAMPedido
+     * @param parent
+     * @param controladorAMPedido
      */
     public VentanaAMPedido(JDialog parent, IControladorAMPedido controladorAMPedido) {
         super(parent,true);
@@ -42,7 +53,35 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         return this.txtFecha;
     }
     
+    public void asignarComboClientes(ModeloComboPedido model){
+        this.mcp = model;
+        this.comboClientes.setModel(model);
+    }
     
+    public void asignarComboEstado(ModeloComboEstados model) {
+        this.comboEstado.setModel(model);
+    }
+    
+    public void asignarEstado(Estado estado) {
+        this.comboEstado.setSelectedItem(estado);
+    }
+    
+    public void asignarTxtNumero(int numero){
+        this.txtNumeroPedido.setText(Integer.toString(numero));
+    }
+    
+    public void asignarFecha(LocalDate fecha) {
+        this.txtFecha.setText(fecha.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+    }
+    
+    public void asignarHora(LocalTime hora) {
+        this.txtHora.setText(hora.format(DateTimeFormatter.ofPattern("HH:mm")));
+    }
+    
+    public void asignarModeloTabla(ModeloTablaProductoDelPedido modelo) {
+            this.modeloTabla = modelo;
+            jTable1.setModel(modeloTabla);
+    }    
 
     /**
      * This method is called from within the constructor to initialize the form.
