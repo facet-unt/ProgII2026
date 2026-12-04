@@ -25,6 +25,22 @@ public interface IGestorUsuarios {
     public abstract boolean existeEsteUsuario(Usuario usuario);
     
     public abstract Usuario obtenerUsuario(String correo);
+    
+    public static final String SEPARADOR = "-";
+    
+    public static final String NOMBRE_ARCHIVO = "Usuarios.txt";
+    
+    public static final String CREACION_OK = "Archivo Usuarios.txt creado Correctamente";
+    
+    public static final String CREACION_ERROR = "No se pudo crear el archivo de Usuarios";
+    
+    public static final String LECTURA_OK = "Se pudo leer correctamente el archivo de Usuarios";
+    
+    public static final String LECTURA_ERROR = "No se pudo leer el Archivo de Usuarios";
+    
+    public static final String ESCRITURA_OK = "Se pudo escribir el usuario en el archivo";
+    
+    public static final String ESCRITURA_ERROR = "No se pudo escribir el usuario en el archivo";
        
     public static final String EXITO = "Usuario creado/modificado con éxito";
        
@@ -45,5 +61,7 @@ public interface IGestorUsuarios {
     public static final String USUARIO_BORRADO = "El usuario fue eliminado correctamente";
     
     public static final String USUARIO_INEXISTENTE = "El usuario especificado no existe";
+    
+    public static final String ERROR_BORRADO = "Este Cliente no se puede borrar porque tiene Pedidos";
 }
 

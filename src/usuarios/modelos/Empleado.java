@@ -30,5 +30,7 @@ public class Empleado extends Usuario{
         return GestorPedidos.instanciar().verPedidos();
     }
     
-    
+    public Perfil verPerfil(){
+        return Perfil.EMPLEADO;
+    }
 }

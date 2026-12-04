@@ -5,8 +5,15 @@
 package usuarios.modelos;
 
 import interfaces.IGestorUsuarios;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
+import pedidos.modelos.GestorPedidos;
 
 /**
  *
@@ -76,6 +83,7 @@ public class GestorUsuarios implements IGestorUsuarios{
         
         if(!this.existeEsteUsuario(u)){
             usuarios.add(u);
+            this.escribirUsuario(u);
         }
         return EXITO;
     }
@@ -97,12 +105,21 @@ public class GestorUsuarios implements IGestorUsuarios{
 
     @Override
     public String borrarUsuario(Usuario usuario) {
-        if(this.usuarios.contains(usuario)){
-            usuarios.remove(usuario);
-            return IGestorUsuarios.USUARIO_BORRADO;
+        if(usuario == null || !usuarios.contains(usuario)){
+            return USUARIO_INEXISTENTE;
         }
         
-        return IGestorUsuarios.USUARIO_INEXISTENTE;
+        if(usuario instanceof Cliente){
+            GestorPedidos gp = GestorPedidos.instanciar();
+            if(!gp.hayPedidosConEsteCliente((Cliente)usuario)){
+                this.usuarios.remove(usuario);
+                String resultado = this.modificarArchivo();
+                System.out.println(resultado);
+                return USUARIO_BORRADO;
+            }
+        }
+        
+        return ERROR_BORRADO;
     }
     
     private String validarDatos(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida){
@@ -119,4 +136,103 @@ public class GestorUsuarios implements IGestorUsuarios{
            
            return VALIDACION_EXITO;
        }
+    
+        private String escribirUsuario(Usuario u){
+           String linea;
+           try(BufferedWriter bw = new BufferedWriter(new FileWriter(NOMBRE_ARCHIVO, true))){
+               linea = this.convertirUsuarioEnLinea(u);
+               bw.write(linea);
+               bw.newLine();
+           }
+           catch(IOException e){
+               System.out.println(ESCRITURA_ERROR);
+           }
+           
+           return ESCRITURA_OK;
+       }
+        
+        private String modificarArchivo(){
+           File f = new File(NOMBRE_ARCHIVO);
+           if(f.exists()){
+               try(BufferedWriter bw = new BufferedWriter(new FileWriter(NOMBRE_ARCHIVO))){
+                   String linea;
+                   for (Usuario u : usuarios){
+                       linea = this.convertirUsuarioEnLinea(u);
+                       bw.write(linea);
+                       bw.newLine();
+                   }
+               }
+               catch(IOException e){
+                   System.out.println(ESCRITURA_ERROR);
+               }
+           }
+           
+           return ESCRITURA_OK;
+       }
+        
+        private String convertirUsuarioEnLinea(Usuario u){
+           StringBuilder sb = new StringBuilder();
+           sb.append(u.verCorreo()).append(SEPARADOR);
+           sb.append(u.verApellido()).append(SEPARADOR);
+           sb.append(u.verNombre()).append(SEPARADOR);
+           sb.append(u.verClave()).append(SEPARADOR);
+           sb.append(u.verPerfil());
+           return sb.toString();
+       }
+        
+        private String leerArchivo(){
+        File archivoUsuarios = new File(NOMBRE_ARCHIVO);
+        
+        if(!archivoUsuarios.exists()){
+            try{
+                archivoUsuarios.createNewFile();
+                System.out.println(CREACION_OK);
+            }
+            catch(IOException e){
+                System.out.println(CREACION_ERROR);
+            }
+        }
+        
+        try(BufferedReader br = new BufferedReader(new FileReader(archivoUsuarios))){
+            String linea;
+            
+            if (usuarios != null || !usuarios.isEmpty()){
+                usuarios.clear();
+            }
+            
+            while((linea = br.readLine()) != null){
+                
+                if(linea.isBlank()){
+                    continue;
+                }
+                
+                String cadenaUsuario[] = linea.split(SEPARADOR);
+                String correo = cadenaUsuario[0];
+                String apellido = cadenaUsuario[1];
+                String nombre = cadenaUsuario[2];
+                String clave = cadenaUsuario[3];
+                Perfil perfil = Perfil.devolverPerfil(cadenaUsuario[4]);
+                
+                
+                Usuario unUsuario;
+                
+                switch(perfil){
+                    case CLIENTE :
+                        unUsuario = new Cliente(correo, clave, apellido, nombre);
+                        usuarios.add(unUsuario);
+                    case EMPLEADO :
+                        unUsuario = new Empleado(correo, clave, apellido, nombre);
+                        usuarios.add(unUsuario);
+                    case ENCARGADO :
+                        unUsuario = new Encargado(correo, clave, apellido, nombre); 
+                        usuarios.add(unUsuario);
+                    }                
+                }
+            }
+            catch(IOException e){
+                return LECTURA_ERROR;
+            }
+        
+            return LECTURA_OK;
+        }
 }

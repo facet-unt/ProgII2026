@@ -26,5 +26,17 @@ public enum Perfil {
     public String toString() {
         return perfil;
     }
-    
+       
+    public static Perfil devolverPerfil(String cadena){
+        if(cadena == null || cadena.isBlank()){
+            return null;
+        }
+        
+        for(Perfil p : Perfil.values()){
+            if(p.toString().equalsIgnoreCase(cadena))
+                return p;          
+        }
+        
+        return null;
+    }
 }

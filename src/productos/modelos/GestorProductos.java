@@ -221,7 +221,7 @@ public class GestorProductos implements IGestorProductos{
         */
        @Override
        public String borrarProducto(Producto producto) {
-           if(producto == null){
+           if(producto == null || !productos.contains(producto)){
                return PRODUCTO_INEXISTENTE;
            }
            

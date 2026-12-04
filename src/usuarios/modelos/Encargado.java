@@ -30,4 +30,7 @@ public class Encargado extends Usuario{
         return GestorPedidos.instanciar().verPedidos();
     }
     
+    public Perfil verPerfil(){
+        return Perfil.ENCARGADO;
+    }
 }

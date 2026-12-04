@@ -85,6 +85,8 @@ public abstract class Usuario implements Comparable<Usuario> {
     }
      
     public abstract List<Pedido> verPedidos();
+    
+    public abstract Perfil verPerfil();
 
     @Override
     public int compareTo(Usuario t) {

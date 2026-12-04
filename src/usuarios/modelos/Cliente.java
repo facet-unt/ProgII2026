@@ -51,4 +51,8 @@ public class Cliente extends Usuario{
             this.listaPedidos.remove(pedido);
         }
     }
+    
+    public Perfil verPerfil(){
+        return Perfil.CLIENTE;
+    }
 }
