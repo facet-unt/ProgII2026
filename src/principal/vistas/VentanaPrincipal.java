@@ -52,6 +52,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
 
         BtonUsuarios.setText("Usuarios");
         BtonUsuarios.addActionListener(this::BtonUsuariosActionPerformed);

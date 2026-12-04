@@ -19,7 +19,9 @@ public class ControladorProductos implements IControladorProductos {
     IControladorProductos cop ;
 
     public ControladorProductos(VentanaPrincipal ventanaPadre) {
-//        this.ventana = new VentanaProductos();
+        this.ventana = ventana;
+        ventana.setVisible(true);
+        this.ventana.setLocationRelativeTo(null);
     }
     
     public void btnBuscarClic(ActionEvent evt){
