@@ -36,14 +36,16 @@ public class GestorUsuarios implements IGestorUsuarios {
     }
 
     /**
-     * Crea un nuevo usuario, devolviendo una cadena con el resultado de l aoperación.
+     * Crea un nuevo usuario, devolviendo una cadena con el resultado de l
+     * aoperación.
+     *
      * @param correo
      * @param apellido
      * @param nombre
      * @param perfil
      * @param clave
      * @param claveRepetida
-     * @return 
+     * @return
      */
     @Override
     public String crearUsuario(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida) {
@@ -92,6 +94,46 @@ public class GestorUsuarios implements IGestorUsuarios {
 
     }
 
+    //DOCUMENTAR
+    @Override
+    public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+    
+    /**
+     * Verifica que exista el usuario especificado.
+     *
+     * @param usuario que se busca
+     * @return true si existe el usuario,false en caso contrario
+     */
+    @Override
+    public boolean existeEsteUsuario(Usuario usuario) {
+        //
+        if (usuario == null) {
+            return false;
+        }
+
+        return (obtenerUsuario(usuario.verCorreo()) != null);
+    }
+
+    /**
+     * Obtiene el usuario con el correo especificado.
+     *
+     * @param correo utilizado para buscar un usuario
+     * @return el usuario en caso de encontrarlo,null en caso contrario
+     */
+    @Override
+    public Usuario obtenerUsuario(String correo) {
+
+        for (Usuario u : listaUsuarios) {
+            if (u.verCorreo().equalsIgnoreCase(correo)) {
+                return u;
+            }
+        }
+
+        return null;
+    }
+
     /**
      * @return toda la lista de usuarios
      */
@@ -99,27 +141,6 @@ public class GestorUsuarios implements IGestorUsuarios {
     public List<Usuario> verUsuarios() {
         Collections.sort(listaUsuarios, ordenarUsuarios);
         return listaUsuarios;
-    }
-
-    /**
-     * metodo para buscar un apellido en una lista de usuarios
-     *
-     * @param Apellido a buscar
-     * @return lista de usuarios que coincidan total o parcialmente con el
-     * ingresado
-     */
-    @Override
-    public List<Usuario> buscarUsuarios(String Apellido) {
-
-        List<Usuario> encontrados = new ArrayList<>();
-
-        for (Usuario u : listaUsuarios) {
-            if (u.verApellido().toLowerCase().contains(Apellido.toLowerCase())) {
-                encontrados.add(u);
-            }
-        }
-        Collections.sort(encontrados, ordenarUsuarios);
-        return encontrados;
     }
 
     /**
@@ -142,35 +163,24 @@ public class GestorUsuarios implements IGestorUsuarios {
     }
 
     /**
-     * Verifica que exista el usuario especificado.
-     * @param usuario que se busca
-     * @return true si existe el usuario,false en caso contrario
+     * metodo para buscar un apellido en una lista de usuarios
+     *
+     * @param Apellido a buscar
+     * @return lista de usuarios que coincidan total o parcialmente con el
+     * ingresado
      */
     @Override
-    public boolean existeEsteUsuario(Usuario usuario) {
-        //
-        if (usuario == null) {
-            return false;
-        }
+    public List<Usuario> buscarUsuarios(String Apellido) {
 
-        return (obtenerUsuario(usuario.verCorreo()) != null);
-    }
-
-    /**
-     * Obtiene el usuario con el correo especificado.
-     * @param correo utilizado para buscar un usuario
-     * @return el usuario en caso de encontrarlo,null en caso contrario
-     */
-    @Override
-    public Usuario obtenerUsuario(String correo) {
+        List<Usuario> encontrados = new ArrayList<>();
 
         for (Usuario u : listaUsuarios) {
-            if (u.verCorreo().equalsIgnoreCase(correo)) {
-                return u;
+            if (u.verApellido().toLowerCase().contains(Apellido.toLowerCase())) {
+                encontrados.add(u);
             }
         }
-
-        return null;
+        Collections.sort(encontrados, ordenarUsuarios);
+        return encontrados;
     }
 
     /**

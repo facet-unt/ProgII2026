@@ -103,13 +103,9 @@ public class GestorProductos implements IGestorProductos {
      * @return String,segun si fue existosa la operacion o no
      */
     @Override
-    public String modificarProducto(Producto productoAModificar, int codigo, String descripcion, float precio, Categoria categoria, Estado estado) {
+    public String modificarProducto(Producto productoAModificar, String descripcion, float precio, Categoria categoria, Estado estado) {
         if (!productos.contains(productoAModificar)) {
             return PRODUCTO_INEXISTENTE;
-        }
-
-        if (codigoInvalido(codigo)) {
-            return ERROR_CODIGO;
         }
 
         if (desripcionInvalida(descripcion)) {

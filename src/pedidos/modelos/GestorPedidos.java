@@ -80,6 +80,18 @@ public class GestorPedidos implements IGestorPedidos {
         return EXITO;
     }
 
+    //DOCUMENTAR
+    @Override
+    public Pedido crearPedido() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    //DOCUMENTAR
+    @Override
+    public String modificarPedido(Pedido pedidoAModificar, List<ProductoDelPedido> productosDelPedido, Estado estado) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+    
     /**
      * Cambia el estado de un pedido: si está en Estado.CREADO lo pasa a
      * Estado.PROCESANDO; si está en Estado.PROCESANDO lo pasa a
