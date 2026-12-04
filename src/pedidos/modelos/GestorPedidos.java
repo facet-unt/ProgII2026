@@ -86,6 +86,14 @@ public class GestorPedidos implements IGestorPedidos{
         cliente.agregarPedido(nuevoPedido);
         return EXITO;
     }
+    //=================================================================================================================
+    //Crea un pedido vacio con numero y fecha para ir cargando productos desde la ventana AMPedido antes de confirmarlo
+    //=================================================================================================================
+    @Override
+    public Pedido crearPedido() {
+        int numeroPedido = generarNumeroPedido();
+        return new Pedido(numeroPedido, LocalDateTime.now(), new ArrayList<>(), null);
+    }
     
     //Cambiar el estado de un pedido
     
@@ -190,6 +198,24 @@ public class GestorPedidos implements IGestorPedidos{
         }
         return null;
     }
+    
+    @Override
+    public String modificarPedido(Pedido pedidoAModificar, List<ProductoDelPedido> productosDelPedido, Estado estado) {
+        if (pedidoAModificar == null || !this.pedidos.contains(pedidoAModificar)) {
+            return PEDIDO_INEXISTENTE;
+        }
+        if (productosDelPedido == null || productosDelPedido.isEmpty()) {
+            return ERROR_PRODUCTOS_DEL_PEDIDO;
+        }
+        if (estado == null) {
+            return ERROR_ESTADO;
+        }
+
+        pedidoAModificar.asignarProductosDelPedido(productosDelPedido);
+        pedidoAModificar.asignarEstado(estado);
+        return EXITO;
+    }
+    
     @Override
     public String cancelarPedido(Pedido pedidoACancelar){
         if(pedidoACancelar == null || !this.pedidos.contains(pedidoACancelar)){
