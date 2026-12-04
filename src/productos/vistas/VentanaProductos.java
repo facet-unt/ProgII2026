@@ -6,7 +6,7 @@ package productos.vistas;
 
 import interfaces.IControladorProductos;
 import productos.controladores.ProductosTabla;
-
+import productos.controladores.ControladorProductos;
 /**
  *
  * @author Usuario
@@ -22,6 +22,7 @@ public class VentanaProductos extends javax.swing.JDialog{
     public VentanaProductos(java.awt.Frame parent, IControladorProductos cop) {
         super(parent, true);
         this.cop = cop;
+        this.setTitle(IControladorProductos.TITULO_VENTANA);
         initComponents();
     }
     /**
@@ -61,6 +62,7 @@ public class VentanaProductos extends javax.swing.JDialog{
         btnModificarClic.setText("Modificar");
 
         btnVolverClic.setText("Volver");
+        btnVolverClic.addActionListener(this::btnVolverClicActionPerformed);
 
         TablaProds.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -137,6 +139,10 @@ public class VentanaProductos extends javax.swing.JDialog{
     private void btnNuevoClicActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoClicActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnNuevoClicActionPerformed
+
+    private void btnVolverClicActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverClicActionPerformed
+        cop.btnVolverClic(evt);
+    }//GEN-LAST:event_btnVolverClicActionPerformed
 
     /**
      * @param args the command line arguments
