@@ -16,9 +16,10 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
     private VentanaPrincipal ventana;
     
     public ControladorPrincipal_Parcial2_2026() { 
-        this.ventana = new VentanaPrincipal(this);
+        this.ventana = new VentanaPrincipal();
         this.ventana.setLocationRelativeTo(null);
         this.ventana.setVisible(true);
+        this.ventana.setResizable(false);
     } 
 
     @Override
@@ -28,17 +29,17 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
 
     @Override
     public void btnUsuariosClic(ActionEvent evt) {
-        new ControladorUsuarios(this.ventana);
+        //new ControladorUsuarios(this.ventana);
     }
 
     @Override
     public void btnProductosClic(ActionEvent evt) {
-        new ControladorProductos(this.ventana);
+        //new ControladorProductos(this.ventana);
     }
 
     @Override
     public void btnPedidosClic(ActionEvent evt) {
-        new ControladorPedidos(this.ventana);
+        //new ControladorPedidos(this.ventana);
     }
     
     
