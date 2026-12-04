@@ -38,9 +38,9 @@ public class GestorPedidos implements IGestorPedidos{
         }
         return gestor;
     }
-   
-    //Validador de datos
-    
+   //==============================================================================================
+   //                                   Validador de datos
+   //============================================================================================== 
     private String validarDatos(LocalDate fecha,LocalTime hora,List<ProductoDelPedido> productosDelPedido,Cliente cliente){
         if(fecha == null){
             return ERROR_FECHA;
@@ -65,8 +65,9 @@ public class GestorPedidos implements IGestorPedidos{
         }
         return max + 1;
     }
-    
-    //Creador de un pedido
+    //=============================================================================================
+    //                                  Creador de un pedido
+    //=============================================================================================
     
     @Override
     public String crearPedido(LocalDate fecha,LocalTime hora,List<ProductoDelPedido> productosDelPedido,Cliente cliente){
@@ -94,9 +95,9 @@ public class GestorPedidos implements IGestorPedidos{
         int numeroPedido = generarNumeroPedido();
         return new Pedido(numeroPedido, LocalDateTime.now(), new ArrayList<>(), null);
     }
-    
-    //Cambiar el estado de un pedido
-    
+    //=====================================================================================================
+    //                      Cambiar el estado de un pedido
+    //=====================================================================================================
     @Override
     public String cambiarEstado(Pedido pedidoAModificar){
         if(pedidoAModificar == null || !this.pedidos.contains(pedidoAModificar)){
@@ -115,17 +116,17 @@ public class GestorPedidos implements IGestorPedidos{
         }
         return ERROR_ESTADO;       
     }
-    
-    //Devolver todos los pedidos
-    
+    //==============================================================================================
+    //                              Devolver todos los pedidos
+    //==============================================================================================
     @Override
     public List<Pedido> verPedidos(){
         this.pedidos.sort(Comparator.comparingInt(Pedido::verNumero));
         return this.pedidos;
     }
-    
-    //Verificar si hay un pedido con un cliente
-    
+    //==============================================================================================
+    //                         Verificar si hay un pedido con un cliente
+    //==============================================================================================
     @Override
     public boolean hayPedidosConEsteCliente(Cliente cliente){
         if(cliente == null){
@@ -138,9 +139,9 @@ public class GestorPedidos implements IGestorPedidos{
         }
         return false;
     }
-    
-    //Verificar si hay un pedido con un producto
-    
+    //=============================================================================================
+    //                      Verificar si hay un pedido con un producto
+    //=============================================================================================
     @Override
     public boolean hayPedidosConEsteProducto(Producto producto){
         if (producto == null) {
@@ -173,9 +174,9 @@ public class GestorPedidos implements IGestorPedidos{
     return false;
             
         }
-    
-    //Verificar si existe un pedido especificado
-    
+    //=============================================================================================
+    //                  Verificar si existe un pedido especificado
+    //=============================================================================================
     @Override
     public boolean existeEstePedido(Pedido pedido){
         if(pedido == null){
@@ -183,9 +184,9 @@ public class GestorPedidos implements IGestorPedidos{
         }
         return this.pedidos.contains(pedido);
     }
-    
-    //Obtener un pedido con un numero
-    
+    //=============================================================================================
+    //                          Obtener un pedido con un numero
+    //=============================================================================================
     @Override
     public Pedido obtenerPedido(Integer numero){
         if(numero == null){
@@ -198,7 +199,9 @@ public class GestorPedidos implements IGestorPedidos{
         }
         return null;
     }
-    
+    //=============================================================================================
+    //                                  Modificar un pedido
+    //=============================================================================================
     @Override
     public String modificarPedido(Pedido pedidoAModificar, List<ProductoDelPedido> productosDelPedido, Estado estado) {
         if (pedidoAModificar == null || !this.pedidos.contains(pedidoAModificar)) {
@@ -215,7 +218,9 @@ public class GestorPedidos implements IGestorPedidos{
         pedidoAModificar.asignarEstado(estado);
         return EXITO;
     }
-    
+    //=============================================================================================
+    //                                  Cancelar un pedido
+    //=============================================================================================
     @Override
     public String cancelarPedido(Pedido pedidoACancelar){
         if(pedidoACancelar == null || !this.pedidos.contains(pedidoACancelar)){
