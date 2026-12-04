@@ -25,9 +25,16 @@ public class GestorProductos implements IGestorProductos{
     //Constantes para el archivo y separador
     private static final String NOMBRE_ARCHIVO = "productos.txt";
     private static final String SEPARADOR = ";";
+    private static final String CREACION_ERROR = "Error al crear el archivo de productos";
+    private static final String CREACION_OK = "Se pudo crear el archivo de productos";
+    private static final String LECTURA_OK = "Se pudieron leer los productos";
+    private static final String LECTURA_ERROR = "Error al leer los productos";
+    private static final String ESCRITURA_OK = "Se pudieron guardar los productos";
+    private static final String ESCRITURA_ERROR = "Error al guardar los productos";
+    
     private static GestorProductos gestor;
     
-    private ArrayList<Producto> productos = new ArrayList<>();
+    private List<Producto> productos = new ArrayList<>();
     
     
     //Singleton
@@ -90,7 +97,7 @@ public class GestorProductos implements IGestorProductos{
                         + p.verDescripcion() + SEPARADOR
                         + p.verPrecio() + SEPARADOR
                         + p.verCategoria().name() + SEPARADOR
-                        + p.verEstado().name() + SEPARADOR;
+                        + p.verEstado().name();
                 bw.write(linea);
                 bw.newLine();                       
             }
@@ -143,21 +150,16 @@ public class GestorProductos implements IGestorProductos{
     //Modificar un producto existente si los nuevos datos son validos
     
     @Override
-    public String modificarProducto(Producto productoAModificar,int codigo,String descripcion,float precio,Categoria categoria,Estado estado){
-        if(productoAModificar == null || !this.productos.contains(productoAModificar)){
-            return PRODUCTO_INEXISTENTE;
-        }
-        String validacion = validarDatos(codigo,descripcion,precio,categoria,estado);
-        if (!validacion.equals(EXITO)){
-            return validacion;
-        }
+    public String modificarProducto(Producto productoAModificar,String descripcion,float precio,Categoria categoria,Estado estado){
+        if (productoAModificar == null || !this.productos.contains(productoAModificar)) {
+        return PRODUCTO_INEXISTENTE;
+    }
+    String validacion = validarDatos(productoAModificar.verCodigo(), descripcion, precio, categoria, estado);
+    if (!validacion.equals(EXITO)) {
+        return validacion;
+    }
         
-        if(productoAModificar.verCodigo() != codigo){
-            Producto aux = new Producto(codigo,descripcion,categoria,estado,precio);
-            if (this.productos.contains(aux)){
-                return PRODUCTOS_DUPLICADOS;
-            }
-        }
+        
         String descAnterior = productoAModificar.verDescripcion();
         float precioAnterior = productoAModificar.verPrecio();
         Categoria catAnterior = productoAModificar.verCategoria();
@@ -196,7 +198,7 @@ public class GestorProductos implements IGestorProductos{
     public List<Producto> buscarProductos(String descripcion){
         List<Producto> resultado = new ArrayList<>();
         if(descripcion == null || descripcion.trim().isEmpty()){
-            return resultado;
+            return this.menu();
         }
         String buscado = descripcion.trim().toLowerCase();
         for (Producto p : this.productos){
@@ -257,7 +259,7 @@ public String borrarProducto(Producto producto) {
 
     IGestorPedidos gp = GestorPedidos.instanciar();
     if (gp.hayPedidosConEsteProducto(producto)) {
-        return ERROR_BORRAR;
+        return ERROR_NO_ESTA;
     }
     
     int indice = this.productos.indexOf(producto);
