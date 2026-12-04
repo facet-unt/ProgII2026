@@ -7,6 +7,8 @@ package productos.controladores;
 import interfaces.IControladorAMProducto;
 import java.awt.event.ActionEvent;
 import javax.swing.JDialog;
+import productos.modelos.ModeloComboCategorias;
+import productos.modelos.ModeloComboEstados;
 import productos.vistas.VentanaAMProductos;
 
 /**
@@ -19,6 +21,8 @@ public class ControladorAMProductos implements IControladorAMProducto{
     public ControladorAMProductos(JDialog ventanaPadre){
         this.ventana = new VentanaAMProductos(ventanaPadre, this);
         this.ventana.setLocationRelativeTo(null);
+        this.ventana.asignarModeloComboCategorias(new ModeloComboCategorias());
+        this.ventana.asignarModeloComboEstados(new ModeloComboEstados());
         this.ventana.setTitle(TITULO_NUEVO);
         this.ventana.setVisible(true);
     }

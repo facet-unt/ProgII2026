@@ -57,6 +57,11 @@ public class ModeloTablaProductos extends AbstractTableModel{
                 return null;
         }
     }
+
+    @Override
+    public String getColumnName(int column) {
+        return columnasTabla[column];
+    }
     
     
 }

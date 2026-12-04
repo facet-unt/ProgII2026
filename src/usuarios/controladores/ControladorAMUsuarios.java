@@ -21,7 +21,7 @@ public class ControladorAMUsuarios implements IControladorAMUsuario{
         this.ventana = new VentanaAMUsuarios(ventanaPadre, this);
         this.ventana.setLocationRelativeTo(null);
         this.ventana.setTitle(TITULO_NUEVO);
-        this.ventana.agregarModeloComboPerfil(new ModeloComboPerfiles());
+        this.ventana.asignarModeloComboPerfil(new ModeloComboPerfiles());
         this.ventana.setVisible(true);
     }
     

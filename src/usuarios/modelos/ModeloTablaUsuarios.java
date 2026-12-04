@@ -52,4 +52,11 @@ public class ModeloTablaUsuarios extends AbstractTableModel{
         this.usuarios = gu.verUsuarios();
         fireTableDataChanged();
     }
+
+    @Override
+    public String getColumnName(int column) {
+        return columnasTablas[column]; 
+    }
+    
+    
 }

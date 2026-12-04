@@ -8,6 +8,7 @@ import interfaces.IControladorUsuarios;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import principal.vistas.VentanaPrincipal;
+import usuarios.modelos.ModeloTablaUsuarios;
 import usuarios.vistas.VentanaUsuarios;
 
 /**
@@ -20,6 +21,7 @@ public class ControladorUsuarios implements IControladorUsuarios{
     public ControladorUsuarios(VentanaPrincipal ventanaPadre){
         this.ventana = new VentanaUsuarios(ventanaPadre, this);
         this.ventana.setLocationRelativeTo(null);
+        this.ventana.asignarModeloTablaUsuarios(new ModeloTablaUsuarios());
         this.ventana.setTitle(TITULO_VENTANA);
         this.ventana.setVisible(true);       
     }

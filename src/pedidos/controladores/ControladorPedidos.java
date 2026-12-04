@@ -7,6 +7,7 @@ package pedidos.controladores;
 import interfaces.IControladorPedidos;
 import java.awt.Frame;
 import java.awt.event.ActionEvent;
+import pedidos.modelos.ModeloTablaPedidos;
 import pedidos.vistas.VentanaPedidos;
 
 /**
@@ -19,13 +20,14 @@ public class ControladorPedidos implements IControladorPedidos{
     public ControladorPedidos(Frame ventanaPadre){
         this.ventana = new VentanaPedidos(ventanaPadre, this);
         this.ventana.setLocationRelativeTo(null);
+        this.ventana.asignarModeloTablaPedidos(new ModeloTablaPedidos());
         this.ventana.setTitle(TITULO_VENTANA);
         this.ventana.setVisible(true);
     }
     
     @Override
     public void btnNuevoClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        new ControladorAMPedido(this.ventana);
     }
 
     @Override

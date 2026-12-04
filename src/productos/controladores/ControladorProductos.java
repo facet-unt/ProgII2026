@@ -9,6 +9,7 @@ import interfaces.IControladorProductos;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import principal.vistas.VentanaPrincipal;
+import productos.modelos.ModeloTablaProductos;
 import productos.vistas.VentanaProductos;
 
 /**
@@ -21,6 +22,7 @@ public class ControladorProductos implements IControladorProductos{
     public ControladorProductos(VentanaPrincipal ventanaPadre){
         this.ventana = new VentanaProductos(ventanaPadre, this);
         this.ventana.setLocationRelativeTo(null);
+        this.ventana.asignarModeloTablaProductos(new ModeloTablaProductos());
         this.ventana.setTitle(TITULO_VENTANA);
         this.ventana.setVisible(true);
     }
