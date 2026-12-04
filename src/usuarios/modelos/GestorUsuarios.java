@@ -6,8 +6,13 @@ package usuarios.modelos;
 
 import interfaces.IGestorPedidos;
 import interfaces.IGestorUsuarios;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import pedidos.modelos.GestorPedidos;
 
@@ -16,7 +21,8 @@ import pedidos.modelos.GestorPedidos;
  * @author Arebalo
  */
 public class GestorUsuarios implements IGestorUsuarios{
-    
+    private static final String NOMBRE_ARCHIVO = "usuarios.txt";
+    private static final String SEPARADOR = ";";    
     private static GestorUsuarios gestor;
     
     private ArrayList<Usuario> usuarios = new ArrayList<>();
@@ -26,12 +32,92 @@ public class GestorUsuarios implements IGestorUsuarios{
  //Singleton
     
     private GestorUsuarios(){
+        this.leerArchivo();
     }
     public static GestorUsuarios instanciar(){
         if(gestor == null){
             gestor = new GestorUsuarios();
         }
         return gestor;
+    }
+    
+    //===========================================================
+    //     Metodos auxiliares para la persistencia de datos
+    //===========================================================
+    private void leerArchivo(){
+        File archivo = new File(NOMBRE_ARCHIVO);
+        if (!archivo.exists()) {
+            try {
+                archivo.createNewFile();
+            } catch (IOException e) {
+                return;
+            }
+        }
+
+        try (BufferedReader br = new BufferedReader(new FileReader(archivo))) {
+            String linea;
+            while ((linea = br.readLine()) != null) {
+                if (!linea.trim().isEmpty()) {
+                    String[] datos = linea.split(SEPARADOR);
+                    if (datos.length == 5) {
+                        String correo = datos[0].trim();
+                        String apellido = datos[1].trim();
+                        String nombre = datos[2].trim();
+                        Perfil perfil = Perfil.valueOf(datos[3].trim());
+                        String clave = datos[4].trim();
+
+                        Usuario u = null;
+                        switch (perfil) {
+                            case CLIENTE:
+                                u = new Cliente(correo, clave, apellido, nombre);
+                                break;
+                            case EMPLEADO:
+                                u = new Empleado(correo, clave, apellido, nombre);
+                                break;
+                            case ENCARGADO:
+                                u = new Encargado(correo, clave, apellido, nombre);
+                                break;
+                        }
+                        if (u != null && !this.usuarios.contains(u)) {
+                            this.usuarios.add(u);
+                        }
+                    }
+                }
+            }
+        } catch (IOException | IllegalArgumentException e) {
+            }
+        
+    }
+    
+    private boolean escribirArchivo(){
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(NOMBRE_ARCHIVO))) {
+            for (Usuario u : this.usuarios) {
+                Perfil perfil = obtenerPerfilDeUsuario(u);
+                if (perfil != null) {
+                    String linea = u.verCorreo() + SEPARADOR
+                            + u.verApellido() + SEPARADOR
+                            + u.verNombre() + SEPARADOR
+                            + perfil.name() + SEPARADOR
+                            + u.verClave();
+                    bw.write(linea);
+                    bw.newLine();
+                }
+            }
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+    
+    private Perfil obtenerPerfilDeUsuario(Usuario u) {
+        if (u instanceof Cliente) {
+            return Perfil.CLIENTE;
+        } else if (u instanceof Empleado) {
+            return Perfil.EMPLEADO;
+        } else if (u instanceof Encargado) {
+            return Perfil.ENCARGADO;
+        }
+        return null;
     }
     
      //Validador de datos
@@ -81,6 +167,32 @@ public class GestorUsuarios implements IGestorUsuarios{
         this.usuarios.add(nuevoUsuario);
         return EXITO;
     }
+    @Override
+    public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida) {
+        if (usuario == null || !this.usuarios.contains(usuario)) {
+            return USUARIO_INEXISTENTE;
+        }
+        Perfil perfilActual = obtenerPerfilDeUsuario(usuario);
+        String validacion = validarDatos(usuario.verCorreo(), apellido, nombre, perfilActual, clave, claveRepetida);
+        if (!validacion.equals(VALIDACION_EXITO)) {
+            return validacion;
+        }
+
+        String apellidoAnterior = usuario.verApellido();
+        String nombreAnterior = usuario.verNombre();
+        String claveAnterior = usuario.verClave();
+
+        usuario.asignarApellido(apellido.trim());
+        usuario.asignarNombre(nombre.trim());
+        usuario.asignarClave(clave);
+
+        if (!this.escribirArchivo()) {
+            usuario.asignarApellido(apellidoAnterior);
+            usuario.asignarNombre(nombreAnterior);
+            usuario.asignarClave(claveAnterior);
+        }
+        return EXITO;
+    }
     
     //Devolver todos los usuarios
     
@@ -93,8 +205,8 @@ public class GestorUsuarios implements IGestorUsuarios{
     //Buscar usuarios por apellido
     
     @Override
-    public ArrayList<Usuario> buscarUsuarios(String apellido){
-        ArrayList<Usuario> resultado = new ArrayList<>();
+    public List<Usuario> buscarUsuarios(String apellido){
+        List<Usuario> resultado = new ArrayList<>();
         if(apellido == null || apellido.trim().isEmpty()){
             return resultado;
         }
@@ -139,17 +251,21 @@ public class GestorUsuarios implements IGestorUsuarios{
     @Override
 public String borrarUsuario(Usuario usuario) {
     if (usuario == null || !this.usuarios.contains(usuario)) {
-        return USUARIO_INEXISTENTE;
-    }
-
-    if (usuario instanceof Cliente) {
-        IGestorPedidos gp = GestorPedidos.instanciar();
-        if (gp.hayPedidosConEsteCliente((Cliente) usuario)) {
-            return ERROR_BORRAR;
+            return USUARIO_INEXISTENTE;
         }
-    }
 
-    this.usuarios.remove(usuario);
-    return EXITO;
+        if (usuario instanceof Cliente) {
+            IGestorPedidos gp = GestorPedidos.instanciar();
+            if (gp.hayPedidosConEsteCliente((Cliente) usuario)) {
+                return PEDIDO_CON_CLIENTE;
+            }
+        }
+
+        int indice = this.usuarios.indexOf(usuario);
+        this.usuarios.remove(usuario);
+        if (!this.escribirArchivo()) {
+            this.usuarios.add(indice, usuario);
+        }
+        return EXITO;
 }
 }
