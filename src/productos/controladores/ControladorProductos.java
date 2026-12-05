@@ -24,6 +24,7 @@ public class ControladorProductos implements IControladorProductos{
         this.ventana.setLocationRelativeTo(null);
         this.ventana.asignarModeloTablaProductos(new ModeloTablaProductos());
         this.ventana.setTitle(TITULO_VENTANA);
+        this.ventana.refrescarTabla();
         this.ventana.setVisible(true);
     }
 
@@ -35,6 +36,7 @@ public class ControladorProductos implements IControladorProductos{
     @Override
     public void btnNuevoClic(ActionEvent evt) {
         IControladorAMProducto cpam = new ControladorAMProductos(this.ventana);
+        this.ventana.refrescarTabla();
     }
 
     @Override

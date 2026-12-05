@@ -63,5 +63,7 @@ public class ModeloTablaProductos extends AbstractTableModel{
         return columnasTabla[column];
     }
     
-    
+    public Producto obtenerProductoSeleccionado(int fila){
+        return this.productos.get(fila);
+    }
 }

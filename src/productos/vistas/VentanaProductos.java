@@ -8,6 +8,8 @@ import interfaces.IControladorProductos;
 import java.awt.Frame;
 import javax.swing.JDialog;
 import javax.swing.table.AbstractTableModel;
+import productos.modelos.ModeloTablaProductos;
+import productos.modelos.Producto;
 
 /**
  *
@@ -149,6 +151,16 @@ public class VentanaProductos extends JDialog {
         this.tablaProductos.setModel(modelo);
     }
     
+    public void refrescarTabla(){
+        ModeloTablaProductos mtp = (ModeloTablaProductos)this.tablaProductos.getModel();
+        mtp.actualizarTabla();
+    }
+    
+    public Producto obtenerProductoSeleccionado(){
+        int fila = this.tablaProductos.getSelectedRow();
+        ModeloTablaProductos mtp = (ModeloTablaProductos)this.tablaProductos.getModel();
+        return mtp.obtenerProductoSeleccionado(fila);
+    }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBorrar;

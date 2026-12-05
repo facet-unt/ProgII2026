@@ -167,7 +167,7 @@ public class VentanaAMProductos extends JDialog {
     }//GEN-LAST:event_btnGuardarClic
 
     public Integer obtenerCodigo(){
-        return Integer.parseInt(this.txtCodigo.toString().trim());
+        return Integer.parseInt(this.txtCodigo.getText().trim());
     }
     
     public String obtenerDescripcion(){
@@ -198,6 +198,15 @@ public class VentanaAMProductos extends JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtDescripcionActionPerformed
 
+    public void cargarDatosDelProducto(Producto productoAModificar){
+        this.txtCodigo.setText(String.valueOf(productoAModificar.verCodigo()));
+        this.txtDescripcion.setText(productoAModificar.verDescripcion());
+        this.txtPrecio.setText(String.valueOf(productoAModificar.verPrecio()));
+        this.comboCategorias.setSelectedItem(productoAModificar.verCategoria());
+        this.comboEstado.setSelectedItem(productoAModificar.verEstado());
+        
+        this.txtCodigo.setEditable(false);
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;
