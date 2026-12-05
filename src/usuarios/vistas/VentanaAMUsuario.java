@@ -6,6 +6,8 @@ package usuarios.vistas;
 
 import interfaces.IControladorAMUsuario;
 import java.awt.Frame;
+import javax.swing.JComboBox;
+import usuarios.modelos.Perfil;
 
 /**
  *
@@ -23,8 +25,60 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
         initComponents();
     }
     
+    public VentanaAMUsuario(java.awt.Dialog ventanaPadre, boolean esModal) {
+    super(ventanaPadre, esModal);
+    initComponents();
+}
+    
     public void asignarControlador(IControladorAMUsuario controlador){
         this.controlador = controlador;
+    }
+    public String verCorreo() {
+        return this.txtCorreo.getText();
+    }
+
+    public void asignarCorreo(String correo) {
+        this.txtCorreo.setText(correo);
+    }
+
+    public void habilitarCorreo(boolean habilitar) {
+        this.txtCorreo.setEnabled(habilitar);
+    }
+
+    public String verApellido() {
+        return this.txtApellido.getText();
+    }
+
+    public void asignarApellido(String apellido) {
+        this.txtApellido.setText(apellido);
+    }
+
+    public String verNombre() {
+        return this.txtNombre.getText();
+    }
+
+    public void asignarNombre(String nombre) {
+        this.txtNombre.setText(nombre);
+    }
+
+    public JComboBox<Perfil> verComboPerfiles() {
+        return this.ComboUsuarios;
+    }
+
+    public String verClave() {
+        return new String(this.txtClave.getPassword());
+    }
+
+    public void asignarClave(String clave) {
+        this.txtClave.setText(clave);
+    }
+
+    public String verRepetirClave() {
+        return new String(this.txtRepetirClave.getPassword());
+    }
+
+    public void asignarRepetirClave(String clave) {
+        this.txtRepetirClave.setText(clave);
     }
 
     /**
@@ -44,34 +98,34 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
         jLabel3 = new javax.swing.JLabel();
         ComboUsuarios = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
-        txtClave = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
-        txtRepetirClave = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
         btnCancelar = new javax.swing.JButton();
         btnAceptar = new javax.swing.JButton();
+        txtClave = new javax.swing.JPasswordField();
+        txtRepetirClave = new javax.swing.JPasswordField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        jLabel1.setText("Correo:");
+        jLabel1.setText("Correo");
 
-        jLabel2.setText("Apellido:");
+        jLabel2.setText("Apellido");
 
-        jLabel3.setText("Nombre:");
+        jLabel3.setText("Nombre");
 
-        ComboUsuarios.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jLabel4.setText("Perfil");
 
-        jLabel4.setText("Perfil:");
+        jLabel5.setText("Clave");
 
-        jLabel5.setText("Clave:");
-
-        jLabel6.setText("Repetir clave:");
+        jLabel6.setText("Repetir clave");
 
         btnCancelar.setText("Cancelar");
         btnCancelar.addActionListener(this::btnCancelarClic);
 
         btnAceptar.setText("Aceptar");
         btnAceptar.addActionListener(this::btnAceptarClic);
+
+        txtClave.addActionListener(this::txtClaveActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -81,21 +135,21 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel6))
+                            .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(25, 25, 25)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtCorreo)
-                            .addComponent(txtApellido, javax.swing.GroupLayout.DEFAULT_SIZE, 292, Short.MAX_VALUE)
                             .addComponent(txtNombre)
-                            .addComponent(ComboUsuarios, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtClave)
-                            .addComponent(txtRepetirClave)))
+                            .addComponent(txtApellido)
+                            .addComponent(txtCorreo)
+                            .addComponent(ComboUsuarios, 0, 348, Short.MAX_VALUE)
+                            .addComponent(txtRepetirClave)
+                            .addComponent(txtClave)))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(btnAceptar)
@@ -106,14 +160,14 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(5, 5, 5)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 15, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtCorreo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(7, 7, 7)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtApellido, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel2))
+                    .addComponent(jLabel2)
+                    .addComponent(txtApellido, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -123,9 +177,11 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
                     .addComponent(ComboUsuarios, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel4))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(txtClave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel5))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(10, 10, 10)
+                        .addComponent(jLabel5)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtRepetirClave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -148,9 +204,18 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
         this.controlador.btnAceptarClic(evt);
     }//GEN-LAST:event_btnAceptarClic
 
+    private void txtClaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtClaveActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtClaveActionPerformed
+
+    private void comboPerfilesSeleccion(java.awt.event.ActionEvent evt) {                                        
+        if (this.controlador != null) {
+            this.controlador.comboPerfilesSeleccion(evt);
+        }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JComboBox<String> ComboUsuarios;
+    private javax.swing.JComboBox<Perfil> ComboUsuarios;
     private javax.swing.JButton btnAceptar;
     private javax.swing.JButton btnCancelar;
     private javax.swing.JLabel jLabel1;
@@ -160,9 +225,9 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JTextField txtApellido;
-    private javax.swing.JTextField txtClave;
+    private javax.swing.JPasswordField txtClave;
     private javax.swing.JTextField txtCorreo;
     private javax.swing.JTextField txtNombre;
-    private javax.swing.JTextField txtRepetirClave;
+    private javax.swing.JPasswordField txtRepetirClave;
     // End of variables declaration//GEN-END:variables
 }
