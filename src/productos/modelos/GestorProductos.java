@@ -29,12 +29,11 @@ public class GestorProductos implements IGestorProductos {
     public static final String CREACION_OK = "Se pudo crear el archivo de productos"; 
     public static final String ESCRITURA_OK = "Se pudieron guardar los productos";
     public static final String ESCRITURA_ERROR = "Error al guardar los productos";
-    
-    private static final int codigo = 0;
+   
     private static final String NOMBRE_ARCHIVO = "Productos.txt";
     private static final String SEPARADOR = ";";
-    File archivo = new File (NOMBRE_ARCHIVO);
-    ArrayList<Producto> productos =new ArrayList<>();
+    private File archivo = new File (NOMBRE_ARCHIVO);
+    private ArrayList<Producto> productos =new ArrayList<>();
     private static GestorProductos gestor;
  
     private GestorProductos(){
@@ -76,7 +75,6 @@ public class GestorProductos implements IGestorProductos {
     /**
      * Modifica el producto, devolviendo una cadena con el resultado de la operación.
      * @param productoAModificar Producto que se quiere modificar.
-     * @param codigo El código del producto.
      * @param descripcion La descripción del producto.
      * @param precio El precio del producto.
      * @param categoria La categoría del producto.
@@ -117,8 +115,9 @@ public class GestorProductos implements IGestorProductos {
     @Override
     public List<Producto> buscarProductos(String descripcion){
         List<Producto> productosCoincidentes= new ArrayList<>();
+        String filtro = (descripcion !=null) ? descripcion.trim().toLowerCase() : "";
         for(Producto p: productos){
-            if(p.verDescripcion() != null && p.verDescripcion().contains(descripcion))
+            if(p.verDescripcion() != null && p.verDescripcion().toLowerCase().contains(filtro))
                 productosCoincidentes.add(p);
         }
         Collections.sort(productosCoincidentes);
@@ -158,6 +157,8 @@ public class GestorProductos implements IGestorProductos {
      */
     @Override
     public Producto obtenerProducto(Integer codigo){
+        if(codigo==null)
+            return null;
         for(Producto p: productos){
             if(p.verCodigo()==codigo)
                 return p;
@@ -200,7 +201,7 @@ public class GestorProductos implements IGestorProductos {
         if(estado == null)
             return ERROR_ESTADO;
         
-        if(precio <1)
+        if(precio <= 0)
             return ERROR_PRECIO;
         
         return VALIDACION_EXITO;
@@ -219,7 +220,7 @@ public class GestorProductos implements IGestorProductos {
      * Método que pasa todo lo que hay en la lista productos (memoria RAM) hacia el archivo Productos.txt(disco),
      * pisando el contenido anterior para que ambos queden sincronizados.
      */
-    public void escribirArchivo(){
+    private void escribirArchivo(){
         try(BufferedWriter bw =new BufferedWriter (new FileWriter(archivo))){ //Apertura con buffer y cierre automático.
             for(Producto pro : productos){ //Recorre uno por uno cada objeto Producto que está guardado en el ArrayList productos.
                 bw.write(pro.verCodigo() + SEPARADOR + pro.verDescripcion() + SEPARADOR + pro.verCategoria() + SEPARADOR + pro.verEstado() + SEPARADOR + pro.verPrecio());
@@ -235,7 +236,7 @@ public class GestorProductos implements IGestorProductos {
      * Método que lee los renglones de Productos.txt, reconstruye cada objeto Producto y los carga en la lista
      * productos.
      */
-    public void leerArchivo(){
+    private void leerArchivo(){
         if(!archivo.exists()){ //Verificación de la existencia del archivo.
             try{
                 archivo.createNewFile();

@@ -122,18 +122,22 @@ public class VentanaProductos extends javax.swing.JDialog {
         });
 
         btnGuardar.setText("Buscar");
+        btnGuardar.setToolTipText("");
         btnGuardar.addActionListener(this::btnGuardarClic);
 
         btnSalir.setText("Volver");
         btnSalir.addActionListener(this::btnVolverClic);
 
         btnNuevo.setText("Nuevo");
+        btnNuevo.setToolTipText("Crear un nuevo producto");
         btnNuevo.addActionListener(this::btnNuevoClic);
 
         btnModificar.setText("Modificar");
+        btnModificar.setToolTipText("Modificar un producto");
         btnModificar.addActionListener(this::btnModificarClic);
 
         btnBorrar.setText("Borrar");
+        btnBorrar.setToolTipText("Borrar un producto");
         btnBorrar.addActionListener(this::btnBorrarClic);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);

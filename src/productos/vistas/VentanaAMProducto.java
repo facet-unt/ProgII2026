@@ -105,7 +105,7 @@ public class VentanaAMProducto extends javax.swing.JDialog {
 
         btnAceptar.setMnemonic('A');
         btnAceptar.setText("Aceptar");
-        btnAceptar.setToolTipText("Guarda el producto");
+        btnAceptar.setToolTipText("");
         btnAceptar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAceptarClic(evt);

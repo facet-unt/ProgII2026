@@ -53,8 +53,8 @@ public class ModeloTablaProductos extends AbstractTableModel{
         Producto u = productos.get(rowIndex);
         switch (columnIndex) {
             case 0: return u.verCodigo();
-            case 1: return u.verDescripcion();
-            case 2: return u.verCategoria();
+            case 1: return u.verCategoria();
+            case 2: return u.verDescripcion();
             case 3: return u.verPrecio();
             default: return u.verEstado();
         }
@@ -63,9 +63,9 @@ public class ModeloTablaProductos extends AbstractTableModel{
     @Override
     public String getColumnName(int column) {
         switch (column) {
-            case 0: return "Codigo";
-            case 1: return "Categoria";
-            case 2: return "Descripcion";
+            case 0: return "Código";
+            case 1: return "Categoría";
+            case 2: return "Descripción";
             case 3: return "Precio";
             default: return "Estado";
         }

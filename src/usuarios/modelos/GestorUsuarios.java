@@ -22,12 +22,12 @@ import pedidos.modelos.GestorPedidos;
  * @author LUCRECIA
  */
 public class GestorUsuarios implements IGestorUsuarios {
-    ArrayList<Usuario> usuarios = new ArrayList<>();
-    public static GestorUsuarios gestor;
+    private ArrayList<Usuario> usuarios = new ArrayList<>();
+    private static GestorUsuarios gestor;
     
     private static final String NOMBRE_ARCHIVO = "Usuarios.txt";
     private static final String SEPARADOR = ";";
-    File archivo = new File (NOMBRE_ARCHIVO);
+    private File archivo = new File (NOMBRE_ARCHIVO);
   
     private GestorUsuarios(){
         this.leerArchivo();
@@ -67,26 +67,24 @@ public class GestorUsuarios implements IGestorUsuarios {
         Usuario usuario = crearUsuarioPorPerfil(perfil, correo, clave, apellido, nombre); 
         if(usuario == null){
             return ERROR_PERFIL;
-        }else usuarios.add(usuario);
+        }
+        usuarios.add(usuario);
+        this.escribirArchivo();
         return EXITO;
     }
     
     private Usuario crearUsuarioPorPerfil(Perfil perfil, String correo, String clave, String apellido, String nombre){
-        Usuario usuario;
+        if(perfil == null)
+            return null;
         switch(perfil){
-            case Perfil.CLIENTE:
-                usuario = new Cliente(correo, clave, apellido, nombre);
-                break;
+            case CLIENTE:
+                return new Cliente(correo, clave, apellido, nombre);
             case Perfil.ENCARGADO:
-                usuario = new Encargado(correo, clave, apellido, nombre);
-                break;
+                return new Encargado(correo, clave, apellido, nombre);
             case Perfil.EMPLEADO:
-                usuario = new Empleado(correo, clave, apellido, nombre);
-                break;
+                return new Empleado(correo, clave, apellido, nombre);
             default: return null;
         }
-        this.escribirArchivo();
-        return usuario;
     }
     
     /**
@@ -107,8 +105,9 @@ public class GestorUsuarios implements IGestorUsuarios {
     @Override
     public List<Usuario> buscarUsuarios(String apellido){
         ArrayList<Usuario> usuariosCoincidentes= new ArrayList<>();
+        String filtro = (apellido != null)? apellido.trim().toLowerCase() : "";
         for(Usuario u: usuarios){
-            if(u.verApellido() != null && u.verApellido().contains(apellido)){
+            if(u.verApellido() != null && u.verApellido().toLowerCase().contains(filtro)){
                 usuariosCoincidentes.add(u);
             }
         }
@@ -133,8 +132,10 @@ public class GestorUsuarios implements IGestorUsuarios {
      */
     @Override
     public Usuario obtenerUsuario(String correo){
+        if(correo == null)
+            return null;
         for(Usuario u: usuarios){
-            if(u.verCorreo().equals(correo))
+            if(u.verCorreo()!= null && u.verCorreo().equalsIgnoreCase(correo.trim()))
                 return u;
         }
         return null;
@@ -175,9 +176,7 @@ public class GestorUsuarios implements IGestorUsuarios {
         if(clave == null || clave.isBlank())
             return ERROR_CLAVES;
         
-        if(claveRepetida == null)
-            return ERROR_CLAVES;
-        if (claveRepetida.isBlank() || !clave.equals(claveRepetida))
+        if(claveRepetida == null || claveRepetida.isBlank() || !clave.equals(claveRepetida))
             return ERROR_CLAVES;
         
         if(perfil == null)
@@ -186,94 +185,103 @@ public class GestorUsuarios implements IGestorUsuarios {
         return VALIDACION_EXITO;
     }    
       private boolean esCorreoRepetido(String correo){
-        if(usuarios.isEmpty())
+        if(correo == null || usuarios.isEmpty())
             return false;
         for(Usuario u: usuarios){
-            if(u.verCorreo().equals(correo))
-        return true;
-        }
+            if(u.verCorreo() !=null && u.verCorreo().equalsIgnoreCase(correo.trim()))
+                return true;
+            }
         return false;
     }
       
-      public void escribirArchivo(){
-        try(BufferedWriter bw =new BufferedWriter (new FileWriter(archivo))){ //Apertura con buffer y cierre automático.
+      private void escribirArchivo(){
+        try(BufferedWriter bw =new BufferedWriter (new FileWriter(archivo))){ 
             String perfil;
             Collections.sort(usuarios);
-            for(Usuario usuario : usuarios){ //Recorre uno por uno cada objeto Producto que está guardado en el ArrayList productos.
+            for(Usuario usuario : usuarios){ 
                 if (usuario instanceof Cliente) perfil = "Cliente";
                 else if (usuario instanceof Encargado) perfil = "Encargado";
                 else perfil = "Empleado";
                 bw.write(usuario.verApellido() + SEPARADOR + usuario.verNombre()+ SEPARADOR + usuario.verCorreo() + SEPARADOR + usuario.verClave() + SEPARADOR + perfil);
-                //Concatena los 5 atributos del producto separados por ";" (SEPARADOR), formando una cadena de texto.
-                bw.newLine(); //Salto de linea.
+                bw.newLine(); 
             }
             }
             catch(IOException ex){
-                System.out.println(ex.getMessage()); //Atrapa la excepción e imprime un mensaje de error.
+                System.out.println(ex.getMessage()); 
             }
     }
       
-      public void leerArchivo(){
-        if(!archivo.exists()){ //Verificación de la existencia del archivo.
+      private void leerArchivo(){
+        if(!archivo.exists()){ 
             try{
                 archivo.createNewFile();
             }catch(IOException ex){
                 System.out.println(ex.getMessage());
             }
         }
-        
-        try (BufferedReader br=new BufferedReader(new FileReader(archivo))) { //Apertura para la lectura.
+        usuarios.clear();
+        try (BufferedReader br=new BufferedReader(new FileReader(archivo))) { 
             String linea; 
-            Perfil perfil;
-            while((linea = br.readLine()) != null) { //Lee el archivo línea por línea.
-                if(linea.isBlank()) continue; //Saltea cualquier renglón vacío para evitar errores.
-                String[] datos=linea.split(SEPARADOR); //Corta el texto de la linea cada vez que encuentra un ;
-                //y guarda los 5 pedazos en un arreglo de String.
-                //Se transforma cada dato al tipo que espera el constructor de Producto.
-                String apellido = (datos[0]);
-                String nombre = datos[1];
-                String correo = (datos[2]);
-                String clave = (datos [3]);
-                String stringPerfil = (datos[4]);
-                perfil = this.convertirPerfil(stringPerfil);
-                this.crearUsuario(correo, apellido, nombre, perfil, clave, clave); //Se instancia y se guarda en la lista de memoria.
+            while((linea = br.readLine()) != null) { 
+                if(linea.isBlank()) continue; 
+                String[] datos=linea.split(SEPARADOR); 
+                String apellido = datos[0].trim();
+                String nombre = datos[1].trim();
+                String correo = datos[2].trim();
+                String clave = datos [3].trim();
+                Perfil perfil =this.convertirPerfil(datos [4]);
+                
+                Usuario u = this.crearUsuarioPorPerfil(perfil, correo, clave, apellido, nombre);
+                if (u!=null && !esCorreoRepetido(correo))
+                    usuarios.add(u);
             }
             }
             catch(IOException | NumberFormatException | ArrayIndexOutOfBoundsException ex) {
-                System.out.println(ex.getMessage()); //Atrapa la excepción e imprime un mensaje de error.
+                System.out.println(ex.getMessage()); 
             }
     }
-      private Perfil convertirPerfil(String texto){ //Método auxiliar para convertir un String a enum de tipo Perfil.
+      private Perfil convertirPerfil(String texto){ 
+        if(texto == null)
+            return null;
         switch (texto.trim()){
             case "Cliente":
+            case "CLIENTE":
                 return Perfil.CLIENTE;
             case "Encargado":
+            case "ENCARGADO":
                 return Perfil.ENCARGADO;
-            default:
+            case "Empleado":
+            case "EMPLEADO":
                 return Perfil.EMPLEADO;
+            default:
+                return null;
         } 
     }
 
     @Override
     public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida) {
-        if(!usuarios.contains(usuario)){
+        if(usuario == null || !usuarios.contains(usuario)){
             return USUARIO_INEXISTENTE;
         }
-        String resultadoValidacion = validarDatos(correo, apellido, nombre, this.verPerfil(usuario), clave, claveRepetida);
+        Perfil perfilActual = this.verPerfil(usuario);
+        String resultadoValidacion = validarDatos(usuario.verCorreo(), apellido, nombre, perfilActual , clave, claveRepetida);
         if (!resultadoValidacion.equals(VALIDACION_EXITO)) {
             return resultadoValidacion;
         }
-        Usuario usuarioModificado = this.crearUsuarioPorPerfil(this.verPerfil(usuario), usuario.verCorreo(), clave, apellido, nombre);
+        Usuario usuarioModificado = this.crearUsuarioPorPerfil(perfilActual, usuario.verCorreo(), clave, apellido, nombre);
         if(usuarioModificado != null){
             usuarios.set(usuarios.indexOf(usuario), usuarioModificado);
             this.escribirArchivo();
             return EXITO;
-        }else return ERROR_PERFIL;
+        }
+        return ERROR_PERFIL;
     } 
     
     private Perfil verPerfil(Usuario usuario){
-        if(usuario instanceof Cliente) return Perfil.CLIENTE;
-        if(usuario instanceof Encargado) return Perfil.ENCARGADO;
-        else return Perfil.ENCARGADO;
+        if(usuario instanceof Cliente) 
+            return Perfil.CLIENTE;
+        if(usuario instanceof Encargado) 
+            return Perfil.ENCARGADO;
+        return Perfil.EMPLEADO;
     }
 }
