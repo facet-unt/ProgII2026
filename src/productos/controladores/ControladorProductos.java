@@ -64,11 +64,10 @@ public class ControladorProductos implements IControladorProductos{
         int fila = ventana.verFilaSeleccionada();  //puede ser null!! manejar exepcion o lo q sea
         String resultado = gp.borrarProducto(tabla.verProductoPorFila(fila));
         System.out.println(resultado);
-        if (resultado.equals(IGestorUsuarios.EXITO)) {
-                this.ventana.dispose();
-            } else {
+        if (!resultado.equals(IGestorProductos.EXITO_BORRAR)) {
                 JOptionPane.showMessageDialog(this.ventana, resultado, TITULO_NUEVO, JOptionPane.ERROR_MESSAGE);
             }
+        tabla.refrescar();
     }
 
     @Override

@@ -57,28 +57,36 @@ public class GestorUsuarios implements IGestorUsuarios {
     
     @Override
     public String crearUsuario(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida){
-        
+         
+        if(esCorreoRepetido(correo))
+            return USUARIOS_DUPLICADOS;
         String resultadoValidacion = validarDatos(correo, apellido, nombre, perfil, clave, claveRepetida );
         if (!resultadoValidacion.equals(VALIDACION_EXITO)) {
             return resultadoValidacion;
         }
+        Usuario usuario = crearUsuarioPorPerfil(perfil, correo, clave, apellido, nombre); 
+        if(usuario == null){
+            return ERROR_PERFIL;
+        }else usuarios.add(usuario);
+        return EXITO;
+    }
+    
+    private Usuario crearUsuarioPorPerfil(Perfil perfil, String correo, String clave, String apellido, String nombre){
+        Usuario usuario;
         switch(perfil){
             case Perfil.CLIENTE:
-                Cliente c = new Cliente(correo, clave, apellido, nombre);
-                usuarios.add(c);
+                usuario = new Cliente(correo, clave, apellido, nombre);
                 break;
             case Perfil.ENCARGADO:
-                Encargado en = new Encargado(correo, clave, apellido, nombre);
-                usuarios.add(en);
+                usuario = new Encargado(correo, clave, apellido, nombre);
                 break;
             case Perfil.EMPLEADO:
-                Empleado em = new Empleado(correo, clave, apellido, nombre);
-                usuarios.add(em);
+                usuario = new Empleado(correo, clave, apellido, nombre);
                 break;
-            default: return ERROR_PERFIL;
+            default: return null;
         }
         this.escribirArchivo();
-        return EXITO;
+        return usuario;
     }
     
     /**
@@ -145,7 +153,7 @@ public class GestorUsuarios implements IGestorUsuarios {
         if (usuario instanceof Cliente) {
         IGestorPedidos gp = GestorPedidos.instanciar();
         if (gp.hayPedidosConEsteCliente((Cliente) usuario)) {
-            return "El usuario no puede ser eliminado"; 
+            return PEDIDO_CON_CLIENTE; 
         }
         }
         usuarios.remove(usuario);
@@ -157,9 +165,6 @@ public class GestorUsuarios implements IGestorUsuarios {
     private String validarDatos(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida){
         if(correo == null ||!correo.contains("@") )
             return ERROR_CORREO;
-      
-        if(esCorreoRepetido(correo))
-            return USUARIOS_DUPLICADOS;
         
         if(apellido == null || apellido.isBlank())
             return ERROR_APELLIDO;
@@ -254,12 +259,16 @@ public class GestorUsuarios implements IGestorUsuarios {
         if(!usuarios.contains(usuario)){
             return USUARIO_INEXISTENTE;
         }
-        String resultado = this.crearUsuario(correo, apellido, nombre, this.verPerfil(usuario), clave, claveRepetida);
-        if(resultado.equals(EXITO)){
+        String resultadoValidacion = validarDatos(correo, apellido, nombre, this.verPerfil(usuario), clave, claveRepetida);
+        if (!resultadoValidacion.equals(VALIDACION_EXITO)) {
+            return resultadoValidacion;
+        }
+        Usuario usuarioModificado = this.crearUsuarioPorPerfil(this.verPerfil(usuario), usuario.verCorreo(), clave, apellido, nombre);
+        if(usuarioModificado != null){
+            usuarios.set(usuarios.indexOf(usuario), usuarioModificado);
             this.escribirArchivo();
             return EXITO;
-        }else return resultado;
-        //checkea bien q funcione :((
+        }else return ERROR_PERFIL;
     } 
     
     private Perfil verPerfil(Usuario usuario){
