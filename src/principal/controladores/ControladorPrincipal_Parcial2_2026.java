@@ -10,15 +10,29 @@ import principal.vistas.VentanaPrincipal;
 import productos.controladores.ControladorProductos;
 import usuarios.controladores.ControladorUsuarios;
 
+/**
+ * Controlador principal de la aplicación que gestiona la {@link VentanaPrincipal}
+ * y coordina el acceso a los módulos de Usuarios, Productos y Pedidos.
+ *
+ * @author foxeen
+
+*/
 public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal {
     private VentanaPrincipal ventana;
     
+    /**
+     * Crea e inicializa la {@link VentanaPrincipal}, la centra en pantalla y la
+     * muestra.
+     */
     public ControladorPrincipal_Parcial2_2026() { 
         this.ventana = new VentanaPrincipal(this);
         this.ventana.setLocationRelativeTo(null);
         this.ventana.setVisible(true);
     } 
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnSalirClic(ActionEvent evt) {
         int opcion = JOptionPane.showConfirmDialog(this.ventana,
@@ -31,17 +45,26 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnUsuariosClic(ActionEvent evt) {
         new ControladorUsuarios(this.ventana);   
 
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnProductosClic(ActionEvent evt) {
         new ControladorProductos(this.ventana);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnPedidosClic(ActionEvent evt) {
         new ControladorPedidos(this.ventana);

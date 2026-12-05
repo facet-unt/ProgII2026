@@ -23,7 +23,7 @@ public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
      * Creates new form VentanaAMProductoDelPedido
      */
     public VentanaAMProductoDelPedido(JDialog parent, IControladorAMProductoDelPedido controladorAMProductoDelPedido) {
-        super(parent);
+        super(parent,true);
         this.controladorAMProductoDelPedido = controladorAMProductoDelPedido;
         this.setTitle(TITULO_VENTANA);
         initComponents();

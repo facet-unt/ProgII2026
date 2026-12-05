@@ -234,14 +234,25 @@ public class Producto {
         }
         return "";
     }
-
+    
+     /**
+     * Calcula el código hash basado en el código numérico del producto.
+     *
+     * @return valor entero del hash
+     */
     @Override
     public int hashCode() {
         int hash = 3;
         hash = 67 * hash + this.codigo;
         return hash;
     }
-
+    
+    /**
+     * Compara este producto con otro objeto según su {@code codigo}.
+     *
+     * @param obj objeto con el cual comparar
+     * @return {@code true} si ambos tienen el mismo código; {@code false} en caso contrario
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {

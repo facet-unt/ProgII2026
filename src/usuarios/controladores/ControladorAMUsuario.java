@@ -20,13 +20,28 @@ import usuarios.vistas.VentanaAMUsuario;
  * @author foxeen
  */
   
-
+    /**
+    * Controlador encargado de gestionar la {@link VentanaAMUsuario} para el alta
+    * y la modificación de un {@link Usuario}.
+    *
+    * @author foxeen
+    */
     public class ControladorAMUsuario implements IControladorAMUsuario {
 
         private VentanaAMUsuario ventanaAMUsuario;
         private IGestorUsuarios gu = GestorUsuarios.instanciar();
         private Usuario usuarioAModificar;
-
+        
+        /**
+         * Inicializa la {@link VentanaAMUsuario} en modo alta (si {@code u} es
+         * {@code null}) o en modo modificación precargando los datos del
+         * usuario indicado con correo y perfil bloqueados.
+         *
+         * @param ventanaUsuarios ventana de usuarios que actúa como padre del
+         * diálogo
+         * @param u {@link Usuario} a modificar, o {@code null} para crear uno
+         * nuevo
+         */
         public ControladorAMUsuario(Dialog ventanaUsuarios,Usuario u) {
             this.usuarioAModificar = u;
             this.ventanaAMUsuario = new VentanaAMUsuario(ventanaUsuarios, this);
@@ -50,7 +65,10 @@ import usuarios.vistas.VentanaAMUsuario;
 
         }
 
-        @Override
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public void btnAceptarClic(ActionEvent evt) {
         
         String correo = this.ventanaAMUsuario.verTxtCorreo().getText().trim();
@@ -78,11 +96,17 @@ import usuarios.vistas.VentanaAMUsuario;
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnCancelarClic(ActionEvent evt) {
         this.ventanaAMUsuario.dispose();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void comboPerfilesSeleccion(ActionEvent evt) {
         ModeloComboPerfiles mcp = (ModeloComboPerfiles)this.ventanaAMUsuario.verComboPerfiles().getModel();

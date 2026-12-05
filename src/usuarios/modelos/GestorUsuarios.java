@@ -123,6 +123,13 @@ public class GestorUsuarios implements IGestorUsuarios{
             
         }
         
+        /**
+         * {@inheritDoc}
+         * <p>
+         * Actualiza apellido, nombre y clave del usuario sin modificar su correo ni
+         * su {@link Perfil}, persiste los cambios en {@link #BASE_DE_DATOS} y
+         * restaura los valores anteriores si falla la escritura.
+        */
         @Override
         public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida) {
             if (usuario == null || !usuarios.contains(usuario)) {

@@ -62,11 +62,6 @@ public class VentanaMDProducto extends JDialog {
         jLabel1.setText("Descripción:");
 
         txtDescripcion.setToolTipText("Apellidos del profesor");
-        txtDescripcion.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtDescripcionActionPerformed(evt);
-            }
-        });
 
         jLabel2.setText("Precio:");
 
@@ -170,10 +165,6 @@ public class VentanaMDProducto extends JDialog {
             this.controlador.btnAceptarClic(evt);
         }
     }//GEN-LAST:event_btnGuardarClic
-
-    private void txtDescripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDescripcionActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtDescripcionActionPerformed
 
     public Map<String, Object> verDatos(){
         Map<String, Object> datos = new HashMap<>();

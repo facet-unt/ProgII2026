@@ -160,6 +160,17 @@ public class Pedido {
     
     
     /**
+     * Reemplaza la lista de productos del pedido por una copia de la lista
+     * indicada.
+     *
+     * @param pdp nueva lista de {@link ProductoDelPedido} asociada al
+     * pedido
+     */
+    public void asignarProductosDelPedido(List<ProductoDelPedido> pdp) {
+        this.ProductoDelPedido = new ArrayList<>(pdp);
+    }
+    
+    /**
      * Calcula el código hash tomando como base el número del pedido.
      *
      * @return valor hash entero para la instancia

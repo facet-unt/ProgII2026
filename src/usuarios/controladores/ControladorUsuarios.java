@@ -16,6 +16,8 @@ import usuarios.modelos.Usuario;
 import usuarios.vistas.VentanaUsuarios;
 
 /**
+ * Controlador encargado de gestionar la {@link VentanaUsuarios} y coordinar las
+ * operaciones de búsqueda, alta, modificación y baja de usuarios.
  *
  * @author foxeen
  */
@@ -24,6 +26,11 @@ public class ControladorUsuarios implements IControladorUsuarios {
     private ModeloTablaUsuarios modeloTabla;
     private IGestorUsuarios gu = GestorUsuarios.instanciar();
     
+    /**
+     * Inicializa la {@link VentanaUsuarios} con su {@link ModeloTablaUsuarios} y la muestra centrada respecto a la ventana padre.
+     *
+     * @param ventanaPadre ventana principal desde la cual se abre el diálogo
+     */
     public ControladorUsuarios(Frame ventanaPadre){
         this.ventanaUsuarios = new VentanaUsuarios(ventanaPadre,this);
         this.modeloTabla = new ModeloTablaUsuarios();
@@ -35,18 +42,27 @@ public class ControladorUsuarios implements IControladorUsuarios {
         ventanaUsuarios.setVisible(true);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnBuscarClic(ActionEvent evt) {
         String apellido = this.ventanaUsuarios.verTxtApellido().getText().trim();
         this.modeloTabla.actualizar(apellido);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnNuevoClic(ActionEvent evt) {
         new ControladorAMUsuario(this.ventanaUsuarios,null);
         this.modeloTabla.actualizar(null);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnModificarClic(ActionEvent evt) {
         int fila = this.ventanaUsuarios.verTablaUsuarios().getSelectedRow();
@@ -61,6 +77,9 @@ public class ControladorUsuarios implements IControladorUsuarios {
         
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnBorrarClic(ActionEvent evt) {
         int fila = this.ventanaUsuarios.verTablaUsuarios().getSelectedRow();
@@ -85,11 +104,17 @@ public class ControladorUsuarios implements IControladorUsuarios {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnVolverClic(ActionEvent evt) {
         this.ventanaUsuarios.dispose();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void txtApellidoPresionarEnter(KeyEvent evt) {
          if (evt.getKeyCode() == KeyEvent.VK_ENTER) {

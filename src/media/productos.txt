@@ -1,0 +1,2 @@
+1;pizza;plato principal;no disponible;1000.0
+2;jsadjdsaj;entrada;disponible;1.0

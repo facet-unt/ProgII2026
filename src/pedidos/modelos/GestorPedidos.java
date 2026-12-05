@@ -214,14 +214,42 @@ public class GestorPedidos implements IGestorPedidos{
         
         return EXITO;
     }
-
+    /**
+     * Crea una instancia temporal de {@link Pedido} con el próximo número
+     * disponible, la fecha y hora actuales, una lista vacía de productos y
+     * estado inicial {@link Estado#CREADO}, sin registrarlo todavía en el
+     * gestor.
+     * <p>
+     * Su finalidad es inicializar y precargar los datos en la ventana de alta
+     * de pedido antes de que el usuario confirme la operación.
+     *
+     * @return instancia temporal de {@link Pedido}
+     */
     @Override
     public Pedido crearPedido() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return new Pedido(cantidadDePedidos + 1, LocalDateTime.now(), new ArrayList<>(), null);
     }
-
+    
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Reemplaza el listado de productos y actualiza el {@link Estado} del
+     * pedido registrado sin alterar su número, fecha, hora ni cliente.
+     */
     @Override
     public String modificarPedido(Pedido pedidoAModificar, List<ProductoDelPedido> productosDelPedido, Estado estado) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        if (pedidoAModificar == null || !pedidos.contains(pedidoAModificar)) {
+            return PEDIDO_INEXISTENTE;
+        }
+        if (productosDelPedido == null || productosDelPedido.isEmpty()) {
+            return ERROR_PRODUCTOS_DEL_PEDIDO;
+        }
+        if (estado == null) {
+            return ERROR_ESTADO;
+        }
+        Pedido p = pedidos.get(pedidos.indexOf(pedidoAModificar));
+        p.asignarProductosDelPedido(productosDelPedido);
+        p.asignarEstado(estado);
+        return EXITO;
     }
 }

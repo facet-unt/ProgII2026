@@ -12,6 +12,8 @@ import interfaces.IGestorProductos;
  */
 
 /**
+ * Modelo de tabla que gestiona y muestra los {@link Producto productos} del menú
+ * en {@link productos.vistas.VentanaProductos}.
  *
  * @author tinytuber2
  */
@@ -21,6 +23,7 @@ public final class ModeloTablaProductos extends AbstractTableModel {
     private  List<Producto> listaProductos;
     
     
+    /** Inicializa el modelo cargando el menú actual de productos. */
     public ModeloTablaProductos (){
         this.actualizarLista();
     }
@@ -28,25 +31,30 @@ public final class ModeloTablaProductos extends AbstractTableModel {
     //======================
     //      Metodos
     //======================
-    //Actualiza la lista con los datos actuales de gestor de productos
+    
+    /** Recarga la tabla con el menú completo desde {@link GestorProductos}. */
     public void actualizarLista() {
         List<Producto> listaActualizada = gp.menu();
         this.listaProductos = (listaActualizada != null)? new ArrayList<>(listaActualizada) : new ArrayList<>();
         fireTableDataChanged();
     }
     
+    /**
+     * Reemplaza los productos mostrados por la lista indicada y refresca la tabla.
+     *
+     * @param lp nueva lista de {@link Producto productos} a mostrar
+     */
     public void actualizarLista(List<Producto>  lp) {
         this.listaProductos = (lp != null)? new ArrayList<>(lp) : new ArrayList<>();
         fireTableDataChanged();
     }
-//    //elimina al producto de la lista
-//    public void eliminarProducto(Producto producto){
-//        if (producto != null && listaProductos.contains(producto))
-//            listaProductos.remove(producto);
-//        actualizarLista();   
-//    }
     
-    // Es de Meta IA
+    /**
+     * Devuelve el {@link Producto} ubicado en la fila indicada.
+     *
+     * @param fila índice de la fila en la tabla
+     * @return producto correspondiente, o {@code null} si el índice es inválido
+     */
     public Producto getProductoEnFila(int fila) {
         if (fila < 0 || fila >= listaProductos.size()) {
             return null;
@@ -58,26 +66,31 @@ public final class ModeloTablaProductos extends AbstractTableModel {
     //      Overrited
     //======================
     
+    /** {@inheritDoc} */
     @Override
     public int getRowCount() {
         return this.listaProductos.size();
     }
 
+    /** {@inheritDoc} */
     @Override
     public int getColumnCount() {
         return this.columnas.length;
     }
 
+    /** {@inheritDoc} */
     @Override
     public String getColumnName(int column) {
         return columnas[column];
     }
 
+    /** {@inheritDoc} */
     @Override
     public boolean isCellEditable(int rowIndex, int columnIndex) {
         return false; // Evita edición directa en la tabla si se gestionan cambios con los botones
     }
     
+    /** {@inheritDoc} */
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
         Producto u = listaProductos.get(rowIndex);
@@ -90,6 +103,4 @@ public final class ModeloTablaProductos extends AbstractTableModel {
             default -> null;
         };
     }
-
-    
 }

@@ -85,6 +85,13 @@ public abstract class Usuario {
     public String verNombre() {
         return nombre;
     }
+    
+    /**
+     * Devuelve el {@link Perfil} correspondiente a la subclase concreta del
+     * usuario.
+     *
+     * @return constante de {@link Perfil} del usuario
+     */
     public abstract Perfil verPerfil();
     
     //====================================
@@ -127,6 +134,12 @@ public abstract class Usuario {
         this.nombre = nombre;
     }
     
+    /**
+     * Serializa los datos del usuario en una única línea de texto separada por
+     * {@link #SEPARADOR}.
+     *
+     * @return cadena formateada lista para persistir en archivo de texto
+     */
     public String concatenar() {
         return correo + SEPARADOR + apellido + SEPARADOR + nombre + SEPARADOR + verPerfil() + SEPARADOR + clave;
     }
@@ -216,5 +229,16 @@ public abstract class Usuario {
         }
         final Usuario other = (Usuario) obj;
         return Objects.equals(this.correo, other.correo);
-    }    
+    }
+    
+    /**
+     * Devuelve la representación textual del usuario con formato
+     * {@code "Apellido, Nombre"}.
+     *
+     * @return cadena con apellido y nombre del usuario
+     */
+    @Override
+    public String toString() {
+        return this.apellido + ", " + this.nombre;
+    }
 }

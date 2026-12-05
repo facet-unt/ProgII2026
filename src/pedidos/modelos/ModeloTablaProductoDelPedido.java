@@ -11,72 +11,89 @@ import javax.swing.table.AbstractTableModel;
 import productos.modelos.Producto;
 
 /**
+ * Modelo de tabla que muestra los {@link ProductoDelPedido productos y cantidades}
+ * asociados al pedido en edición dentro de {@link pedidos.vistas.VentanaAMPedido}.
  *
  * @author tinytuber2
  */
 public class ModeloTablaProductoDelPedido extends AbstractTableModel{
-    private final String[] columnas = {"Codigo", "Cantidad"};
-    private final IGestorPedidos gp = GestorPedidos.instanciar();
-    private  List<Pedido> listaPedidos;
-    private List<ProductoDelPedido> listaProductos;
+    private final String[] columnas = {"Producto", "Cantidad"};
+    private List<ProductoDelPedido> listapdp = new ArrayList<>();
     
-    
-    public ModeloTablaProductoDelPedido (){
-        this.actualizarLista();
-    }
+    /** Inicializa el modelo con una lista vacía de productos del pedido. */
+    public ModeloTablaProductoDelPedido (){}
     
     //======================
     //      Metodos
     //======================
-    //Actualiza la lista con los datos actuales de gestor de productos
-    public void actualizarLista() {
-        List<Pedido> listaActualizada = gp.verPedidos();
-        this.listaPedidos = (listaActualizada != null)? new ArrayList<>(listaActualizada) : new ArrayList<>();
+    
+    /**
+     * Reemplaza los renglones mostrados por la lista indicada y refresca la tabla.
+     *
+     * @param lp nueva lista de {@link ProductoDelPedido} a mostrar
+     */
+    public void actualizarLista(List<ProductoDelPedido> lp) {
+        if (lp != null) {
+            this.listapdp = new ArrayList<>(lp);
+        } else {
+            this.listapdp = new ArrayList<>();
+        }
         fireTableDataChanged();
     }
     
-    public void actualizarLista(List<ProductoDelPedido>  lp) {
-        this.listaProductos = (lp != null)? new ArrayList<>(lp) : new ArrayList<>();
-        fireTableDataChanged();
-    }
-    
+    /**
+     * Devuelve el {@link ProductoDelPedido} ubicado en la fila indicada.
+     *
+     * @param fila índice de la fila en la tabla
+     * @return renglón correspondiente, o {@code null} si el índice es inválido
+     */
     public ProductoDelPedido getProductoEnFila(int fila) {
-        if (fila < 0 || fila >= listaProductos.size()) {
+        if (fila < 0 || fila >= listapdp.size()) {
             return null;
         }
-        return this.listaProductos.get(fila);
+        return this.listapdp.get(fila);
     }
     
+    /**
+     * Devuelve la lista actual de {@link ProductoDelPedido} cargados en la tabla.
+     *
+     * @return lista de renglones del pedido
+     */
     public List<ProductoDelPedido> productosLista(){
-        return this.listaProductos;
+        return this.listapdp;
     }
     //======================
     //      Overrited
     //======================
     
+    /** {@inheritDoc} */
     @Override
     public int getRowCount() {
-        return this.listaPedidos.size();
+        return this.listapdp.size();
     }
-
+    
+    /** {@inheritDoc} */
     @Override
     public int getColumnCount() {
         return this.columnas.length;
     }
 
+    /** {@inheritDoc} */
     @Override
     public String getColumnName(int column) {
         return columnas[column];
     }
 
+    /** {@inheritDoc} */
     @Override
     public boolean isCellEditable(int rowIndex, int columnIndex) {
         return false; // Evita edición directa en la tabla si se gestionan cambios con los botones
     }
     
+    /** {@inheritDoc} */
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
-        ProductoDelPedido u = this.listaProductos.get(rowIndex);
+        ProductoDelPedido u = this.listapdp.get(rowIndex);
         return switch (columnIndex) {
             case 0 -> u.verProducto();
             case 1 -> u.verCantidad();

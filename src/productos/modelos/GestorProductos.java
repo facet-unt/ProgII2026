@@ -234,6 +234,28 @@ public class GestorProductos implements IGestorProductos{
     }
     
     /**
+     * Devuelve los productos registrados cuyo estado coincide con el indicado,
+     * ordenados alfabéticamente por descripción.
+     *
+     * @param estado {@link Estado} por el cual filtrar
+     * @return lista de {@link Producto productos} con ese estado, o lista vacía
+     * si {@code estado} es {@code null}
+     */
+    public List<Producto> verProductosPorEstado(Estado estado) {
+        List<Producto> pdp = new ArrayList<>();
+        if (estado == null) {
+            return pdp;
+        }
+        for (Producto p : productos) {
+            if (p.verEstado() == estado) {
+                pdp.add(p);
+            }
+        }
+        Collections.sort(pdp, comparadorDescripcion);
+        return pdp;
+    }
+    
+    /**
      * {@inheritDoc}
      */
     @Override
@@ -334,9 +356,12 @@ public class GestorProductos implements IGestorProductos{
         }
     }
     
-   public List<Producto> verProductos(){
+    /**
+     * Devuelve la lista interna de productos registrados en memoria.
+     *
+     * @return lista de {@link Producto productos} registrados
+     */
+    public List<Producto> verProductos(){
        return this.productos;
-   }
-
-    
+    }
 }

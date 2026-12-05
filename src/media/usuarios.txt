@@ -1,2 +1,2 @@
 juanma@gmail.com;Guaraz Vargas;Juan Manuel;cliente;1
-foxeen6@gmail.com;Pastorino;Enzo Mariano;empleado;1
+foxeen6@gmail.com;Pastorino;Enzo Mariano;empleado;9

@@ -36,6 +36,9 @@ public class Cliente extends Usuario {
         this.pedidos = new ArrayList<>();
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Perfil verPerfil() {
         return Perfil.CLIENTE;

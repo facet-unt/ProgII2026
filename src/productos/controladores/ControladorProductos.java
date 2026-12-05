@@ -9,6 +9,7 @@ import java.awt.event.KeyEvent;
 import javax.swing.JOptionPane;
 import interfaces.IControladorProductos;
 import interfaces.IGestorProductos;
+import interfaces.IControladorAMProducto;
 import javax.swing.JFrame;
 import productos.modelos.GestorProductos;
 import productos.modelos.Producto;
@@ -38,20 +39,27 @@ public class ControladorProductos implements IControladorProductos{
     }
     
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnBuscarClic(ActionEvent evt) {
         filtrarPorDescripcion();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnNuevoClic(ActionEvent evt) {
         VentanaNWProducto vnw  = new VentanaNWProducto(vista);
-        ControladorNWProducto controlNW = new ControladorNWProducto(vnw);
-        vnw.asignarControlador(controlNW);
-        controlNW.iniciarVista();
+        IControladorAMProducto controlNW = new ControladorNWProducto(vnw);
         this.vista.verModeloTabla().actualizarLista();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnModificarClic(ActionEvent evt) {
         Producto seleccionado = vista.verProductoSeleccionado();
@@ -61,13 +69,13 @@ public class ControladorProductos implements IControladorProductos{
         }
 
         VentanaMDProducto vmd = new VentanaMDProducto(vista);
-        ControladorMDProducto ctrl = new ControladorMDProducto(vmd, seleccionado);
-        vmd.asignarControlador(ctrl);
-        ctrl.iniciarVista();
+        IControladorAMProducto ctrl = new ControladorMDProducto(vmd, seleccionado);
         this.actualizarTabla();
     }
 
-    
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnBorrarClic(ActionEvent evt) {
         Producto seleccionado = vista.verProductoSeleccionado();
@@ -90,11 +98,17 @@ public class ControladorProductos implements IControladorProductos{
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnVolverClic(ActionEvent evt) {
         vista.dispose();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void txtDescripcionPresionarEnter(KeyEvent evt) {
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {

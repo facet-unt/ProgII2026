@@ -27,7 +27,9 @@ public class ControladorMDProducto implements IControladorAMProducto {
     
     public ControladorMDProducto(VentanaMDProducto vista, Producto producto){
             this.vista = vista;
-            this.producto = producto; 
+            this.producto = producto;
+            this.vista.asignarControlador(this);
+            this.iniciarVista(); 
 
     }
     
@@ -40,11 +42,17 @@ public class ControladorMDProducto implements IControladorAMProducto {
         }
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnCancelarClic(ActionEvent evt) {
         this.vista.dispose();
     }
     
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnAceptarClic(ActionEvent evt) {
         Map<String, Object> datos = this.vista.verDatos();

@@ -9,48 +9,97 @@ import interfaces.IControladorPedidos;
 import interfaces.IGestorPedidos;
 import java.awt.event.ActionEvent;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import pedidos.modelos.GestorPedidos;
 import pedidos.modelos.ModeloTablaPedidos;
+import pedidos.modelos.Pedido;
 import pedidos.vistas.VentanaPedidos;
 
+
 /**
+ * Controlador encargado de gestionar la {@link VentanaPedidos} y coordinar
+ * el alta, la modificación y la cancelación de pedidos.
  *
  * @author foxeen
  */
-public class ControladorPedidos implements IControladorPedidos{
+public class ControladorPedidos implements IControladorPedidos {
+
     private final VentanaPedidos vista;
-    private final IGestorPedidos gp = (IGestorPedidos) GestorPedidos.instanciar();
+    private final IGestorPedidos gp = GestorPedidos.instanciar();
     
+    /**
+     * Inicializa la {@link VentanaPedidos} asociada a este controlador y la muestra en pantalla.
+     *
+     * @param ventanaPadre ventana principal desde la cual se abre el diálogo
+     */
     public ControladorPedidos(JFrame ventanaPadre) {
-        this.vista = new VentanaPedidos(ventanaPadre,this);
+        this.vista = new VentanaPedidos(ventanaPadre, this);
         this.iniciarVista();
     }
-
     
-    public void iniciarVista(){
+    /**
+     * Configura el título, asigna el {@link ModeloTablaPedidos} y muestra la ventana centrada.
+     */
+    public void iniciarVista() {
         vista.setTitle(TITULO_VENTANA);
         vista.asignarModeloTabla(new ModeloTablaPedidos());
         vista.setLocationRelativeTo(null);
         vista.setVisible(true);
     }
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnNuevoClic(ActionEvent evt) {
-        IControladorAMPedido controladorAMPedido = new ControladorAMPedido(this.vista);
+        IControladorAMPedido controladorAMPedido = new ControladorAMPedido(this.vista, null);
+        this.vista.verModeloTabla().actualizarLista();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnModificarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        Pedido seleccionado = this.vista.verPedidoSeleccionado();
+        if (seleccionado == null) {
+            JOptionPane.showMessageDialog(this.vista, "Seleccioná un pedido para modificar.", TITULO_VENTANA, JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        IControladorAMPedido controladorAMPedido = new ControladorAMPedido(this.vista, seleccionado);
+        this.vista.verModeloTabla().actualizarLista();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnCancelarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        Pedido seleccionado = this.vista.verPedidoSeleccionado();
+        if (seleccionado == null) {
+            JOptionPane.showMessageDialog(this.vista, "Seleccioná un pedido para cancelar.", TITULO_VENTANA, JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        int opcion = JOptionPane.showConfirmDialog(
+                this.vista,
+                MENSAJE_CONFIRMACION,
+                TITULO_VENTANA,
+                JOptionPane.YES_NO_OPTION
+        );
+        if (opcion == JOptionPane.YES_OPTION) {
+            String resultado = this.gp.cancelarPedido(seleccionado);
+            if (!resultado.equals(IGestorPedidos.EXITO)) {
+                JOptionPane.showMessageDialog(this.vista, resultado, TITULO_VENTANA, JOptionPane.ERROR_MESSAGE);
+            }
+            this.vista.verModeloTabla().actualizarLista();
+        }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnVolverClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        this.vista.dispose();
     }
-    
 }

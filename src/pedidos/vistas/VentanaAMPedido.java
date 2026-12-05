@@ -13,8 +13,9 @@ import javax.swing.JDialog;
 import javax.swing.JTextField;
 import pedidos.modelos.ModeloComboPedido;
 import pedidos.modelos.ModeloTablaProductoDelPedido;
-import productos.modelos.Estado;
-import productos.modelos.ModeloComboEstados;
+import pedidos.modelos.ModeloComboEstadosPedido;
+import pedidos.modelos.ProductoDelPedido;
+import pedidos.modelos.Estado;
 
 /**
  *
@@ -41,6 +42,18 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         return this.comboClientes;
     }
     
+    public JComboBox verComboEstado() {
+    return this.comboEstado;
+}
+
+    public ProductoDelPedido verProductoSeleccionado() {
+        int fila = this.jTable1.getSelectedRow();
+        if (fila == -1 || this.modeloTabla == null) {
+            return null;
+        }
+        return this.modeloTabla.getProductoEnFila(fila);
+    }
+    
     public JTextField verTxtNumero(){
         return this.txtNumeroPedido;
     }
@@ -58,7 +71,7 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         this.comboClientes.setModel(model);
     }
     
-    public void asignarComboEstado(ModeloComboEstados model) {
+    public void asignarComboEstado(ModeloComboEstadosPedido model) {
         this.comboEstado.setModel(model);
     }
     
@@ -136,7 +149,6 @@ public class VentanaAMPedido extends javax.swing.JDialog {
 
         btnAceptar.setMnemonic('a');
         btnAceptar.setText("Aceptar");
-        btnAceptar.setEnabled(false);
         btnAceptar.addActionListener(this::btnAceptarActionPerformed);
 
         btnCancelar.setMnemonic('c');
@@ -164,9 +176,11 @@ public class VentanaAMPedido extends javax.swing.JDialog {
 
         btnModificar.setMnemonic('m');
         btnModificar.setText("Modificar");
+        btnModificar.addActionListener(this::btnModificarActionPerformed);
 
         btnQuitar.setMnemonic('q');
         btnQuitar.setText("Quitar");
+        btnQuitar.addActionListener(this::btnQuitarActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -185,7 +199,7 @@ public class VentanaAMPedido extends javax.swing.JDialog {
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 56, Short.MAX_VALUE))
+                                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                                 .addGap(18, 18, 18)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(layout.createSequentialGroup()
@@ -266,9 +280,17 @@ public class VentanaAMPedido extends javax.swing.JDialog {
     }//GEN-LAST:event_btnCancelarActionPerformed
 
     private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
-        // TODO add your handling code here:
+        this.controladorAMPedido.btnAgregarClic(evt);
     }//GEN-LAST:event_btnAgregarActionPerformed
 
+    private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
+        this.controladorAMPedido.btnModificarClic(evt);
+    }//GEN-LAST:event_btnModificarActionPerformed
+
+    private void btnQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarActionPerformed
+        this.controladorAMPedido.btnQuitarClic(evt);
+    }//GEN-LAST:event_btnQuitarActionPerformed
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAceptar;

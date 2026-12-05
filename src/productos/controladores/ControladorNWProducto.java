@@ -23,7 +23,9 @@ public class ControladorNWProducto implements IControladorAMProducto {
     private final IGestorProductos gp = GestorProductos.instanciar();
     
     public ControladorNWProducto(VentanaNWProducto vista){
-        this.vista = vista;       
+        this.vista = vista;
+        this.vista.asignarControlador(this);
+        this.iniciarVista();
     }
     
     public void iniciarVista(){
@@ -33,7 +35,9 @@ public class ControladorNWProducto implements IControladorAMProducto {
             this.vista.setVisible(true);
         }
     }
-    //Revisar los casteos y el formato de la excepcion
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnAceptarClic(ActionEvent evt) {
         Map<String, Object> datos = this.vista.verDatos();
@@ -59,6 +63,9 @@ public class ControladorNWProducto implements IControladorAMProducto {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void btnCancelarClic(ActionEvent evt) {
         this.vista.dispose();
