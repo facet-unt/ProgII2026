@@ -4,8 +4,10 @@
  */
 package productos.controladores;
 
+import interfaces.IControladorAMProducto;
 import static interfaces.IControladorAMProducto.TITULO_NUEVO;
 import interfaces.IGestorProductos;
+import java.awt.event.ActionEvent;
 import javax.swing.JOptionPane;
 import productos.modelos.Categoria;
 import productos.modelos.Estado;
@@ -20,10 +22,11 @@ import productos.vistas.VentanaProductos;
  *
  * @author LUCRECIA
  */
-public class ControladorAMProducto {
-    VentanaAMProducto ventana;
-    boolean esModificar;
-    Producto productoAModificar = null;
+public class ControladorAMProducto implements IControladorAMProducto {
+    private IGestorProductos gp = GestorProductos.instanciar();
+    private VentanaAMProducto ventana;
+    private boolean esModificar;
+    private Producto productoAModificar = null;
     
     
     public ControladorAMProducto(VentanaProductos ventanaPadre, Producto productoAModificar) {
@@ -41,29 +44,36 @@ public class ControladorAMProducto {
         this.ventana.setVisible(true);
     }
     
-    public void btnGuardarClic(java.awt.event.ActionEvent evt){
-        Categoria categoria = ventana.leerCategoria();
-        int codigo = ventana.leerCodigo();
-        String descripcion= ventana.leerDescripcion();
-        Estado estado= ventana.leerEstado();
-        float precio = ventana.leerPrecio();
-        String resultado;
-        
-        if (esModificar== false) {
-            resultado = GestorProductos.instanciar().crearProducto(codigo, descripcion, precio, categoria, estado);
-            } else {
-            resultado = GestorProductos.instanciar().modificarProducto(productoAModificar, descripcion, precio, categoria, estado);
-        }
-            if (resultado.equals(IGestorProductos.EXITO)) {
-                this.ventana.dispose();
-            } else {
-                JOptionPane.showMessageDialog(this.ventana, resultado, TITULO_NUEVO, JOptionPane.ERROR_MESSAGE);
-            }
-        
-    }
-    
+    @Override
     public void btnCancelarClic (java.awt.event.ActionEvent evt){
         this.ventana.dispose();
+    }
+
+    @Override
+    public void btnAceptarClic(ActionEvent evt) {
+        String titulo = this.esModificar ? TITULO_MODIFICAR : TITULO_NUEVO;
+        try{
+            int codigo= this.ventana.leerCodigo();
+            String descripcion = this.ventana.leerDescripcion();
+            float precio = this.ventana.leerPrecio();
+            Categoria categoria = this.ventana.leerCategoria();
+            Estado estado = this.ventana.leerEstado();
+            
+            String resultado;
+            if(!this.esModificar){
+                resultado = this.gp.crearProducto(codigo, descripcion, precio, categoria, estado);
+            } else {
+                resultado = this.gp.modificarProducto(this.productoAModificar, descripcion, precio, categoria, estado);
+            }
+            
+            if(resultado.equals(IGestorProductos.EXITO)){
+                this.ventana.dispose();
+            }else {
+                JOptionPane.showMessageDialog(this.ventana, resultado, titulo, JOptionPane.ERROR_MESSAGE);
+            }
+        }catch (NumberFormatException e){
+            JOptionPane.showMessageDialog(this.ventana,"El codigo debe ser un numero entero y el precio un numero valido (use punto para decimales). " , titulo, JOptionPane.ERROR_MESSAGE);
+        }
     }
     
 }

@@ -4,10 +4,9 @@
  */
 package productos.controladores;
 
-import static interfaces.IControladorAMProducto.TITULO_NUEVO;
+import interfaces.IControladorAMProducto;
 import interfaces.IControladorProductos;
 import interfaces.IGestorProductos;
-import interfaces.IGestorUsuarios;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.util.List;
@@ -23,9 +22,9 @@ import productos.vistas.VentanaProductos;
  * @author LUCRECIA
  */
 public class ControladorProductos implements IControladorProductos{
-    IGestorProductos gp = GestorProductos.instanciar();
-    VentanaProductos ventana;
-    ModeloTablaProductos tabla = new ModeloTablaProductos(gp);
+    private IGestorProductos gp = GestorProductos.instanciar();
+    private VentanaProductos ventana;
+    private ModeloTablaProductos tabla = new ModeloTablaProductos(gp);
 
     public ControladorProductos(VentanaPrincipal ventanaPadre) {
         ventana = new VentanaProductos(ventanaPadre, this);
@@ -34,10 +33,10 @@ public class ControladorProductos implements IControladorProductos{
         ventana.setVisible(true);
     }
     
-    public void mostrarProductosBuscados(){
-        List<Producto> productos;
+    public void mostrarProductosBuscados(){ 
         String texto = ventana.verTextoDescripcion();
-        productos = gp.buscarProductos(texto.trim());
+        String filtro = (texto !=null)? texto.trim() : "";
+        List <Producto> productos = gp.buscarProductos(filtro);
         tabla.ProductosBuscados(productos);
     }
 
@@ -48,27 +47,40 @@ public class ControladorProductos implements IControladorProductos{
 
     @Override
     public void btnNuevoClic(ActionEvent evt) {
-        new ControladorAMProducto(this.ventana, null);
-        tabla.refrescar();
+        IControladorAMProducto controladorAM = new ControladorAMProducto(this.ventana, null);
+        this.mostrarProductosBuscados();
     }
 
     @Override
     public void btnModificarClic(ActionEvent evt) {
-        int fila = ventana.verFilaSeleccionada();  //fila puede ser null!!! agregar ventana de error
-        new ControladorAMProducto(this.ventana, tabla.verProductoPorFila(fila));
-        tabla.refrescar();
+        int fila = ventana.verFilaSeleccionada();  
+        if (fila<0){
+            JOptionPane.showMessageDialog(this.ventana,"Debe seleccionar un producto para modificar.","Modificar producto",JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        Producto productoSeleccionado = tabla.verProductoPorFila(fila);
+        IControladorAMProducto controladorAM= new ControladorAMProducto (this.ventana, productoSeleccionado);
+        this.mostrarProductosBuscados();
     }
 
     @Override
     public void btnBorrarClic(ActionEvent evt) {
-        int fila = ventana.verFilaSeleccionada();  //puede ser null!! manejar exepcion o lo q sea
-        String resultado = gp.borrarProducto(tabla.verProductoPorFila(fila));
-        System.out.println(resultado);
-        if (resultado.equals(IGestorUsuarios.EXITO)) {
-                this.ventana.dispose();
-            } else {
-                JOptionPane.showMessageDialog(this.ventana, resultado, TITULO_NUEVO, JOptionPane.ERROR_MESSAGE);
+        int fila = ventana.verFilaSeleccionada();  
+         if (fila<0){
+            JOptionPane.showMessageDialog(this.ventana,"Debe seleccionar un producto para borrar.","Borrar producto",JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        int opcion = JOptionPane.showConfirmDialog(this.ventana, "¿Desea borrar el producto seleccionado?","Confirmar borrado",JOptionPane.YES_NO_OPTION);
+        
+        if(opcion==JOptionPane.YES_OPTION) {
+            Producto productoSeleccionado = tabla.verProductoPorFila(fila);
+            String resultado= gp.borrarProducto(productoSeleccionado);
+            if(resultado.equals(IGestorProductos.EXITO_BORRAR)){
+                this.mostrarProductosBuscados();
+            }else {
+                JOptionPane.showMessageDialog(this.ventana, resultado, "Error al borrar producto", JOptionPane.ERROR_MESSAGE);
             }
+        }
     }
 
     @Override
@@ -78,6 +90,7 @@ public class ControladorProductos implements IControladorProductos{
 
     @Override
     public void txtDescripcionPresionarEnter(KeyEvent evt) {
+        if(evt.getKeyCode() == KeyEvent.VK_ENTER)
         this.mostrarProductosBuscados();
     }
     
