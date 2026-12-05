@@ -21,15 +21,16 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
         this.ventana.setLocationRelativeTo(null);
         this.ventana.setVisible(true);
         this.ventana.setResizable(false);
+        this.ventana.setTitle(TITULO_VENTANA);
     } 
 
     @Override
     public void btnSalirClic(ActionEvent evt) {
         int opcSalir = JOptionPane.showConfirmDialog(
                 this.ventana,
-                "¿Esta seguro de que desea salir?",
-                "Salir",
-                JOptionPane.YES_OPTION);
+                MENSAJE_CONFIRMACION,
+                TITULO_VENTANA,
+                JOptionPane.YES_NO_OPTION);
         
         if (opcSalir == JOptionPane.YES_OPTION) {
             System.exit(0);
@@ -38,7 +39,7 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
 
     @Override
     public void btnUsuariosClic(ActionEvent evt) {
-        //new ControladorUsuarios(this.ventana);
+        IControladorUsuarios controlador = new ControladorUsuarios(this.ventana);
     }
 
     @Override
