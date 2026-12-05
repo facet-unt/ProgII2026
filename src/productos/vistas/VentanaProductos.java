@@ -4,20 +4,30 @@
  */
 package productos.vistas;
 
+import interfaces.IControladorProductos;
+import java.awt.Frame;
+import javax.swing.JDialog;
+
 /**
  *
  * @author Usuario
  */
-public class VentanaAMProductos extends javax.swing.JDialog {
+public class VentanaProductos extends JDialog {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaAMProductos.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaProductos.class.getName());
 
+    private IControladorProductos controlador;
+    
     /**
      * Creates new form VentanaAMProductos
      */
-    public VentanaAMProductos(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
+    public VentanaProductos(Frame ventanaPadre, boolean esModal) {
+        super(ventanaPadre, esModal);
         initComponents();
+    }
+    
+    public void asignarControlador(IControladorProductos controlador){
+        this.controlador = controlador;
     }
 
     /**
@@ -49,7 +59,7 @@ public class VentanaAMProductos extends javax.swing.JDialog {
         lblMenu.setText("Menú");
 
         btnBuscar.setText("Buscar");
-        btnBuscar.addActionListener(this::btnBuscarclic);
+        btnBuscar.addActionListener(this::btnBuscarClic);
 
         btnNuevo.setText("Nuevo");
         btnNuevo.addActionListener(this::btnNuevoClic);
@@ -58,9 +68,10 @@ public class VentanaAMProductos extends javax.swing.JDialog {
         btnModificar.addActionListener(this::btnModificarClic);
 
         btnBorrar.setText("Borrar");
+        btnBorrar.addActionListener(this::btnBorrarClic);
 
         btnVolver.setText("Volver");
-        btnVolver.addActionListener(this::btnVolverActionPerformed);
+        btnVolver.addActionListener(this::btnVolverClic);
 
         tablaProductos.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         tablaProductos.setModel(new javax.swing.table.DefaultTableModel(
@@ -162,58 +173,26 @@ public class VentanaAMProductos extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
-        this.dispose();
-    }//GEN-LAST:event_btnVolverActionPerformed
+    private void btnVolverClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverClic
+        controlador.btnVolverClic(evt);
+    }//GEN-LAST:event_btnVolverClic
 
-    private void btnBuscarclic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarclic
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnBuscarclic
+    private void btnBuscarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarClic
+        controlador.btnBuscarClic(evt);
+    }//GEN-LAST:event_btnBuscarClic
 
     private void btnNuevoClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoClic
-        // TODO add your handling code here:
+        controlador.btnNuevoClic(evt);
     }//GEN-LAST:event_btnNuevoClic
 
     private void btnModificarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarClic
-        // TODO add your handling code here:
+        controlador.btnModificarClic(evt);
     }//GEN-LAST:event_btnModificarClic
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    private void btnBorrarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBorrarClic
+        controlador.btnBorrarClic(evt);
+    }//GEN-LAST:event_btnBorrarClic
 
-        /* Create and display the dialog */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            @Override
-            public void run() {
-                VentanaAMProductos dialog = new VentanaAMProductos(new javax.swing.JFrame(), true);
-                dialog.addWindowListener(new java.awt.event.WindowAdapter() {
-                    @Override
-                    public void windowClosing(java.awt.event.WindowEvent e) {
-                        System.exit(0);
-                    }
-                });
-                dialog.setVisible(true);
-            }
-        });
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBorrar;
