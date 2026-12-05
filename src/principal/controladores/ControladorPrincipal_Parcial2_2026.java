@@ -17,28 +17,37 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
     
     public ControladorPrincipal_Parcial2_2026() { 
         this.ventana = new VentanaPrincipal(this);
+        this.ventana.setTitle(TITULO_VENTANA);
         this.ventana.setLocationRelativeTo(null);
         this.ventana.setVisible(true);
     } 
 
     @Override
     public void btnSalirClic(ActionEvent evt) {
-        //Completar
+        int opcion = JOptionPane.showConfirmDialog(
+                this.ventana,
+                MENSAJE_CONFIRMACION,
+                TITULO_VENTANA,
+                JOptionPane.YES_NO_OPTION
+        );
+        if (opcion == JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
     }
 
     @Override
     public void btnUsuariosClic(ActionEvent evt) {
-        new ControladorUsuarios(this.ventana);
+        IControladorUsuarios cu = new ControladorUsuarios(this.ventana);
     }
 
     @Override
     public void btnProductosClic(ActionEvent evt) {
-        new ControladorProductos(this.ventana);
+       IControladorProductos cp = new ControladorProductos(this.ventana);
     }
 
     @Override
     public void btnPedidosClic(ActionEvent evt) {
-        new ControladorPedidos(this.ventana);
+        IControladorPedidos cpe = new ControladorPedidos(this.ventana);
     }
     
     
