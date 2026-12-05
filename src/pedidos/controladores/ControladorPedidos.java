@@ -6,13 +6,18 @@ package pedidos.controladores;
 
 import interfaces.IControladorPedidos;
 import java.awt.event.ActionEvent;
+import principal.vistas.VentanaPrincipal;
 
 /**
  *
  * @author ramir
  */
 public class ControladorPedidos implements IControladorPedidos{
+    private VentanaPrincipal VentanaPadre;
 
+    public ControladorPedidos(VentanaPrincipal VentanaPadre) {
+    }
+    
     @Override
     public void btnNuevoClic(ActionEvent evt) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody

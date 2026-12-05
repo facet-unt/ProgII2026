@@ -7,13 +7,18 @@ package productos.controladores;
 import interfaces.IControladorProductos;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import principal.vistas.VentanaPrincipal;
 
 /**
  *
  * @author ramir
  */
 public class ControladorProductos implements IControladorProductos{
+    private VentanaPrincipal VentanaPadre;
 
+    public ControladorProductos(VentanaPrincipal VentanaPadre) {
+    }
+    
     @Override
     public void btnBuscarClic(ActionEvent evt) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
