@@ -5,6 +5,12 @@
 package usuarios.modelos;
 
 import interfaces.IGestorUsuarios;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -21,11 +27,16 @@ public class GestorUsuarios implements IGestorUsuarios {
      * Lista para guardar los usuarios que se ingresen
      */
     List<Usuario> listaUsuarios = new ArrayList<>();
-
     private static GestorUsuarios instancia;
 
+    private static final String ARCHIVO_USUARIOS = "usuarios.txt";
+    private static final String SEPARADOR = ";";
+    //public static final String ERROR_ELIMINAR = "El usuario no se pudo eliminar correctamente";
+    
     private GestorUsuarios() {
         this.listaUsuarios = new ArrayList<>();
+        crearArchivoSiNoExiste();
+        leerUsuariosEnArchivo();
     }
 
     public static GestorUsuarios instanciar() {
@@ -75,29 +86,50 @@ public class GestorUsuarios implements IGestorUsuarios {
             return USUARIOS_DUPLICADOS;
         }
 
-        Usuario usuario;
-
-        switch (perfil) {
-            case EMPLEADO ->
-                usuario = new Empleado(correo, apellido, nombre, clave);
-            case ENCARGADO ->
-                usuario = new Encargado(correo, apellido, nombre, clave);
-            case CLIENTE ->
-                usuario = new Cliente(correo, apellido, nombre, clave);
-            default -> {
-                return ERROR_PERFIL;
-            }
+        Usuario usuario= instanciarPorPerfil(correo, apellido, nombre, perfil, clave);
+        
+        if (usuario == null) {
+           return ERROR_PERFIL; 
         }
 
         listaUsuarios.add(usuario);
+        guardarUsuariosEnArchivo();
         return EXITO;
 
     }
 
-    //DOCUMENTAR
+    /**
+     * Modifica el Usuario ingresado,verificando
+     * @param usuario
+     * @param correo
+     * @param apellido
+     * @param nombre
+     * @param clave
+     * @param claveRepetida
+     * @return String con el usuario y sus respectivos cambios
+     */
+    
     @Override
     public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        if (usuario == null || !listaUsuarios.contains(usuario)) {
+            return USUARIO_INEXISTENTE;
+        }
+        if (apellido == null || apellido.isEmpty()) {
+             return ERROR_APELLIDO;
+        }
+        if (nombre == null || nombre.isEmpty()) {
+            return ERROR_NOMBRE;
+        }
+        if (clave == null || clave.isEmpty() || claveRepetida == null || !clave.equals(claveRepetida)) {
+            return ERROR_CLAVES;
+        }
+
+        usuario.asignarApellido(apellido);
+        usuario.asignarNombre(nombre);
+        usuario.asignarClave(clave);
+
+        guardarUsuariosEnArchivo();
+        return EXITO;
     }
     
     /**
@@ -108,7 +140,7 @@ public class GestorUsuarios implements IGestorUsuarios {
      */
     @Override
     public boolean existeEsteUsuario(Usuario usuario) {
-        //
+        
         if (usuario == null) {
             return false;
         }
@@ -156,9 +188,10 @@ public class GestorUsuarios implements IGestorUsuarios {
             return USUARIO_INEXISTENTE;
         }
         if (GestorPedidos.instanciar().hayPedidosConEsteCliente((Cliente) usuario)) {
-            return ERROR_ELIMINAR;
+            return PEDIDO_CON_CLIENTE;
         }
         listaUsuarios.remove(usuario);
+        guardarUsuariosEnArchivo();
         return EXITO;
     }
 
@@ -193,4 +226,81 @@ public class GestorUsuarios implements IGestorUsuarios {
         }
         return u1.verNombre().compareTo(u2.verNombre());
     };
+    
+    /**
+     * Metodo auxiliar para instanciar un usuario
+     * @param correo
+     * @param apellido
+     * @param nombre
+     * @param perfil
+     * @param clave
+     * @return 
+     */
+    private Usuario instanciarPorPerfil(String correo, String apellido, String nombre, Perfil perfil, String clave) {
+        return switch (perfil) {
+            case EMPLEADO -> new Empleado(correo, apellido, nombre, clave);
+            case ENCARGADO -> new Encargado(correo, apellido, nombre, clave);
+            case CLIENTE -> new Cliente(correo, apellido, nombre, clave);
+        };
+    }
+    
+    private void crearArchivoSiNoExiste() {
+        File archivo = new File(ARCHIVO_USUARIOS);
+        try {
+            if (!archivo.exists()) {
+                archivo.createNewFile();
+            }
+        } catch (IOException e) {
+            System.out.println("Error al crear el archivo de usuarios");
+        }
+    }
+    
+    private void leerUsuariosEnArchivo() {
+        try (BufferedReader br = new BufferedReader(new FileReader(ARCHIVO_USUARIOS))) {
+            String linea;
+            while ((linea = br.readLine()) != null) {
+                
+                if (linea.trim().isEmpty()) {
+                    continue;
+                }
+                
+                String[] datos = linea.split(SEPARADOR);
+                
+                String correo = datos[0].trim();
+                String apellido = datos[1].trim();
+                String nombre = datos[2].trim();
+                Perfil perfil = Perfil.valueOf(datos[3].trim());
+                String clave = datos[4].trim();
+
+                Usuario u = instanciarPorPerfil(correo, apellido, nombre, perfil, clave);
+                if (u != null) {
+                    listaUsuarios.add(u);
+                }
+            }
+        } catch (IOException | IllegalArgumentException | ArrayIndexOutOfBoundsException e) {
+            System.out.println("Error al leer los usuarios");
+        }
+    }
+    
+    private void guardarUsuariosEnArchivo() {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(ARCHIVO_USUARIOS))) {
+            for (Usuario u : listaUsuarios) {
+                String perfil = switch (u) {
+                    case Empleado e -> Perfil.EMPLEADO.name();
+                    case Encargado e -> Perfil.ENCARGADO.name();
+                    default -> Perfil.CLIENTE.name();
+                };
+                
+                String linea = u.verCorreo()
+                        + SEPARADOR + u.verApellido()
+                        + SEPARADOR + u.verNombre()
+                        + SEPARADOR + perfil
+                        + SEPARADOR + u.verClave();
+                bw.write(linea);
+                bw.newLine();
+            }
+        } catch (IOException e) {
+            System.out.println("Error al guardar los usuarios");
+        }
+    }
 }
