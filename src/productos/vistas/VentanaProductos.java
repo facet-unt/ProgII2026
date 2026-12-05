@@ -32,35 +32,38 @@ public class VentanaAMProductos extends javax.swing.JDialog {
         panelProductos = new javax.swing.JPanel();
         lblDescripcion = new javax.swing.JLabel();
         txtDescripcion = new javax.swing.JTextField();
-        jLabel1 = new javax.swing.JLabel();
+        lblMenu = new javax.swing.JLabel();
         btnBuscar = new javax.swing.JButton();
         btnNuevo = new javax.swing.JButton();
         btnModificar = new javax.swing.JButton();
         btnBorrar = new javax.swing.JButton();
         btnVolver = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tablaProductos = new javax.swing.JTable();
         panelTablaProductos = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         lblDescripcion.setText("Descripción");
 
-        jLabel1.setText("Menú");
+        lblMenu.setText("Menú");
 
         btnBuscar.setText("Buscar");
+        btnBuscar.addActionListener(this::btnBuscarclic);
 
         btnNuevo.setText("Nuevo");
+        btnNuevo.addActionListener(this::btnNuevoClic);
 
         btnModificar.setText("Modificar");
+        btnModificar.addActionListener(this::btnModificarClic);
 
         btnBorrar.setText("Borrar");
 
         btnVolver.setText("Volver");
         btnVolver.addActionListener(this::btnVolverActionPerformed);
 
-        jTable1.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tablaProductos.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        tablaProductos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -71,7 +74,7 @@ public class VentanaAMProductos extends javax.swing.JDialog {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tablaProductos);
 
         javax.swing.GroupLayout panelTablaProductosLayout = new javax.swing.GroupLayout(panelTablaProductos);
         panelTablaProductos.setLayout(panelTablaProductosLayout);
@@ -92,7 +95,7 @@ public class VentanaAMProductos extends javax.swing.JDialog {
                 .addContainerGap()
                 .addGroup(panelProductosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(panelProductosLayout.createSequentialGroup()
-                        .addComponent(jLabel1)
+                        .addComponent(lblMenu)
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(panelProductosLayout.createSequentialGroup()
                         .addGroup(panelProductosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -121,7 +124,7 @@ public class VentanaAMProductos extends javax.swing.JDialog {
                     .addComponent(txtDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnBuscar))
                 .addGap(34, 34, 34)
-                .addComponent(jLabel1)
+                .addComponent(lblMenu)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(panelProductosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(panelProductosLayout.createSequentialGroup()
@@ -160,8 +163,20 @@ public class VentanaAMProductos extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
-        // TODO add your handling code here:
+        this.dispose();
     }//GEN-LAST:event_btnVolverActionPerformed
+
+    private void btnBuscarclic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarclic
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBuscarclic
+
+    private void btnNuevoClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoClic
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnNuevoClic
+
+    private void btnModificarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarClic
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnModificarClic
 
     /**
      * @param args the command line arguments
@@ -206,12 +221,12 @@ public class VentanaAMProductos extends javax.swing.JDialog {
     private javax.swing.JButton btnModificar;
     private javax.swing.JButton btnNuevo;
     private javax.swing.JButton btnVolver;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
     private javax.swing.JLabel lblDescripcion;
+    private javax.swing.JLabel lblMenu;
     private javax.swing.JPanel panelProductos;
     private javax.swing.JPanel panelTablaProductos;
+    private javax.swing.JTable tablaProductos;
     private javax.swing.JTextField txtDescripcion;
     // End of variables declaration//GEN-END:variables
 }

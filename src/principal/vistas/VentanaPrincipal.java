@@ -4,6 +4,7 @@
  */
 package principal.vistas;
 
+import interfaces.IControladorPrincipal;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
@@ -15,11 +16,17 @@ public class VentanaPrincipal extends JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
+    private IControladorPrincipal controlador;
+    
     /**
      * Creates new form VentanaPrincipal
      */
     public VentanaPrincipal() {
         initComponents();
+    }
+    
+    public void asignarControlador(IControladorPrincipal controlador){
+        this.controlador = controlador;
     }
 
     /**
@@ -103,53 +110,20 @@ public class VentanaPrincipal extends JFrame {
      * @param evt 
      */
     private void btnSalirClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirClic
-        int opcSalir = JOptionPane.showConfirmDialog(
-                this,
-                "¿Esta seguro de que desea salir?",
-                "Salir",
-                JOptionPane.YES_OPTION);
-        
-        if (opcSalir == JOptionPane.YES_OPTION) {
-            System.exit(0);
-        }
+        controlador.btnSalirClic(evt);
     }//GEN-LAST:event_btnSalirClic
 
     private void btnPedidosClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPedidosClic
-        // TODO add your handling code here:
+        controlador.btnPedidosClic(evt);
     }//GEN-LAST:event_btnPedidosClic
 
     private void btnProductosClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProductosClic
-        // TODO add your handling code here:
+        controlador.btnProductosClic(evt);
     }//GEN-LAST:event_btnProductosClic
 
     private void btnUsuariosClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUsuariosClic
-        // TODO add your handling code here:
+        controlador.btnUsuariosClic(evt);
     }//GEN-LAST:event_btnUsuariosClic
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new VentanaPrincipal().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnPedidos;
