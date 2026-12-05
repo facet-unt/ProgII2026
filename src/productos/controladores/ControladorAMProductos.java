@@ -27,13 +27,7 @@ public class ControladorAMProductos implements IControladorAMProducto{
     private Producto unProducto;
     
     public ControladorAMProductos(JDialog ventanaPadre){
-          this(ventanaPadre, null);
-//        this.ventana = new VentanaAMProductos(ventanaPadre, this);
-//        this.ventana.setLocationRelativeTo(null);
-//        this.ventana.asignarModeloComboCategorias(new ModeloComboCategorias());
-//        this.ventana.asignarModeloComboEstados(new ModeloComboEstados());
-//        this.ventana.setTitle(TITULO_NUEVO);
-//        this.ventana.setVisible(true);
+          this(ventanaPadre, null);      
     }
     
     public ControladorAMProductos(JDialog ventanaPadre, Producto p){
@@ -56,21 +50,33 @@ public class ControladorAMProductos implements IControladorAMProducto{
     
     @Override
     public void btnAceptarClic(ActionEvent evt) {
-        String resultado = null;
-        
-        int codigo = this.ventana.obtenerCodigo();
-        String descripcion = this.ventana.obtenerDescripcion();
-        Categoria categoria = this.ventana.obtenerCategoria();
-        Estado estado = this.ventana.obtenerEstado();
-        Float precio = this.ventana.obtenerPrecio();
-        
-        if(unProducto == null)
-            resultado = gp.crearProducto(codigo, descripcion, precio, categoria, estado);       
-        
-        if(resultado.equals(IGestorProductos.EXITO)){
-            JOptionPane.showMessageDialog(this.ventana, resultado, "Éxito", JOptionPane.INFORMATION_MESSAGE);
-            this.ventana.dispose();
+        try{
+            int codigo = this.ventana.obtenerCodigo();
+            String descripcion = this.ventana.obtenerDescripcion();
+            Categoria categoria = this.ventana.obtenerCategoria();
+            Estado estado = this.ventana.obtenerEstado();
+            Float precio = this.ventana.obtenerPrecio();
+            
+            String respuesta;
+            
+            if(this.unProducto == null){
+                respuesta = gp.crearProducto(codigo, descripcion, precio, categoria, estado);
+            }
+            else{
+                respuesta = gp.modificarProducto(unProducto, codigo, descripcion, precio, categoria, estado);
+            }
+            
+            if(respuesta.equals(IGestorProductos.EXITO)){
+                JOptionPane.showMessageDialog(this.ventana, respuesta, "Éxito", JOptionPane.INFORMATION_MESSAGE);
+                this.ventana.dispose();
+            }
+            else{
+                JOptionPane.showMessageDialog(this.ventana, respuesta, "Error", JOptionPane.ERROR_MESSAGE);
+            }
         }
+        catch(NumberFormatException ex){
+            JOptionPane.showMessageDialog(this.ventana, "El Codigo/Precio tiene un formato invalido", "Error", JOptionPane.ERROR_MESSAGE);
+        }       
     }
 
     @Override

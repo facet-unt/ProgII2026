@@ -27,6 +27,10 @@ public class ModeloTablaProductos extends AbstractTableModel{
         fireTableDataChanged();
     }
     
+    public void actualizarTabla(List<Producto> lista){
+        this.productos = lista;
+        fireTableDataChanged();
+    }
     
     @Override
     public int getRowCount() {
@@ -42,7 +46,7 @@ public class ModeloTablaProductos extends AbstractTableModel{
     public Object getValueAt(int i, int j) {
         Producto p = this.productos.get(i);
         
-        switch(i){
+        switch(j){
             case 0 :
                 return p.verCodigo();
             case 1 :

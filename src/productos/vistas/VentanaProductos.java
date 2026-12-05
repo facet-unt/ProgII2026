@@ -6,6 +6,7 @@ package productos.vistas;
 
 import interfaces.IControladorProductos;
 import java.awt.Frame;
+import java.util.List;
 import javax.swing.JDialog;
 import javax.swing.table.AbstractTableModel;
 import productos.modelos.ModeloTablaProductos;
@@ -158,9 +159,30 @@ public class VentanaProductos extends JDialog {
     
     public Producto obtenerProductoSeleccionado(){
         int fila = this.tablaProductos.getSelectedRow();
+        
+        if(fila == -1){
+            return null;
+        }
+        
         ModeloTablaProductos mtp = (ModeloTablaProductos)this.tablaProductos.getModel();
         return mtp.obtenerProductoSeleccionado(fila);
     }
+    
+    public Producto verProductoDeTabla(){
+        int fila = this.tablaProductos.getSelectedRow();
+        ModeloTablaProductos mtp = (ModeloTablaProductos)this.tablaProductos.getModel();
+        return mtp.obtenerProductoSeleccionado(fila);
+    }
+    
+    public String obtenerDescripcion(){
+        return this.txtDescripcion.getText().trim();
+    }
+    
+    public void refrescarTablaPorDescripcion(List<Producto> lista){
+        ModeloTablaProductos mtp = (ModeloTablaProductos)this.tablaProductos.getModel();
+        mtp.actualizarTabla(lista);
+    }
+    
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBorrar;
