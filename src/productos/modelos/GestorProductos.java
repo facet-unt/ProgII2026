@@ -35,6 +35,19 @@ public class GestorProductos implements IGestorProductos {
     
     private static GestorProductos gestor;
     
+    //se movieron las constantes al gestos ya que la interfaz no se puede modificar
+    public static final String ERROR_ELIMINAR = "El producto no se pudo eliminar correctamente";
+    public static final String LECTURA_ERROR = "Error al leer los productos";
+    public static final String CREACION_ERROR = "Error al crear el archivo de productos";
+    public static final String LECTURA_OK = "Se pudieron leer los productos";
+    public static final String CREACION_OK = "Se pudo crear el archivo de productos";
+    public static final String ESCRITURA_OK = "Se pudieron guardar los productos";
+    public static final String ESCRITURA_ERROR = "Error al guardar los productos";
+    
+    public static final String ARCHIVO_PRODUCTOS = "productos.txt";
+    public static final String SEPARADOR = ",";
+    
+    
     private GestorProductos() {
         productos = new ArrayList<>();
         crearArchivoSiNoExiste();
@@ -82,7 +95,7 @@ public class GestorProductos implements IGestorProductos {
             return ERROR_CATEGORIA;
         }
 
-        if (estadoInavlido(estado)) {
+        if (estadoInvalido(estado)) {
             return ERROR_ESTADO;
         }
         Producto nuevoProducto = new Producto(codigo, descripcion, categoria, estado, precio);
@@ -95,7 +108,6 @@ public class GestorProductos implements IGestorProductos {
      * Modifica un producto
      *
      * @param productoAModificar
-     * @param codigo
      * @param descripcion
      * @param precio
      * @param categoria
@@ -117,7 +129,7 @@ public class GestorProductos implements IGestorProductos {
         if (categoriaInvalida(categoria)) {
             return ERROR_CATEGORIA;
         }
-        if (estadoInavlido(estado)) {
+        if (estadoInvalido(estado)) {
             return ERROR_ESTADO;
         }
 
@@ -322,7 +334,7 @@ public class GestorProductos implements IGestorProductos {
      * @param estado
      * @return true si el estado es valido,false en caso contrario
      */
-    private boolean estadoInavlido(Estado estado) {
+    private boolean estadoInvalido(Estado estado) {
         if (estado == null) {
             return true;
         }
