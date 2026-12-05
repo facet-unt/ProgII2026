@@ -17,9 +17,7 @@ public interface IGestorUsuarios {
     public static final String USUARIO_INEXISTENTE = "No existe el usuario especificado";   
     public static final String PEDIDO_CON_CLIENTE = "No se puede borrar el usuario porque hay pedidos con el mismo";
     public static final String VALIDACION_EXITO = "Los datos del usuario son correctos";
-      
-    public static final String ERROR_ELIMINAR = "El usuario no se pudo eliminar correctamente";
-    
+   
     public String crearUsuario(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida);
     public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida);
     public boolean existeEsteUsuario(Usuario usuario);
