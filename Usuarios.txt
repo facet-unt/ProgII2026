@@ -1,0 +1,6 @@
+Aranda;Andres;correo1@gmail.com;clave1;Cliente
+Aranda;Brenda;correo2@gmail.com;clave2;Empleado
+Beiber;Justin;correo3@gmail.com;clave3;Empleado
+Costa;Laura;correo4@gmail.com;clave4;Cliente
+Gomez;Selena;correo5@gmail.com;clave5;Encargado
+

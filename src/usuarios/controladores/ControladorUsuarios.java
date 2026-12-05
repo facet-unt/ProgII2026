@@ -58,7 +58,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
     }
 
     @Override
-    public void btnBorrarClic(ActionEvent evt) {  //no funciona jajjaja arreglar
+    public void btnBorrarClic(ActionEvent evt) {
         int fila = ventana.verFilaSeleccionada();
         String resultado = gu.borrarUsuario(tabla.verUsuarioPorFila(fila));
         if(!resultado.equals(IGestorUsuarios.EXITO)){
