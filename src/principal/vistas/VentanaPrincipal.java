@@ -98,6 +98,10 @@ public class VentanaPrincipal extends JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Metodo del botón Salir. Al hacer clic sobre el boton finaliza ejecucion de la aplicacion.
+     * @param evt 
+     */
     private void btnSalirClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirClic
         int opcSalir = JOptionPane.showConfirmDialog(
                 this,
