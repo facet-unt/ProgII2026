@@ -27,10 +27,10 @@ public class ControladorPrincipalGUI {
         establecerLookAndFeel("Nimbus"); 
 //        
 //        //<editor-fold defaultstate="collapsed" desc="Producto">
-        VentanaAMProducto ventana = new VentanaAMProducto(null);
-        ventana.setLocationRelativeTo(null);
-        ventana.setTitle("Nuevo producto");
-        ventana.setVisible(true);
+//        VentanaAMProducto ventana = new VentanaAMProducto(null);
+//        ventana.setLocationRelativeTo(null);
+//        ventana.setTitle("Nuevo producto");
+//        ventana.setVisible(true);
 //        //</editor-fold>
 //       //<editor-fold defaultstate="collapsed" desc="Cliente">
 //        VentanaAMCliente ventana1 = new VentanaAMCliente(null);

@@ -5,33 +5,68 @@
  */
 package productos.vistas;
 
-import java.awt.Dialog;
+import java.awt.Color;
 import java.util.ArrayList;
-import javax.swing.JDialog;
+import java.util.List;
+import productos.controladores.ControladorAMProducto;
 import productos.modelos.Categoria;
 import productos.modelos.Estado;
 import productos.modelos.ModeloComboCategorias;
 import productos.modelos.ModeloComboEstados;
 import productos.modelos.Producto;
 
-public class VentanaAMProducto extends JDialog {
-    private ArrayList<Producto> productos = new ArrayList<>();
+public class VentanaAMProducto extends javax.swing.JDialog {
+    private ControladorAMProducto controlador;
+    private List<Producto> productos = new ArrayList<>();
     
     /**
      * Constructor
      * @param ventanaPadre ventana padre (VentanaUsuarios en este caso)
+     * @param controlador
      */
-    public VentanaAMProducto(Dialog ventanaPadre) {
+    public VentanaAMProducto(VentanaProductos ventanaPadre, ControladorAMProducto controlador) {
         super(ventanaPadre, true);
         initComponents();
-        ModeloComboCategorias mcc = new ModeloComboCategorias();
-        this.comboCategorias.setModel(mcc);
-        ModeloComboEstados mce = new ModeloComboEstados();
-        this.comboEstado.setModel(mce);
-        this.setLocationRelativeTo(null);
-        this.setVisible(true);
+        this.controlador = controlador;
     }
     
+    public void llenarVentanaModificar(Producto producto){
+        this.txtCodigo.setDisabledTextColor(Color.LIGHT_GRAY);
+        this.txtCodigo.setText(Integer.toString(producto.verCodigo()));
+        this.txtCodigo.setEnabled(false);
+        this.txtDescripcion.setText(producto.verDescripcion());
+        this.txtPrecio.setText(Float.toString(producto.verPrecio()));
+        this.comboCategorias.setSelectedItem(producto.verCategoria());
+        this.comboEstado.setSelectedItem(producto.verEstado());
+    }
+    
+    public void asignarComboCategorias(ModeloComboCategorias modelo){
+        this.comboCategorias.setModel(modelo);
+    }
+    
+    public void asignarComboEstado(ModeloComboEstados modelo){
+        this.comboEstado.setModel(modelo);
+    }
+    
+    public int leerCodigo (){
+        return Integer.parseInt(this.txtCodigo.getText().trim());
+    }
+    
+    public String leerDescripcion (){
+        return this.txtDescripcion.getText().trim();
+    }
+    
+    public float leerPrecio (){
+        return Float.parseFloat(this.txtPrecio.getText().trim());
+    }
+    
+    public Categoria leerCategoria (){
+        return ((ModeloComboCategorias)this.comboCategorias.getModel()).obtenerCategoria();
+    }
+    
+    public Estado leerEstado (){
+        return ((ModeloComboEstados)this.comboEstado.getModel()).obtenerEstado();
+    }
       
     /**
      * This method is called from within the constructor to initialize the form.
@@ -163,28 +198,23 @@ public class VentanaAMProducto extends JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCancelarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarClic
-        this.dispose();
+        controlador.btnCancelarClic(evt);
     }//GEN-LAST:event_btnCancelarClic
 
     private void btnGuardarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarClic
-        int codigo = Integer.parseInt(this.txtCodigo.getText().trim());
-        String descripcion = this.txtDescripcion.getText().trim();
-        float precio = Float.parseFloat(this.txtPrecio.getText().trim());
-        Categoria c = ((ModeloComboCategorias)this.comboCategorias.getModel()).obtenerCategoria();
-        Estado e = ((ModeloComboEstados)this.comboEstado.getModel()).obtenerEstado();
-        
-//        System.out.println(c);
-//        String categoria = this.txtCategoria.getText().trim();
-//        String estado  = this.txtEstado.getText().trim();
-        Producto unProducto = new Producto(codigo, descripcion, c, e, precio);
-        this.productos.add(unProducto);
-        
-        System.out.println("Productos");
-        System.out.println("=========");
-        for(Producto p : this.productos) {
-            p.mostrar();
-            System.out.println();
-        }
+        controlador.btnGuardarClic(evt);
+////        System.out.println(c);
+////        String categoria = this.txtCategoria.getText().trim();
+////        String estado  = this.txtEstado.getText().trim();
+//        Producto unProducto = new Producto(codigo, descripcion, c, e, precio);
+//        this.productos.add(unProducto);
+//        
+//        System.out.println("Productos");
+//        System.out.println("=========");
+//        for(Producto p : this.productos) {
+//            p.mostrar();
+//            System.out.println();
+//        }
     }//GEN-LAST:event_btnGuardarClic
 
     private void txtDescripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDescripcionActionPerformed

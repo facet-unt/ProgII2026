@@ -6,8 +6,15 @@ package usuarios.modelos;
 
 import interfaces.IGestorPedidos;
 import interfaces.IGestorUsuarios;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import pedidos.modelos.GestorPedidos;
 
 /**
@@ -17,9 +24,13 @@ import pedidos.modelos.GestorPedidos;
 public class GestorUsuarios implements IGestorUsuarios {
     ArrayList<Usuario> usuarios = new ArrayList<>();
     public static GestorUsuarios gestor;
+    
+    private static final String NOMBRE_ARCHIVO = "Usuarios.txt";
+    private static final String SEPARADOR = ";";
+    File archivo = new File (NOMBRE_ARCHIVO);
   
     private GestorUsuarios(){
-        
+        this.leerArchivo();
     }
     
     /**
@@ -66,6 +77,7 @@ public class GestorUsuarios implements IGestorUsuarios {
                 break;
             default: return ERROR_PERFIL;
         }
+        this.escribirArchivo();
         return EXITO;
     }
     
@@ -85,7 +97,7 @@ public class GestorUsuarios implements IGestorUsuarios {
      * @return Un ArrayList de usuarios coincidentes.
      */
     @Override
-    public ArrayList<Usuario> buscarUsuarios(String apellido){
+    public List<Usuario> buscarUsuarios(String apellido){
         ArrayList<Usuario> usuariosCoincidentes= new ArrayList<>();
         for(Usuario u: usuarios){
             if(u.verApellido() != null && u.verApellido().contains(apellido)){
@@ -133,11 +145,12 @@ public class GestorUsuarios implements IGestorUsuarios {
         if (usuario instanceof Cliente) {
         IGestorPedidos gp = GestorPedidos.instanciar();
         if (gp.hayPedidosConEsteCliente((Cliente) usuario)) {
-            return ERROR_BORRAR; 
+            return "El usuario no puede ser eliminado"; 
         }
         }
         usuarios.remove(usuario);
-        return EXITO_BORRAR;
+        this.escribirArchivo();
+        return EXITO;
     }
     
     //Métodos para hacer los distintos controles
@@ -176,5 +189,82 @@ public class GestorUsuarios implements IGestorUsuarios {
         }
         return false;
     }
+      
+      public void escribirArchivo(){
+        try(BufferedWriter bw =new BufferedWriter (new FileWriter(archivo))){ //Apertura con buffer y cierre automático.
+            String perfil;
+            Collections.sort(usuarios);
+            for(Usuario usuario : usuarios){ //Recorre uno por uno cada objeto Producto que está guardado en el ArrayList productos.
+                if (usuario instanceof Cliente) perfil = "Cliente";
+                else if (usuario instanceof Encargado) perfil = "Encargado";
+                else perfil = "Empleado";
+                bw.write(usuario.verApellido() + SEPARADOR + usuario.verNombre()+ SEPARADOR + usuario.verCorreo() + SEPARADOR + usuario.verClave() + SEPARADOR + perfil);
+                //Concatena los 5 atributos del producto separados por ";" (SEPARADOR), formando una cadena de texto.
+                bw.newLine(); //Salto de linea.
+            }
+            }
+            catch(IOException ex){
+                System.out.println(ex.getMessage()); //Atrapa la excepción e imprime un mensaje de error.
+            }
+    }
+      
+      public void leerArchivo(){
+        if(!archivo.exists()){ //Verificación de la existencia del archivo.
+            try{
+                archivo.createNewFile();
+            }catch(IOException ex){
+                System.out.println(ex.getMessage());
+            }
+        }
+        
+        try (BufferedReader br=new BufferedReader(new FileReader(archivo))) { //Apertura para la lectura.
+            String linea; 
+            Perfil perfil;
+            while((linea = br.readLine()) != null) { //Lee el archivo línea por línea.
+                if(linea.isBlank()) continue; //Saltea cualquier renglón vacío para evitar errores.
+                String[] datos=linea.split(SEPARADOR); //Corta el texto de la linea cada vez que encuentra un ;
+                //y guarda los 5 pedazos en un arreglo de String.
+                //Se transforma cada dato al tipo que espera el constructor de Producto.
+                String apellido = (datos[0]);
+                String nombre = datos[1];
+                String correo = (datos[2]);
+                String clave = (datos [3]);
+                String stringPerfil = (datos[4]);
+                perfil = this.convertirPerfil(stringPerfil);
+                this.crearUsuario(correo, apellido, nombre, perfil, clave, clave); //Se instancia y se guarda en la lista de memoria.
+            }
+            }
+            catch(IOException | NumberFormatException | ArrayIndexOutOfBoundsException ex) {
+                System.out.println(ex.getMessage()); //Atrapa la excepción e imprime un mensaje de error.
+            }
+    }
+      private Perfil convertirPerfil(String texto){ //Método auxiliar para convertir un String a enum de tipo Perfil.
+        switch (texto.trim()){
+            case "Cliente":
+                return Perfil.CLIENTE;
+            case "Encargado":
+                return Perfil.ENCARGADO;
+            default:
+                return Perfil.EMPLEADO;
+        } 
+    }
 
+    @Override
+    public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida) {
+        if(!usuarios.contains(usuario)){
+            return USUARIO_INEXISTENTE;
+        }
+        String resultado = this.crearUsuario(correo, apellido, nombre, this.verPerfil(usuario), clave, claveRepetida);
+        if(resultado.equals(EXITO)){
+            this.escribirArchivo();
+            return EXITO;
+        }else return resultado;
+        //checkea bien q funcione :((
+    } 
+    
+    private Perfil verPerfil(Usuario usuario){
+        if(usuario instanceof Cliente) return Perfil.CLIENTE;
+        if(usuario instanceof Encargado) return Perfil.ENCARGADO;
+        else return Perfil.ENCARGADO;
+    }
 }

@@ -26,6 +26,6 @@ public enum Perfil {
 
     @Override
     public String toString() {
-        return "Categoria: " + descripcion;
+        return descripcion;
     }
 }

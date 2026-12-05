@@ -31,405 +31,405 @@ import usuarios.modelos.Usuario;
  * @author Mariana
  */
 public class ControladorPrincipalTP5 {
-    public static void main(String[] args) {
-        IGestorProductos gp = GestorProductos.instanciar();
-        IGestorUsuarios gu=GestorUsuarios.instanciar();
-        IGestorPedidos gPed = GestorPedidos.instanciar();
-        
-        System.out.println("#####PRODUCTOS#####");
-        /*CREAR PRODUCTO*/
-        System.out.println(gp.crearProducto(1, "A_Producto2", Categoria.ENTRADA, Estado.DISPONIBLE, 1.0f));
-        System.out.println(gp.crearProducto(2, "B_Producto1", Categoria.PLATO_PRINCIPAL, Estado.DISPONIBLE, 2.0f));
-        System.out.println(gp.crearProducto(3, "A_Producto3", Categoria.PLATO_PRINCIPAL, Estado.DISPONIBLE, 3.0f));
-        System.out.println(gp.crearProducto(4, "B_Producto6", Categoria.POSTRE, Estado.DISPONIBLE, 6.0f));
-        System.out.println(gp.crearProducto(6, "A_Producto5", Categoria.POSTRE, Estado.NO_DISPONIBLE, 32.0f));
-        System.out.println(gp.crearProducto(5, "B_Producto4", Categoria.ENTRADA, Estado.DISPONIBLE, 1.4f));
-        
-        //productos que no se añaden a productos
-        System.out.println(gp.crearProducto(3, "Producto4", Categoria.POSTRE, Estado.DISPONIBLE, 4.0f));
-        //producto repetido, mismo codigo
-        System.out.println(gp.crearProducto(0, "Producto4", Categoria.POSTRE, Estado.DISPONIBLE, 4.0f));
-        //código inválido vale 0
-        System.out.println(gp.crearProducto(4, null, Categoria.POSTRE, Estado.DISPONIBLE, 4.0f));
-        //sin descripción -- nula
-        System.out.println(gp.crearProducto(4, "", Categoria.POSTRE, Estado.DISPONIBLE, 4.0f));
-        //descripción inválida  -- cadena vacia
-        System.out.println(gp.crearProducto(4, "Producto4", Categoria.POSTRE, Estado.DISPONIBLE, 0.0f));
-        //precio inválido  -- precio en 0
-        System.out.println(gp.crearProducto(4, "Producto4", null, Estado.DISPONIBLE, 4.0f));
-        //sin categoría 
-        System.out.println(gp.crearProducto(4, "Producto4", Categoria.POSTRE, null, 4.0f));
-        //sin estado
-
-        /*RECUPERAR LOS PRODUCTOS CON EL METODO MENU*/
-        System.out.println("######## PRODUCTOS CON MENU ########");
-        System.out.println("Productos");
-        System.out.println("=========");
-        for(Producto p : gp.menu()) {
-            p.mostrar();
-            System.out.println();
-        }
-        System.out.println();
-        
-        System.out.println("######## PRODUCTOS POR CODIGO ########");
-        /*OBTENER UN PRODUCTO MEDIANTE EL CODIGO*/
-        Producto unProducto1 = gp.obtenerProducto(1);
-        unProducto1.mostrar();
-        Producto unProducto2 = gp.obtenerProducto(2);
-        unProducto2.mostrar();
-        
-        System.out.println("######## PRODUCTOS DE UNA CATEGORIA ########");
-        /*SUBCONJUNTO DE PRODUCTOS DE UNA CATEGORIA*/
-        List<Producto> productosBuscados = gp.verProductosPorCategoria(Categoria.POSTRE);
-        System.out.println("Productos filtrados por categoria");
-        System.out.println("===================");
-        for(Producto p : productosBuscados) {
-            p.mostrar();
-            System.out.println();
-        }
-        System.out.println();
-
-        System.out.println("######## PRODUCTOS POR DESCRIPCION ########");
-        /*BUSCAR PRODUCTO POR DESCRIPCION*/
-        productosBuscados = gp.buscarProductos("Prod");
-        System.out.println("Productos buscados por descripcion");
-        System.out.println("==================");
-        for(Producto p : productosBuscados) {
-            p.mostrar();
-            System.out.println();
-        }
-        System.out.println();
-      
-        System.out.println(gp.modificarProducto(unProducto1, 100, "Producto11", 10.0f, Categoria.PLATO_PRINCIPAL, Estado.NO_DISPONIBLE));
-        //se le cambia la descripción, precio, categoría y estado
-        //el código, por más que se lo pasa, no se modifica
-        productosBuscados = gp.buscarProductos("Producto11");
-        System.out.println("Productos buscados");
-        System.out.println("==================");
-        for(Producto p : productosBuscados) {
-            p.mostrar();
-            System.out.println();
-        }
-        System.out.println();
-        
-        System.out.println(gp.modificarProducto(unProducto1, 100, "", 10.0f, Categoria.PLATO_PRINCIPAL, Estado.NO_DISPONIBLE));
+//    public static void main(String[] args) {
+//        IGestorProductos gp = GestorProductos.instanciar();
+//        IGestorUsuarios gu=GestorUsuarios.instanciar();
+//        IGestorPedidos gPed = GestorPedidos.instanciar();
+//        
+//        System.out.println("#####PRODUCTOS#####");
+//        /*CREAR PRODUCTO*/
+//        System.out.println(gp.crearProducto(1, "A_Producto2", Categoria.ENTRADA, Estado.DISPONIBLE, 1.0f));
+//        System.out.println(gp.crearProducto(2, "B_Producto1", Categoria.PLATO_PRINCIPAL, Estado.DISPONIBLE, 2.0f));
+//        System.out.println(gp.crearProducto(3, "A_Producto3", Categoria.PLATO_PRINCIPAL, Estado.DISPONIBLE, 3.0f));
+//        System.out.println(gp.crearProducto(4, "B_Producto6", Categoria.POSTRE, Estado.DISPONIBLE, 6.0f));
+//        System.out.println(gp.crearProducto(6, "A_Producto5", Categoria.POSTRE, Estado.NO_DISPONIBLE, 32.0f));
+//        System.out.println(gp.crearProducto(5, "B_Producto4", Categoria.ENTRADA, Estado.DISPONIBLE, 1.4f));
+//        
+//        //productos que no se añaden a productos
+//        System.out.println(gp.crearProducto(3, "Producto4", Categoria.POSTRE, Estado.DISPONIBLE, 4.0f));
+//        //producto repetido, mismo codigo
+//        System.out.println(gp.crearProducto(0, "Producto4", Categoria.POSTRE, Estado.DISPONIBLE, 4.0f));
+//        //código inválido vale 0
+//        System.out.println(gp.crearProducto(4, null, Categoria.POSTRE, Estado.DISPONIBLE, 4.0f));
+//        //sin descripción -- nula
+//        System.out.println(gp.crearProducto(4, "", Categoria.POSTRE, Estado.DISPONIBLE, 4.0f));
+//        //descripción inválida  -- cadena vacia
+//        System.out.println(gp.crearProducto(4, "Producto4", Categoria.POSTRE, Estado.DISPONIBLE, 0.0f));
+//        //precio inválido  -- precio en 0
+//        System.out.println(gp.crearProducto(4, "Producto4", null, Estado.DISPONIBLE, 4.0f));
+//        //sin categoría 
+//        System.out.println(gp.crearProducto(4, "Producto4", Categoria.POSTRE, null, 4.0f));
+//        //sin estado
+//
+//        /*RECUPERAR LOS PRODUCTOS CON EL METODO MENU*/
+//        System.out.println("######## PRODUCTOS CON MENU ########");
+//        System.out.println("Productos");
+//        System.out.println("=========");
+//        for(Producto p : gp.menu()) {
+//            p.mostrar();
+//            System.out.println();
+//        }
+//        System.out.println();
+//        
+//        System.out.println("######## PRODUCTOS POR CODIGO ########");
+//        /*OBTENER UN PRODUCTO MEDIANTE EL CODIGO*/
+//        Producto unProducto1 = gp.obtenerProducto(1);
+//        unProducto1.mostrar();
+//        Producto unProducto2 = gp.obtenerProducto(2);
+//        unProducto2.mostrar();
+//        
+//        System.out.println("######## PRODUCTOS DE UNA CATEGORIA ########");
+//        /*SUBCONJUNTO DE PRODUCTOS DE UNA CATEGORIA*/
+//        List<Producto> productosBuscados = gp.verProductosPorCategoria(Categoria.POSTRE);
+//        System.out.println("Productos filtrados por categoria");
+//        System.out.println("===================");
+//        for(Producto p : productosBuscados) {
+//            p.mostrar();
+//            System.out.println();
+//        }
+//        System.out.println();
+//
+//        System.out.println("######## PRODUCTOS POR DESCRIPCION ########");
+//        /*BUSCAR PRODUCTO POR DESCRIPCION*/
+//        productosBuscados = gp.buscarProductos("Prod");
+//        System.out.println("Productos buscados por descripcion");
+//        System.out.println("==================");
+//        for(Producto p : productosBuscados) {
+//            p.mostrar();
+//            System.out.println();
+//        }
+//        System.out.println();
+//      
+//        System.out.println(gp.modificarProducto(unProducto1, 100, "Producto11", 10.0f, Categoria.PLATO_PRINCIPAL, Estado.NO_DISPONIBLE));
+//        //se le cambia la descripción, precio, categoría y estado
+//        //el código, por más que se lo pasa, no se modifica
+//        productosBuscados = gp.buscarProductos("Producto11");
+//        System.out.println("Productos buscados");
+//        System.out.println("==================");
+//        for(Producto p : productosBuscados) {
+//            p.mostrar();
+//            System.out.println();
+//        }
+//        System.out.println();
+//        
+//        System.out.println(gp.modificarProducto(unProducto1, 100, "", 10.0f, Categoria.PLATO_PRINCIPAL, Estado.NO_DISPONIBLE));
+////    
+//        System.out.println("#####USUARIOS#####");
 //    
-        System.out.println("#####USUARIOS#####");
-    
-        System.out.println(gu.crearUsuario("cliente2@bar.com", "ApellidoCliente2", "NombreCliente2", Perfil.CLIENTE, "claveCliente2", "claveCliente2"));
-        System.out.println(gu.crearUsuario("cliente1@bar.com", "ApellidoCliente1", "NombreCliente1", Perfil.CLIENTE, "claveCliente1", "claveCliente1"));
-        System.out.println(gu.crearUsuario("cliente3@bar.com", "ApellidoCliente3", "NombreCliente3", Perfil.CLIENTE, "claveCliente3", "claveCliente3"));
-        
-        //usuarios que no se añadiran a usuarios
-        System.out.println(gu.crearUsuario("cliente3@bar.com", "ApellidoCliente4", "NombreCliente4", Perfil.CLIENTE, "claveCliente4", "claveCliente4"));
-        //cliente duplicado
-        System.out.println(gu.crearUsuario(null, "ApellidoCliente4", "NombreCliente4", Perfil.CLIENTE, "claveCliente4", "claveCliente4"));
-        //sin correo
-        System.out.println(gu.crearUsuario("", "ApellidoCliente4", "NombreCliente4", Perfil.CLIENTE, "claveCliente4", "claveCliente4"));
-        //correo inválido
-        System.out.println(gu.crearUsuario("cliente4@bar.com", null, "NombreCliente4", Perfil.CLIENTE, "claveCliente4", "claveCliente4"));
-        //sin apellido
-        System.out.println(gu.crearUsuario("cliente4@bar.com", "", "NombreCliente4", Perfil.CLIENTE, "claveCliente4", "claveCliente4"));
-        //apellido inválido
-        System.out.println(gu.crearUsuario("cliente4@bar.com", "ApellidoCliente4", null, Perfil.CLIENTE, "claveCliente4", "claveCliente4"));
-        //sin nombre
-        System.out.println(gu.crearUsuario("cliente4@bar.com", "ApellidoCliente4", "", Perfil.CLIENTE, "claveCliente4", "claveCliente4"));
-        //nombre inválido
-        System.out.println(gu.crearUsuario("cliente4@bar.com", "ApellidoCliente4", "NombreCliente4", null, "claveCliente4", "claveCliente4"));
-        //sin perfil
-        System.out.println(gu.crearUsuario("cliente4@bar.com", "ApellidoCliente4", "NombreCliente4", Perfil.CLIENTE, null, "claveCliente4"));
-        //sin clave
-        System.out.println(gu.crearUsuario("cliente4@bar.com", "ApellidoCliente4", "NombreCliente4", Perfil.CLIENTE, "", "claveCliente4"));
-        //clave inválida
-        System.out.println(gu.crearUsuario("cliente4@bar.com", "ApellidoCliente4", "NombreCliente4", Perfil.CLIENTE, "claveCliente4", null));
-        //sin repetir la clave
-        System.out.println(gu.crearUsuario("cliente4@bar.com", "ApellidoCliente4", "NombreCliente4", Perfil.CLIENTE, "claveCliente4", ""));
-        //clave repetida inválida
-        System.out.println(gu.crearUsuario("cliente4@bar.com", "ApellidoCliente4", "NombreCliente4", Perfil.CLIENTE, "claveCliente4", "claveCliente44"));
-        //sin coincidir las claves
-        
-        System.out.println("Clientes");
-        System.out.println("========");
-        for(Usuario u : gu.verUsuarios()) {
-            if (u instanceof Cliente) {
-                u.mostrar();
-                System.out.println();
-            }
-        }
-        System.out.println();
-        
-        System.out.println(gu.crearUsuario("empleado3@bar.com", "ApellidoEmpleado3", "NombreEmpleado3", Perfil.EMPLEADO, "claveEmpleado3", "claveEmpleado3"));
-        System.out.println(gu.crearUsuario("empleado1@bar.com", "ApellidoEmpleado1", "NombreEmpleado1", Perfil.EMPLEADO, "claveEmpleado1", "claveEmpleado1"));
-        System.out.println(gu.crearUsuario("empleado2@bar.com", "ApellidoEmpleado2", "NombreEmpleado2", Perfil.EMPLEADO, "claveEmpleado2", "claveEmpleado2"));
-        
-        //usuarios que no se añadiran a usuarios
-        System.out.println(gu.crearUsuario("empleado3@bar.com", "ApellidoEmpleado4", "NombreEmpleado4", Perfil.EMPLEADO, "claveEmpleado4", "claveEmpleado4"));
-        //empleado duplicado
-        System.out.println(gu.crearUsuario(null, "ApellidoEmpleado4", "NombreEmpleado4", Perfil.EMPLEADO, "claveEmpleado4", "claveEmpleado4"));
-        //sin correo
-        System.out.println(gu.crearUsuario("", "ApellidoEmpleado4", "NombreEmpleado4", Perfil.EMPLEADO, "claveEmpleado4", "claveEmpleado4"));
-        //correo inválido
-        System.out.println(gu.crearUsuario("empleado4@bar.com", null, "NombreEmpleado4", Perfil.EMPLEADO, "claveEmpleado4", "claveEmpleado4"));
-        //sin apellido
-        System.out.println(gu.crearUsuario("empleado4@bar.com", "", "NombreEmpleado4", Perfil.EMPLEADO, "claveEmpleado4", "claveEmpleado4"));
-        //apellido inválido
-        System.out.println(gu.crearUsuario("empleado4@bar.com", "ApellidoEmpleado4", null, Perfil.EMPLEADO, "claveEmpleado4", "claveEmpleado4"));
-        //sin nombre
-        System.out.println(gu.crearUsuario("empleado4@bar.com", "ApellidoEmpleado4", "", Perfil.EMPLEADO, "claveEmpleado4", "claveEmpleado4"));
-        //nombre inválido
-        System.out.println(gu.crearUsuario("empleado4@bar.com", "ApellidoEmpleado4", "NombreEmpleado4", null, "claveEmpleado4", "claveEmpleado4"));
-        //sin perfil
-        System.out.println(gu.crearUsuario("empleado4@bar.com", "ApellidoEmpleado4", "NombreEmpleado4", Perfil.EMPLEADO, null, "claveEmpleado4"));
-        //sin clave
-        System.out.println(gu.crearUsuario("empleado4@bar.com", "ApellidoEmpleado4", "NombreEmpleado4", Perfil.EMPLEADO, "", "claveEmpleado4"));
-        //clave sin especificar
-        System.out.println(gu.crearUsuario("empleado4@bar.com", "ApellidoEmpleado4", "NombreEmpleado4", Perfil.EMPLEADO, "claveEmpleado4", null));
-        //sin repetir clave        
-        System.out.println(gu.crearUsuario("empleado4@bar.com", "ApellidoEmpleado4", "NombreEmpleado4", Perfil.EMPLEADO, "claveEmpleado4", ""));
-        //clave repetida inválida
-        System.out.println(gu.crearUsuario("empleado4@bar.com", "ApellidoEmpleado4", "NombreEmpleado4", Perfil.EMPLEADO, "claveEmpleado4", "claveEmpleado44"));
-        //sin coincidir las claves
-        
-        System.out.println("Empleados");
-        System.out.println("=========");
-        for(Usuario u : gu.verUsuarios()) {
-            if (u instanceof Empleado) {
-                u.mostrar();
-                System.out.println();
-            }
-        }
-        System.out.println();
-
-        System.out.println(gu.crearUsuario("encargado2@bar.com", "ApellidoEncargado2", "NombreEncargado2", Perfil.ENCARGADO, "claveEncargado2", "claveEncargado2"));
-        System.out.println(gu.crearUsuario("encargado3@bar.com", "ApellidoEncargado3", "NombreEncargado3", Perfil.ENCARGADO, "claveEncargado3", "claveEncargado3"));
-        System.out.println(gu.crearUsuario("encargado1@bar.com", "ApellidoEncargado1", "NombreEncargado1", Perfil.ENCARGADO, "claveEncargado1", "claveEncargado1"));
-
-        //usuarios que no se añadiran a usuarios
-        System.out.println(gu.crearUsuario("encargado3@bar.com", "ApellidoEncargado4", "NombreEncargado4", Perfil.ENCARGADO, "claveEncargado4", "claveEncargado4"));
-        //encargado duplicado
-        System.out.println(gu.crearUsuario(null, "ApellidoEncargado4", "NombreEncargado4", Perfil.ENCARGADO, "claveEncargado4", "claveEncargado4"));
-        //sin correo
-        System.out.println(gu.crearUsuario("", "ApellidoEncargado4", "NombreEncargado4", Perfil.ENCARGADO, "claveEncargado4", "claveEncargado4"));
-        //correo inválido
-        System.out.println(gu.crearUsuario("encargado4@bar.com", null, "NombreEncargado4", Perfil.ENCARGADO, "claveEncargado4", "claveEncargado4"));
-        //sin apellido
-        System.out.println(gu.crearUsuario("encargado4@bar.com", "", "NombreEncargado4", Perfil.ENCARGADO, "claveEncargado4", "claveEncargado4"));
-        //apellido inválido
-        System.out.println(gu.crearUsuario("encargado4@bar.com", "ApellidoEncargado4", null, Perfil.ENCARGADO, "claveEncargado4", "claveEncargado4"));
-        //sin nombre
-        System.out.println(gu.crearUsuario("encargado4@bar.com", "ApellidoEncargado4", "", Perfil.ENCARGADO, "claveEncargado4", "claveEncargado4"));
-        //nombre inválido
-        System.out.println(gu.crearUsuario("encargado4@bar.com", "ApellidoEncargado4", "NombreEncargado4", null, "claveEncargado4", "claveEncargado4"));
-        //sin perfil
-        System.out.println(gu.crearUsuario("encargado4@bar.com", "ApellidoEncargado4", "NombreEncargado4", Perfil.ENCARGADO, null, "claveEncargado4"));
-        //sin clave
-        System.out.println(gu.crearUsuario("encargado4@bar.com", "ApellidoEncargado4", "NombreEncargado4", Perfil.ENCARGADO, "", "claveEncargado4"));
-        //clave sin especificar
-        System.out.println(gu.crearUsuario("encargado4@bar.com", "ApellidoEncargado4", "NombreEncargado4", Perfil.ENCARGADO, "claveEncargado4", null));
-        //sin repetir clave        
-        System.out.println(gu.crearUsuario("encargado4@bar.com", "ApellidoEncargado4", "NombreEncargado4", Perfil.ENCARGADO, "claveEncargado4", ""));
-        //clave repetida inválida
-        System.out.println(gu.crearUsuario("encargado4@bar.com", "ApellidoEncargado4", "NombreEncargado4", Perfil.ENCARGADO, "claveEncargado4", "claveEncargado44"));
-        //sin coincidir las claves
-
-        System.out.println("Encargados");
-        System.out.println("==========");
-        for(Usuario u : gu.verUsuarios()) {
-            if (u instanceof Encargado) {
-                u.mostrar();
-                System.out.println();
-            }
-        }
-        System.out.println();
-                
-        System.out.println("Menu");
-        System.out.println("=========");
-        for(Producto p : gp.menu()) {
-            p.mostrar();
-            System.out.println();
-        }
-        System.out.println();
-
-        System.out.println("Obtener usuarios y productos");
-        System.out.println("=========");
-        Usuario unCliente1 = gu.obtenerUsuario("cliente1@bar.com");
-        Producto prod1 = gp.obtenerProducto(1);
-        Producto prod2 = gp.obtenerProducto(2);
-        
-        System.out.println("=========");
-        System.out.println("Crear pedidos");
-                
-        Usuario unCliente3 = gu.obtenerUsuario("cliente3@bar.com");
-        ArrayList<ProductoDelPedido> productosDelPedido3 = new ArrayList<>();
-        LocalDateTime fechaYHora = LocalDateTime.now();
-        LocalDate fecha = fechaYHora.toLocalDate();
-        LocalTime hora = fechaYHora.toLocalTime();
-        ProductoDelPedido pdp6 = new ProductoDelPedido(unProducto1, 5);
-        ProductoDelPedido pdp7 = new ProductoDelPedido(unProducto2, 6);
-        
-        if (!productosDelPedido3.contains(pdp6))
-            productosDelPedido3.add(pdp6);
-        if (!productosDelPedido3.contains(pdp7))
-            productosDelPedido3.add(pdp7);
-        
-        System.out.println(gPed.crearPedido(fecha, hora, productosDelPedido3, (Cliente)unCliente3));
-        
-        ArrayList<ProductoDelPedido> productosDelPedido1 = new ArrayList<>();
-        ProductoDelPedido pdp1 = new ProductoDelPedido(unProducto1, 1);
-        ProductoDelPedido pdp2 = new ProductoDelPedido(unProducto2, 2); 
-        if (!productosDelPedido1.contains(pdp1))
-            productosDelPedido1.add(pdp1);
-        if (!productosDelPedido1.contains(pdp2))
-            productosDelPedido1.add(pdp2);
-        System.out.println(gPed.crearPedido(fecha, hora, productosDelPedido1, (Cliente)unCliente1));
-        
-        Usuario unCliente2 = gu.obtenerUsuario("cliente2@bar.com");
-        ArrayList<ProductoDelPedido> productosDelPedido2 = new ArrayList<>();
-        ProductoDelPedido pdp3 = new ProductoDelPedido(unProducto1, 10);
-        ProductoDelPedido pdp4 = new ProductoDelPedido(unProducto2, 20);
-        
-        ProductoDelPedido pdp5 = new ProductoDelPedido(unProducto1, 30);
-        //producto repetido        
-        if (!productosDelPedido2.contains(pdp3))
-            productosDelPedido2.add(pdp3);
-        if (!productosDelPedido2.contains(pdp4))
-            productosDelPedido2.add(pdp4);
-        if (!productosDelPedido2.contains(pdp5))
-            productosDelPedido2.add(pdp5);
-        System.out.println(gPed.crearPedido(fecha, hora, productosDelPedido2, (Cliente)unCliente2));
-
-        System.out.println(gPed.crearPedido(null, hora, productosDelPedido2, (Cliente)unCliente1));
-        //sin fecha
-        System.out.println(gPed.crearPedido(fecha, null, productosDelPedido2, (Cliente)unCliente1));
-        //sin hora
-       ArrayList<ProductoDelPedido> productosDelPedido5 = new ArrayList<>();
-        System.out.println(gPed.crearPedido(fecha, hora, null, (Cliente)unCliente1));
-        //sin productos
-        System.out.println(gPed.crearPedido(fecha, hora, productosDelPedido5, (Cliente)unCliente1));
-        //sin productos
-        System.out.println(gPed.crearPedido(fecha, hora, productosDelPedido2, null));
-//        //sin cliente
-        System.out.println("=======");
-        System.out.println("Pedidos");
-        for(Pedido p : gPed.verPedidos()) {
-            p.mostrar();
-            System.out.println("\n");
-        }
-        System.out.println("=======");
-        
-        System.out.println("Hay pedidos con un producto");
-        Producto prod= gp.obtenerProducto(2);
-        System.out.println(gPed.hayPedidosConEsteProducto(prod));
-        System.out.println("=======");
-        
-        System.out.println("Hay pedidos con un cliente");
-        Usuario unCliente5= gu.obtenerUsuario("cliente5@bar.com");
-        System.out.println(gPed.hayPedidosConEsteCliente((Cliente)unCliente5));
-        System.out.println("=======");
-        
-        System.out.println("Hay pedidos con un cliente");
-        System.out.println(gPed.hayPedidosConEsteCliente((Cliente)unCliente1));
-        System.out.println("=======");
-       
-        System.out.println("Obtener el pedido y agregarle al cliente 1");        
-        Pedido unPedido1=gPed.obtenerPedido(1);
-        ((Cliente)unCliente1).agregarPedido(unPedido1);
-
-        ((Cliente)unCliente1).agregarPedido(unPedido1);
-        //pedido repetido
-        System.out.println("=======");
-        System.out.println("Pedidos de " + unCliente1.verApellido() + ", " + unCliente1.verNombre());
-        for(Pedido p : unCliente1.verPedidos()) {
-            p.mostrar();
-        }
-        System.out.println();        
-
-        Usuario unEmpleado3 = gu.obtenerUsuario("empleado3@bar.com");
-        System.out.println("Todos los pedidos (consultados por un empleado)");
-        for(Pedido p : unEmpleado3.verPedidos()) {
-            p.mostrar();
-            System.out.println();
-        }
-        System.out.println();
-                
-        Usuario unEncargado3 = gu.obtenerUsuario("encargado3@bar.com");
-        System.out.println("Todos los pedidos (consultados por un encargado)");
-        for(Pedido p : unEncargado3.verPedidos()) {
-            p.mostrar();
-            System.out.println();
-        }
-        System.out.println();
-        
-        System.out.println("Cancelar el pedido de unCliente1");
-        ((Cliente)unCliente1).cancelarPedido(unPedido1);
-        System.out.println("Pedidos de " + unCliente1.verApellido() + ", " + unCliente1.verNombre());
-        for(Pedido p : unCliente1.verPedidos()) {
-            p.mostrar();
-            System.out.println();
-        }
-        System.out.println("Ver si existe un usuario");
-        System.out.println(gu.existeEsteUsuario(unCliente1));
-        Usuario unCliente10 = new Cliente("cliente10@bar.com", "claveCliente10", "ApellidoCliente10", "NombreCliente10");
-        //usuario inexistente
-        System.out.println("Ver si existe un usuario");
-        System.out.println(gu.existeEsteUsuario(unCliente10));
-           
-        System.out.println("Usuarios");
-        System.out.println("========");
-        for(Usuario u : gu.verUsuarios()) {
-            u.mostrar();
-            System.out.println();
-        }
-        System.out.println();
-        
-        List<Usuario> usuariosBuscados = gu.buscarUsuarios("ApellidoCliente");
-        System.out.println("Usuarios filtrados");
-        System.out.println("==================");
-        for(Usuario u : usuariosBuscados) {
-            u.mostrar();
-            System.out.println();
-        }
-        System.out.println();
-        
-        System.out.println(gPed.existeEstePedido(unPedido1));
-        Pedido unPedido10 = gPed.obtenerPedido(10);
-        //pedido inexistente
-        System.out.println(gPed.existeEstePedido(unPedido10));
-        
-        Pedido unPedido2 = gPed.obtenerPedido(2);
-        System.out.println(gPed.cambiarEstado(unPedido2));
-        
-        System.out.println("Pedidos");
-        System.out.println("=======");
-        for(Pedido p : gPed.verPedidos()) {
-            p.mostrar();
-            System.out.println();
-        }
-        System.out.println();  
-        
-        System.out.println(gPed.cancelarPedido(unPedido2));
-        //no se puede por el estado del pedido
-        System.out.println(gPed.cancelarPedido(unPedido1));
-//        //sí se puede
-  
-        System.out.println("\n\nPedidos");
-        System.out.println("=======");
-        for(Pedido p : gPed.verPedidos()) {
-            p.mostrar();
-        }
-        System.out.println();  
-        
-        System.out.println("===Borrar un producto===");
-        System.out.println(gp.borrarProducto(unProducto2));
-        System.out.println(gp.borrarProducto(unProducto1));
-        
-        System.out.println("===Borrar un usuario===");
-        System.out.println(gu.borrarUsuario(unEncargado3));
-        
-        System.out.println("===Cancelar un pedido===");
-        System.out.println(gPed.cancelarPedido(unPedido2));
-        System.out.println(gPed.cancelarPedido(unPedido1));
-        
-    }
+//        System.out.println(gu.crearUsuario("cliente2@bar.com", "ApellidoCliente2", "NombreCliente2", Perfil.CLIENTE, "claveCliente2", "claveCliente2"));
+//        System.out.println(gu.crearUsuario("cliente1@bar.com", "ApellidoCliente1", "NombreCliente1", Perfil.CLIENTE, "claveCliente1", "claveCliente1"));
+//        System.out.println(gu.crearUsuario("cliente3@bar.com", "ApellidoCliente3", "NombreCliente3", Perfil.CLIENTE, "claveCliente3", "claveCliente3"));
+//        
+//        //usuarios que no se añadiran a usuarios
+//        System.out.println(gu.crearUsuario("cliente3@bar.com", "ApellidoCliente4", "NombreCliente4", Perfil.CLIENTE, "claveCliente4", "claveCliente4"));
+//        //cliente duplicado
+//        System.out.println(gu.crearUsuario(null, "ApellidoCliente4", "NombreCliente4", Perfil.CLIENTE, "claveCliente4", "claveCliente4"));
+//        //sin correo
+//        System.out.println(gu.crearUsuario("", "ApellidoCliente4", "NombreCliente4", Perfil.CLIENTE, "claveCliente4", "claveCliente4"));
+//        //correo inválido
+//        System.out.println(gu.crearUsuario("cliente4@bar.com", null, "NombreCliente4", Perfil.CLIENTE, "claveCliente4", "claveCliente4"));
+//        //sin apellido
+//        System.out.println(gu.crearUsuario("cliente4@bar.com", "", "NombreCliente4", Perfil.CLIENTE, "claveCliente4", "claveCliente4"));
+//        //apellido inválido
+//        System.out.println(gu.crearUsuario("cliente4@bar.com", "ApellidoCliente4", null, Perfil.CLIENTE, "claveCliente4", "claveCliente4"));
+//        //sin nombre
+//        System.out.println(gu.crearUsuario("cliente4@bar.com", "ApellidoCliente4", "", Perfil.CLIENTE, "claveCliente4", "claveCliente4"));
+//        //nombre inválido
+//        System.out.println(gu.crearUsuario("cliente4@bar.com", "ApellidoCliente4", "NombreCliente4", null, "claveCliente4", "claveCliente4"));
+//        //sin perfil
+//        System.out.println(gu.crearUsuario("cliente4@bar.com", "ApellidoCliente4", "NombreCliente4", Perfil.CLIENTE, null, "claveCliente4"));
+//        //sin clave
+//        System.out.println(gu.crearUsuario("cliente4@bar.com", "ApellidoCliente4", "NombreCliente4", Perfil.CLIENTE, "", "claveCliente4"));
+//        //clave inválida
+//        System.out.println(gu.crearUsuario("cliente4@bar.com", "ApellidoCliente4", "NombreCliente4", Perfil.CLIENTE, "claveCliente4", null));
+//        //sin repetir la clave
+//        System.out.println(gu.crearUsuario("cliente4@bar.com", "ApellidoCliente4", "NombreCliente4", Perfil.CLIENTE, "claveCliente4", ""));
+//        //clave repetida inválida
+//        System.out.println(gu.crearUsuario("cliente4@bar.com", "ApellidoCliente4", "NombreCliente4", Perfil.CLIENTE, "claveCliente4", "claveCliente44"));
+//        //sin coincidir las claves
+//        
+//        System.out.println("Clientes");
+//        System.out.println("========");
+//        for(Usuario u : gu.verUsuarios()) {
+//            if (u instanceof Cliente) {
+//                u.mostrar();
+//                System.out.println();
+//            }
+//        }
+//        System.out.println();
+//        
+//        System.out.println(gu.crearUsuario("empleado3@bar.com", "ApellidoEmpleado3", "NombreEmpleado3", Perfil.EMPLEADO, "claveEmpleado3", "claveEmpleado3"));
+//        System.out.println(gu.crearUsuario("empleado1@bar.com", "ApellidoEmpleado1", "NombreEmpleado1", Perfil.EMPLEADO, "claveEmpleado1", "claveEmpleado1"));
+//        System.out.println(gu.crearUsuario("empleado2@bar.com", "ApellidoEmpleado2", "NombreEmpleado2", Perfil.EMPLEADO, "claveEmpleado2", "claveEmpleado2"));
+//        
+//        //usuarios que no se añadiran a usuarios
+//        System.out.println(gu.crearUsuario("empleado3@bar.com", "ApellidoEmpleado4", "NombreEmpleado4", Perfil.EMPLEADO, "claveEmpleado4", "claveEmpleado4"));
+//        //empleado duplicado
+//        System.out.println(gu.crearUsuario(null, "ApellidoEmpleado4", "NombreEmpleado4", Perfil.EMPLEADO, "claveEmpleado4", "claveEmpleado4"));
+//        //sin correo
+//        System.out.println(gu.crearUsuario("", "ApellidoEmpleado4", "NombreEmpleado4", Perfil.EMPLEADO, "claveEmpleado4", "claveEmpleado4"));
+//        //correo inválido
+//        System.out.println(gu.crearUsuario("empleado4@bar.com", null, "NombreEmpleado4", Perfil.EMPLEADO, "claveEmpleado4", "claveEmpleado4"));
+//        //sin apellido
+//        System.out.println(gu.crearUsuario("empleado4@bar.com", "", "NombreEmpleado4", Perfil.EMPLEADO, "claveEmpleado4", "claveEmpleado4"));
+//        //apellido inválido
+//        System.out.println(gu.crearUsuario("empleado4@bar.com", "ApellidoEmpleado4", null, Perfil.EMPLEADO, "claveEmpleado4", "claveEmpleado4"));
+//        //sin nombre
+//        System.out.println(gu.crearUsuario("empleado4@bar.com", "ApellidoEmpleado4", "", Perfil.EMPLEADO, "claveEmpleado4", "claveEmpleado4"));
+//        //nombre inválido
+//        System.out.println(gu.crearUsuario("empleado4@bar.com", "ApellidoEmpleado4", "NombreEmpleado4", null, "claveEmpleado4", "claveEmpleado4"));
+//        //sin perfil
+//        System.out.println(gu.crearUsuario("empleado4@bar.com", "ApellidoEmpleado4", "NombreEmpleado4", Perfil.EMPLEADO, null, "claveEmpleado4"));
+//        //sin clave
+//        System.out.println(gu.crearUsuario("empleado4@bar.com", "ApellidoEmpleado4", "NombreEmpleado4", Perfil.EMPLEADO, "", "claveEmpleado4"));
+//        //clave sin especificar
+//        System.out.println(gu.crearUsuario("empleado4@bar.com", "ApellidoEmpleado4", "NombreEmpleado4", Perfil.EMPLEADO, "claveEmpleado4", null));
+//        //sin repetir clave        
+//        System.out.println(gu.crearUsuario("empleado4@bar.com", "ApellidoEmpleado4", "NombreEmpleado4", Perfil.EMPLEADO, "claveEmpleado4", ""));
+//        //clave repetida inválida
+//        System.out.println(gu.crearUsuario("empleado4@bar.com", "ApellidoEmpleado4", "NombreEmpleado4", Perfil.EMPLEADO, "claveEmpleado4", "claveEmpleado44"));
+//        //sin coincidir las claves
+//        
+//        System.out.println("Empleados");
+//        System.out.println("=========");
+//        for(Usuario u : gu.verUsuarios()) {
+//            if (u instanceof Empleado) {
+//                u.mostrar();
+//                System.out.println();
+//            }
+//        }
+//        System.out.println();
+//
+//        System.out.println(gu.crearUsuario("encargado2@bar.com", "ApellidoEncargado2", "NombreEncargado2", Perfil.ENCARGADO, "claveEncargado2", "claveEncargado2"));
+//        System.out.println(gu.crearUsuario("encargado3@bar.com", "ApellidoEncargado3", "NombreEncargado3", Perfil.ENCARGADO, "claveEncargado3", "claveEncargado3"));
+//        System.out.println(gu.crearUsuario("encargado1@bar.com", "ApellidoEncargado1", "NombreEncargado1", Perfil.ENCARGADO, "claveEncargado1", "claveEncargado1"));
+//
+//        //usuarios que no se añadiran a usuarios
+//        System.out.println(gu.crearUsuario("encargado3@bar.com", "ApellidoEncargado4", "NombreEncargado4", Perfil.ENCARGADO, "claveEncargado4", "claveEncargado4"));
+//        //encargado duplicado
+//        System.out.println(gu.crearUsuario(null, "ApellidoEncargado4", "NombreEncargado4", Perfil.ENCARGADO, "claveEncargado4", "claveEncargado4"));
+//        //sin correo
+//        System.out.println(gu.crearUsuario("", "ApellidoEncargado4", "NombreEncargado4", Perfil.ENCARGADO, "claveEncargado4", "claveEncargado4"));
+//        //correo inválido
+//        System.out.println(gu.crearUsuario("encargado4@bar.com", null, "NombreEncargado4", Perfil.ENCARGADO, "claveEncargado4", "claveEncargado4"));
+//        //sin apellido
+//        System.out.println(gu.crearUsuario("encargado4@bar.com", "", "NombreEncargado4", Perfil.ENCARGADO, "claveEncargado4", "claveEncargado4"));
+//        //apellido inválido
+//        System.out.println(gu.crearUsuario("encargado4@bar.com", "ApellidoEncargado4", null, Perfil.ENCARGADO, "claveEncargado4", "claveEncargado4"));
+//        //sin nombre
+//        System.out.println(gu.crearUsuario("encargado4@bar.com", "ApellidoEncargado4", "", Perfil.ENCARGADO, "claveEncargado4", "claveEncargado4"));
+//        //nombre inválido
+//        System.out.println(gu.crearUsuario("encargado4@bar.com", "ApellidoEncargado4", "NombreEncargado4", null, "claveEncargado4", "claveEncargado4"));
+//        //sin perfil
+//        System.out.println(gu.crearUsuario("encargado4@bar.com", "ApellidoEncargado4", "NombreEncargado4", Perfil.ENCARGADO, null, "claveEncargado4"));
+//        //sin clave
+//        System.out.println(gu.crearUsuario("encargado4@bar.com", "ApellidoEncargado4", "NombreEncargado4", Perfil.ENCARGADO, "", "claveEncargado4"));
+//        //clave sin especificar
+//        System.out.println(gu.crearUsuario("encargado4@bar.com", "ApellidoEncargado4", "NombreEncargado4", Perfil.ENCARGADO, "claveEncargado4", null));
+//        //sin repetir clave        
+//        System.out.println(gu.crearUsuario("encargado4@bar.com", "ApellidoEncargado4", "NombreEncargado4", Perfil.ENCARGADO, "claveEncargado4", ""));
+//        //clave repetida inválida
+//        System.out.println(gu.crearUsuario("encargado4@bar.com", "ApellidoEncargado4", "NombreEncargado4", Perfil.ENCARGADO, "claveEncargado4", "claveEncargado44"));
+//        //sin coincidir las claves
+//
+//        System.out.println("Encargados");
+//        System.out.println("==========");
+//        for(Usuario u : gu.verUsuarios()) {
+//            if (u instanceof Encargado) {
+//                u.mostrar();
+//                System.out.println();
+//            }
+//        }
+//        System.out.println();
+//                
+//        System.out.println("Menu");
+//        System.out.println("=========");
+//        for(Producto p : gp.menu()) {
+//            p.mostrar();
+//            System.out.println();
+//        }
+//        System.out.println();
+//
+//        System.out.println("Obtener usuarios y productos");
+//        System.out.println("=========");
+//        Usuario unCliente1 = gu.obtenerUsuario("cliente1@bar.com");
+//        Producto prod1 = gp.obtenerProducto(1);
+//        Producto prod2 = gp.obtenerProducto(2);
+//        
+//        System.out.println("=========");
+//        System.out.println("Crear pedidos");
+//                
+//        Usuario unCliente3 = gu.obtenerUsuario("cliente3@bar.com");
+//        ArrayList<ProductoDelPedido> productosDelPedido3 = new ArrayList<>();
+//        LocalDateTime fechaYHora = LocalDateTime.now();
+//        LocalDate fecha = fechaYHora.toLocalDate();
+//        LocalTime hora = fechaYHora.toLocalTime();
+//        ProductoDelPedido pdp6 = new ProductoDelPedido(unProducto1, 5);
+//        ProductoDelPedido pdp7 = new ProductoDelPedido(unProducto2, 6);
+//        
+//        if (!productosDelPedido3.contains(pdp6))
+//            productosDelPedido3.add(pdp6);
+//        if (!productosDelPedido3.contains(pdp7))
+//            productosDelPedido3.add(pdp7);
+//        
+//        System.out.println(gPed.crearPedido(fecha, hora, productosDelPedido3, (Cliente)unCliente3));
+//        
+//        ArrayList<ProductoDelPedido> productosDelPedido1 = new ArrayList<>();
+//        ProductoDelPedido pdp1 = new ProductoDelPedido(unProducto1, 1);
+//        ProductoDelPedido pdp2 = new ProductoDelPedido(unProducto2, 2); 
+//        if (!productosDelPedido1.contains(pdp1))
+//            productosDelPedido1.add(pdp1);
+//        if (!productosDelPedido1.contains(pdp2))
+//            productosDelPedido1.add(pdp2);
+//        System.out.println(gPed.crearPedido(fecha, hora, productosDelPedido1, (Cliente)unCliente1));
+//        
+//        Usuario unCliente2 = gu.obtenerUsuario("cliente2@bar.com");
+//        ArrayList<ProductoDelPedido> productosDelPedido2 = new ArrayList<>();
+//        ProductoDelPedido pdp3 = new ProductoDelPedido(unProducto1, 10);
+//        ProductoDelPedido pdp4 = new ProductoDelPedido(unProducto2, 20);
+//        
+//        ProductoDelPedido pdp5 = new ProductoDelPedido(unProducto1, 30);
+//        //producto repetido        
+//        if (!productosDelPedido2.contains(pdp3))
+//            productosDelPedido2.add(pdp3);
+//        if (!productosDelPedido2.contains(pdp4))
+//            productosDelPedido2.add(pdp4);
+//        if (!productosDelPedido2.contains(pdp5))
+//            productosDelPedido2.add(pdp5);
+//        System.out.println(gPed.crearPedido(fecha, hora, productosDelPedido2, (Cliente)unCliente2));
+//
+//        System.out.println(gPed.crearPedido(null, hora, productosDelPedido2, (Cliente)unCliente1));
+//        //sin fecha
+//        System.out.println(gPed.crearPedido(fecha, null, productosDelPedido2, (Cliente)unCliente1));
+//        //sin hora
+//       ArrayList<ProductoDelPedido> productosDelPedido5 = new ArrayList<>();
+//        System.out.println(gPed.crearPedido(fecha, hora, null, (Cliente)unCliente1));
+//        //sin productos
+//        System.out.println(gPed.crearPedido(fecha, hora, productosDelPedido5, (Cliente)unCliente1));
+//        //sin productos
+//        System.out.println(gPed.crearPedido(fecha, hora, productosDelPedido2, null));
+////        //sin cliente
+//        System.out.println("=======");
+//        System.out.println("Pedidos");
+//        for(Pedido p : gPed.verPedidos()) {
+//            p.mostrar();
+//            System.out.println("\n");
+//        }
+//        System.out.println("=======");
+//        
+//        System.out.println("Hay pedidos con un producto");
+//        Producto prod= gp.obtenerProducto(2);
+//        System.out.println(gPed.hayPedidosConEsteProducto(prod));
+//        System.out.println("=======");
+//        
+//        System.out.println("Hay pedidos con un cliente");
+//        Usuario unCliente5= gu.obtenerUsuario("cliente5@bar.com");
+//        System.out.println(gPed.hayPedidosConEsteCliente((Cliente)unCliente5));
+//        System.out.println("=======");
+//        
+//        System.out.println("Hay pedidos con un cliente");
+//        System.out.println(gPed.hayPedidosConEsteCliente((Cliente)unCliente1));
+//        System.out.println("=======");
+//       
+//        System.out.println("Obtener el pedido y agregarle al cliente 1");        
+//        Pedido unPedido1=gPed.obtenerPedido(1);
+//        ((Cliente)unCliente1).agregarPedido(unPedido1);
+//
+//        ((Cliente)unCliente1).agregarPedido(unPedido1);
+//        //pedido repetido
+//        System.out.println("=======");
+//        System.out.println("Pedidos de " + unCliente1.verApellido() + ", " + unCliente1.verNombre());
+//        for(Pedido p : unCliente1.verPedidos()) {
+//            p.mostrar();
+//        }
+//        System.out.println();        
+//
+//        Usuario unEmpleado3 = gu.obtenerUsuario("empleado3@bar.com");
+//        System.out.println("Todos los pedidos (consultados por un empleado)");
+//        for(Pedido p : unEmpleado3.verPedidos()) {
+//            p.mostrar();
+//            System.out.println();
+//        }
+//        System.out.println();
+//                
+//        Usuario unEncargado3 = gu.obtenerUsuario("encargado3@bar.com");
+//        System.out.println("Todos los pedidos (consultados por un encargado)");
+//        for(Pedido p : unEncargado3.verPedidos()) {
+//            p.mostrar();
+//            System.out.println();
+//        }
+//        System.out.println();
+//        
+//        System.out.println("Cancelar el pedido de unCliente1");
+//        ((Cliente)unCliente1).cancelarPedido(unPedido1);
+//        System.out.println("Pedidos de " + unCliente1.verApellido() + ", " + unCliente1.verNombre());
+//        for(Pedido p : unCliente1.verPedidos()) {
+//            p.mostrar();
+//            System.out.println();
+//        }
+//        System.out.println("Ver si existe un usuario");
+//        System.out.println(gu.existeEsteUsuario(unCliente1));
+//        Usuario unCliente10 = new Cliente("cliente10@bar.com", "claveCliente10", "ApellidoCliente10", "NombreCliente10");
+//        //usuario inexistente
+//        System.out.println("Ver si existe un usuario");
+//        System.out.println(gu.existeEsteUsuario(unCliente10));
+//           
+//        System.out.println("Usuarios");
+//        System.out.println("========");
+//        for(Usuario u : gu.verUsuarios()) {
+//            u.mostrar();
+//            System.out.println();
+//        }
+//        System.out.println();
+//        
+//        List<Usuario> usuariosBuscados = gu.buscarUsuarios("ApellidoCliente");
+//        System.out.println("Usuarios filtrados");
+//        System.out.println("==================");
+//        for(Usuario u : usuariosBuscados) {
+//            u.mostrar();
+//            System.out.println();
+//        }
+//        System.out.println();
+//        
+//        System.out.println(gPed.existeEstePedido(unPedido1));
+//        Pedido unPedido10 = gPed.obtenerPedido(10);
+//        //pedido inexistente
+//        System.out.println(gPed.existeEstePedido(unPedido10));
+//        
+//        Pedido unPedido2 = gPed.obtenerPedido(2);
+//        System.out.println(gPed.cambiarEstado(unPedido2));
+//        
+//        System.out.println("Pedidos");
+//        System.out.println("=======");
+//        for(Pedido p : gPed.verPedidos()) {
+//            p.mostrar();
+//            System.out.println();
+//        }
+//        System.out.println();  
+//        
+//        System.out.println(gPed.cancelarPedido(unPedido2));
+//        //no se puede por el estado del pedido
+//        System.out.println(gPed.cancelarPedido(unPedido1));
+////        //sí se puede
+//  
+//        System.out.println("\n\nPedidos");
+//        System.out.println("=======");
+//        for(Pedido p : gPed.verPedidos()) {
+//            p.mostrar();
+//        }
+//        System.out.println();  
+//        
+//        System.out.println("===Borrar un producto===");
+//        System.out.println(gp.borrarProducto(unProducto2));
+//        System.out.println(gp.borrarProducto(unProducto1));
+//        
+//        System.out.println("===Borrar un usuario===");
+//        System.out.println(gu.borrarUsuario(unEncargado3));
+//        
+//        System.out.println("===Cancelar un pedido===");
+//        System.out.println(gPed.cancelarPedido(unPedido2));
+//        System.out.println(gPed.cancelarPedido(unPedido1));
+//        
+//    }
 }
 

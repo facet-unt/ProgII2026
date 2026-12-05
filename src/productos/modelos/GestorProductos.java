@@ -14,6 +14,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import pedidos.modelos.GestorPedidos;
 
 /**
@@ -21,6 +22,15 @@ import pedidos.modelos.GestorPedidos;
  * @author LUCRECIA
  */
 public class GestorProductos implements IGestorProductos {
+        
+    public static final String LECTURA_ERROR = "Error al leer los productos";
+    public static final String CREACION_ERROR = "Error al crear el archivo de productos";
+    public static final String LECTURA_OK = "Se pudieron leer los productos";
+    public static final String CREACION_OK = "Se pudo crear el archivo de productos"; 
+    public static final String ESCRITURA_OK = "Se pudieron guardar los productos";
+    public static final String ESCRITURA_ERROR = "Error al guardar los productos";
+    
+    private static final int codigo = 0;
     private static final String NOMBRE_ARCHIVO = "Productos.txt";
     private static final String SEPARADOR = ";";
     File archivo = new File (NOMBRE_ARCHIVO);
@@ -52,7 +62,7 @@ public class GestorProductos implements IGestorProductos {
      * @return Una cadena de EXITO si se creó correctamente el producto.
      */
     @Override
-    public String crearProducto(int codigo, String descripcion, Categoria categoria, Estado estado, float precio){
+    public String crearProducto(int codigo, String descripcion, float precio, Categoria categoria,Estado estado){
         String resultadoValidacion = validarDatos(codigo, descripcion, categoria, estado, precio, null);
         if (!resultadoValidacion.equals(VALIDACION_EXITO)) {
             return resultadoValidacion;
@@ -74,19 +84,19 @@ public class GestorProductos implements IGestorProductos {
      * @return Una cadena de VALIDACION_EXITO si se modificó correctamente el producto.
      */
     @Override
-    public String modificarProducto (Producto productoAModificar,int codigo, String descripcion, float precio, Categoria categoria, Estado estado){
+    public String modificarProducto (Producto productoAModificar, String descripcion, float precio, Categoria categoria, Estado estado){
         if(!productos.contains(productoAModificar)){
             return PRODUCTO_INEXISTENTE;
         }
         
-        String resultadoValidacion = validarDatos(codigo, descripcion, categoria, estado, precio, productoAModificar);
+        String resultadoValidacion = validarDatos(productoAModificar.verCodigo(), descripcion, categoria, estado, precio, productoAModificar);
         if (!resultadoValidacion.equals(VALIDACION_EXITO)) {
             return resultadoValidacion;
         }
-        Producto p = new Producto(codigo, descripcion, categoria, estado, precio);
+        Producto p = new Producto(productoAModificar.verCodigo(), descripcion, categoria, estado, precio);
         productos.set(productos.indexOf(productoAModificar), p);
         this.escribirArchivo();
-        return VALIDACION_EXITO;
+        return EXITO;
     }
     
     /**
@@ -94,7 +104,7 @@ public class GestorProductos implements IGestorProductos {
      * @return 
      */
     @Override
-    public ArrayList<Producto> menu(){
+    public List<Producto> menu(){
         Collections.sort(productos);
         return productos;
     }
@@ -105,8 +115,8 @@ public class GestorProductos implements IGestorProductos {
      * @return Un ArrayList de productos coincidentes.
      */
     @Override
-    public ArrayList<Producto> buscarProductos(String descripcion){
-        ArrayList<Producto> productosCoincidentes= new ArrayList<>();
+    public List<Producto> buscarProductos(String descripcion){
+        List<Producto> productosCoincidentes= new ArrayList<>();
         for(Producto p: productos){
             if(p.verDescripcion() != null && p.verDescripcion().contains(descripcion))
                 productosCoincidentes.add(p);
@@ -131,8 +141,8 @@ public class GestorProductos implements IGestorProductos {
      * @return Un ArrayList de productos.
      */
     @Override
-    public ArrayList<Producto> verProductosPorCategoria(Categoria categoria){
-        ArrayList<Producto> productosCoincidentes = new ArrayList<>();
+    public List<Producto> verProductosPorCategoria(Categoria categoria){
+        List<Producto> productosCoincidentes = new ArrayList<>();
         for(Producto p: productos){
             if(p.verCategoria().equals(categoria))
                 productosCoincidentes.add(p);
@@ -168,7 +178,7 @@ public class GestorProductos implements IGestorProductos {
         
         IGestorPedidos gp = GestorPedidos.instanciar();
         if(gp.hayPedidosConEsteProducto(producto))
-            return ERROR_BORRAR;
+            return "No se pudo borrar el producto";
         productos.remove(producto);
         this.escribirArchivo();
         return EXITO_BORRAR;
@@ -216,7 +226,6 @@ public class GestorProductos implements IGestorProductos {
                 //Concatena los 5 atributos del producto separados por ";" (SEPARADOR), formando una cadena de texto.
                 bw.newLine(); //Salto de linea.
             }
-            System.out.println(ESCRITURA_OK); //El bucle termina sin problemas.
             }
             catch(IOException ex){
                 System.out.println(ESCRITURA_ERROR +": "+ ex.getMessage()); //Atrapa la excepción e imprime un mensaje de error.
@@ -250,7 +259,6 @@ public class GestorProductos implements IGestorProductos {
                 float precio = Float.parseFloat(datos[4]);
                 productos.add(new Producto(codigo,descripcion,categoria,estado,precio)); //Se instancia y se guarda en la lista de memoria.
             }
-            System.out.println(LECTURA_OK); //No hubo errores.
             }
             catch(IOException | NumberFormatException | ArrayIndexOutOfBoundsException ex) {
                 System.out.println(LECTURA_ERROR + ": " + ex.getMessage()); //Atrapa la excepción e imprime un mensaje de error.
@@ -284,7 +292,6 @@ public class GestorProductos implements IGestorProductos {
                 return null;
         } 
     }
-    
 }
 
     
