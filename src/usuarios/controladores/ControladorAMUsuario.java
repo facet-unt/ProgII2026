@@ -5,14 +5,28 @@
 package usuarios.controladores;
 
 import interfaces.IControladorAMUsuario;
+import interfaces.IGestorUsuarios;
+import java.awt.Frame;
 import java.awt.event.ActionEvent;
-import usuarios.modelos.Cliente;
+import usuarios.modelos.GestorUsuarios;
+import usuarios.vistas.VentanaAMUsuario;
 
 /**
  *
  * @author Usuario
  */
 public class ControladorAMUsuario implements IControladorAMUsuario{
+    private VentanaAMUsuario ventana;
+    private IGestorUsuarios gestorUsuarios;
+
+    public ControladorAMUsuario(Frame ventanaPadre) {
+        gestorUsuarios = GestorUsuarios.instanciar();
+        this.ventana = new VentanaAMUsuario(ventanaPadre, true);
+        this.ventana.asignarControlador(this);
+        this.ventana.setLocationRelativeTo(null);
+        this.ventana.setVisible(true);
+        this.ventana.setResizable(false);
+    }
 
     @Override
     public void btnAceptarClic(ActionEvent evt) {
@@ -35,6 +49,7 @@ public class ControladorAMUsuario implements IControladorAMUsuario{
 
     @Override
     public void btnCancelarClic(ActionEvent evt) {
+        this.ventana.dispose();
     }
 
     @Override

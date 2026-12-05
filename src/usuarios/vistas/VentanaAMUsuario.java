@@ -4,6 +4,7 @@
  */
 package usuarios.vistas;
 
+import interfaces.IControladorAMUsuario;
 import java.awt.Frame;
 
 /**
@@ -13,13 +14,17 @@ import java.awt.Frame;
 public class VentanaAMUsuario extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaAMUsuario.class.getName());
-
+    private IControladorAMUsuario controlador;
     /**
      * Creates new form VentanaAMUsuario
      */
     public VentanaAMUsuario(Frame ventanaPadre, boolean esModal) {
         super(ventanaPadre, esModal);
         initComponents();
+    }
+    
+    public void asignarControlador(IControladorAMUsuario controlador){
+        this.controlador = controlador;
     }
 
     /**
@@ -136,11 +141,11 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCancelarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarClic
-        // TODO add your handling code here:
+        this.controlador.btnCancelarClic(evt);
     }//GEN-LAST:event_btnCancelarClic
 
     private void btnAceptarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAceptarClic
-        // TODO add your handling code here:
+        this.controlador.btnAceptarClic(evt);
     }//GEN-LAST:event_btnAceptarClic
 
 
