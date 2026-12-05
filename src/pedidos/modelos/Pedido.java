@@ -68,7 +68,7 @@ public class Pedido implements Comparable<Pedido>{
     }
     
     public String convertirHora(){
-        DateTimeFormatter horaConFormato = DateTimeFormatter.ofPattern("hh:mm");
+        DateTimeFormatter horaConFormato = DateTimeFormatter.ofPattern("HH:mm");
         return this.hora.format(horaConFormato);
     }
 
