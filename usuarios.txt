@@ -1,1 +1,2 @@
 ana@gmail.com;Gomez;Analia;EMPLEADO;1234
+Caro@gmail.com;peralta;Caro;CLIENTE;4587

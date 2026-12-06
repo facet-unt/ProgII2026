@@ -56,4 +56,13 @@ public class ModeloTablaPedidos extends AbstractTableModel{
         }
     }
     
+    public Pedido obtenerPedido(int fila){
+        return this.pedidos.get(fila);
+    }
+    
+    public void actualizarTabla(List<Pedido> pedidos){
+        this.pedidos = pedidos;
+        fireTableDataChanged();
+    } 
+    
 }

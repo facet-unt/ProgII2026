@@ -6,7 +6,7 @@ package pedidos.vistas;
 
 import interfaces.IControladorPedidos;
 import java.awt.Frame;
-import productos.vistas.ModeloTablaProductos;
+import pedidos.modelos.Pedido;
 
 /**
  *
@@ -126,6 +126,11 @@ public class VentanaPedidos extends javax.swing.JDialog {
         this.controlador.btnVolverClic(evt);
     }//GEN-LAST:event_btnVolverClic
 
+    public Pedido obtenerPedidoSeleccionado(){
+        int filaSeleccionada = tablaPedidos.getSelectedRow();
+        ModeloTablaPedidos modelo = (ModeloTablaPedidos)tablaPedidos.getModel();
+        return modelo.obtenerPedido(filaSeleccionada);
+    }
     public void asignarModeloTablaPedidos(ModeloTablaPedidos modelo){
      tablaPedidos.setModel(modelo);
     }
