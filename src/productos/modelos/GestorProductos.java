@@ -83,7 +83,7 @@ public class GestorProductos implements IGestorProductos {
             return ERROR_CODIGO;
         }
 
-        if (desripcionInvalida(descripcion)) {
+        if (descripcionInvalida(descripcion)) {
             return ERROR_DESCRIPCION;
         }
 
@@ -100,7 +100,13 @@ public class GestorProductos implements IGestorProductos {
         }
         Producto nuevoProducto = new Producto(codigo, descripcion, categoria, estado, precio);
         productos.add(nuevoProducto);
-        guardarProductosEnArchivo();
+        
+        String estadoEscritura = guardarProductosEnArchivo();
+        if (!ESCRITURA_OK.equals(estadoEscritura)) {
+            productos.remove(nuevoProducto);
+            return estadoEscritura;
+        }
+        
         return EXITO;
     }
 
@@ -116,11 +122,13 @@ public class GestorProductos implements IGestorProductos {
      */
     @Override
     public String modificarProducto(Producto productoAModificar, String descripcion, float precio, Categoria categoria, Estado estado) {
+        
+        //verificaciones por si hay datos mal ingresados
         if (!productos.contains(productoAModificar)) {
             return PRODUCTO_INEXISTENTE;
         }
 
-        if (desripcionInvalida(descripcion)) {
+        if (descripcionInvalida(descripcion)) {
             return ERROR_DESCRIPCION;
         }
         if (precioInvalido(precio)) {
@@ -133,12 +141,29 @@ public class GestorProductos implements IGestorProductos {
             return ERROR_ESTADO;
         }
 
+         //guarda un respaldo de los datos viejos
+        String descripcionAnterior = productoAModificar.verDescripcion();
+        float precioAnterior = productoAModificar.verPrecio();
+        Categoria categoriaAnterior = productoAModificar.verCategoria();
+        Estado estadoAnterior = productoAModificar.verEstado();
+        
+        //aplica los cambios al objeto
         productoAModificar.asignarDescripcion(descripcion);
         productoAModificar.asignarPrecio(precio);
         productoAModificar.asignarCategoria(categoria);
         productoAModificar.asignarEstado(estado);
 
-        guardarProductosEnArchivo();
+        //si no es posible guardarlo,se regresa a los valores originales y muestra el respectivo mensaje de error
+        String estadoEscritura = guardarProductosEnArchivo();
+        if (!ESCRITURA_OK.equals(estadoEscritura)) {
+            productoAModificar.asignarDescripcion(descripcionAnterior);
+            productoAModificar.asignarPrecio(precioAnterior);
+            productoAModificar.asignarCategoria(categoriaAnterior);
+            productoAModificar.asignarEstado(estadoAnterior);
+            
+            return estadoEscritura;
+        }
+        
         return EXITO;
     }
 
@@ -233,9 +258,16 @@ public class GestorProductos implements IGestorProductos {
                 if (linea.trim().isEmpty()) {
                     continue;
                 }
-
+                
+                //
+                try {
                 String[] datos = linea.split(SEPARADOR);
-
+                
+                //verifica que haya 5 caqmpos despues de usar el separador
+                if (datos.length != 5) {
+                    continue;
+                }
+                
                 int codigo = Integer.parseInt(datos[0].trim());
                 String descripcion = datos[1].trim();
                 Categoria categoria = Categoria.valueOf(datos[2].trim());
@@ -244,6 +276,9 @@ public class GestorProductos implements IGestorProductos {
 
                 Producto p = new Producto(codigo, descripcion, categoria, estado, precio);
                 productos.add(p);
+                } catch (IllegalArgumentException | IndexOutOfBoundsException e){
+                    // saltea la linea pero no frena la carga del resto
+                }
             }
         } catch (IOException e) {
 
@@ -255,7 +290,7 @@ public class GestorProductos implements IGestorProductos {
      * Guarda todos los productos de la lista en el archivo. Sobrescribe el
      * contenido existente cada vez que se llama al metodo.
      */
-    private void guardarProductosEnArchivo() {
+    private String guardarProductosEnArchivo() {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(ARCHIVO_PRODUCTOS))) {
             for (Producto p : productos) {
                 String cadenaProducto = p.verCodigo()
@@ -266,9 +301,9 @@ public class GestorProductos implements IGestorProductos {
                 bw.write(cadenaProducto);
                 bw.newLine();
             }
-            System.out.println(ESCRITURA_OK);
+            return ESCRITURA_OK;
         } catch (IOException e) {
-            System.out.println(ESCRITURA_ERROR);
+            return ESCRITURA_ERROR;
         }
     }
 
@@ -305,8 +340,16 @@ public class GestorProductos implements IGestorProductos {
      * @return true si la descripcion pedida cumple con la validacion,false en
      * caso contrario
      */
-    private boolean desripcionInvalida(String descripcion) {
-        return descripcion == null || descripcion.isEmpty();
+    private boolean descripcionInvalida(String descripcion) {
+        if (descripcion == null || descripcion.trim().isEmpty()) {
+        return true;
+        }
+        
+        if (SEPARADOR != null && descripcion.contains(SEPARADOR)) {
+        return true;
+        }
+        
+        return false;
     }
 
     /**
