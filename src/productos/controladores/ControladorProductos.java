@@ -38,7 +38,10 @@ public class ControladorProductos implements IControladorProductos{
 
     @Override
     public void btnBuscarClic(ActionEvent evt) {
-        
+        List<Producto> resultadoBusqueda = 
+                gestor.buscarProductos(this.ventana.obtenerDescripcion());
+        ModeloTablaProductos modelo = new ModeloTablaProductos(resultadoBusqueda);
+        this.ventana.asignarModeloTablaProducto(modelo);
     }
 
     @Override

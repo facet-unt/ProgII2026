@@ -182,6 +182,10 @@ public class VentanaProductos extends JDialog {
     public void asignarModeloTablaProducto(ModeloTablaProductos modelo){
         tablaProductos.setModel(modelo);
     }
+    
+    public String obtenerDescripcion(){
+        return txtDescripcion.getText().trim().toLowerCase();
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBorrar;
