@@ -15,7 +15,7 @@ import usuarios.modelos.Usuario;
 import usuarios.vistas.VentanaAMUsuario;
 /**
  *
- * @author ramir
+ * @author ramayo
  */
 public class ControladorAMUsuario implements IControladorAMUsuario {
     private VentanaAMUsuario ventana;

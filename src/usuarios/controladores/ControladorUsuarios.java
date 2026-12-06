@@ -19,7 +19,7 @@ import usuarios.vistas.VentanaUsuarios;
 
 /**
  *
- * @author ramir
+ * @author ramayo
  */
 public class ControladorUsuarios implements IControladorUsuarios {
     private VentanaUsuarios ventana;
@@ -73,7 +73,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
                 JOptionPane.YES_NO_OPTION,
                 JOptionPane.QUESTION_MESSAGE,
                 null,
-                new Object[]{"Sí", "No"},
+                new Object[]{"Si", "No"},
                 "No");
         if (opcion == 0) {
             ModeloTablaUsuarios modelo = (ModeloTablaUsuarios) this.ventana.verTablaUsuarios().getModel();

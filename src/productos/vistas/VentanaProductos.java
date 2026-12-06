@@ -5,12 +5,16 @@
 package productos.vistas;
 
 import interfaces.IControladorProductos;
+import java.awt.event.KeyEvent;
 import java.util.List;
+import javax.swing.JTable;
+import javax.swing.ListSelectionModel;
+import productos.modelos.ModeloTablaProductos;
 import productos.modelos.Producto;
 
 /**
  *
- * @author ramir
+ * @author ramayo
  */
 public class VentanaProductos extends javax.swing.JDialog{
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaProductos.class.getName());
@@ -18,10 +22,12 @@ public class VentanaProductos extends javax.swing.JDialog{
     /**
      * Creates new form VentanaProductos
      */
-    public VentanaProductos(java.awt.Frame parent) {
+    public VentanaProductos(java.awt.Frame parent,IControladorProductos controlador) {
         super(parent, true);
+        this.controlador = controlador;
         this.setTitle(controlador.TITULO_VENTANA);
         initComponents();
+        configurarComponentes();
     }
 
     /**
@@ -36,11 +42,11 @@ public class VentanaProductos extends javax.swing.JDialog{
         txtBarraBusqueda = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
+        btnNuevo = new javax.swing.JButton();
+        btnModificar = new javax.swing.JButton();
+        btnBorrar = new javax.swing.JButton();
+        btnVolver = new javax.swing.JButton();
+        btnBuscar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -59,15 +65,15 @@ public class VentanaProductos extends javax.swing.JDialog{
         ));
         jScrollPane1.setViewportView(jTable1);
 
-        jButton1.setText("Nuevo");
+        btnNuevo.setText("Nuevo");
 
-        jButton2.setText("Modificar");
+        btnModificar.setText("Modificar");
 
-        jButton3.setText("Borrar");
+        btnBorrar.setText("Borrar");
 
-        jButton4.setText("Volver");
+        btnVolver.setText("Volver");
 
-        jButton5.setText("Buscar");
+        btnBuscar.setText("Buscar");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -77,7 +83,7 @@ public class VentanaProductos extends javax.swing.JDialog{
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap(418, Short.MAX_VALUE)
-                        .addComponent(jButton4))
+                        .addComponent(btnVolver))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(6, 6, 6)
                         .addComponent(jScrollPane1))
@@ -85,16 +91,16 @@ public class VentanaProductos extends javax.swing.JDialog{
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(18, 18, 18)
-                                .addComponent(jButton1)
+                                .addComponent(btnNuevo)
                                 .addGap(12, 12, 12)
-                                .addComponent(jButton2)
+                                .addComponent(btnModificar)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton3))
+                                .addComponent(btnBorrar))
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(115, 115, 115)
                                 .addComponent(txtBarraBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, 212, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(43, 43, 43)
-                                .addComponent(jButton5)))
+                                .addComponent(btnBuscar)))
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -104,34 +110,70 @@ public class VentanaProductos extends javax.swing.JDialog{
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtBarraBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton5))
+                    .addComponent(btnBuscar))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 235, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(26, 26, 26)
-                        .addComponent(jButton4))
+                        .addComponent(btnVolver))
                     .addGroup(layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButton2)
-                            .addComponent(jButton1)
-                            .addComponent(jButton3))))
+                            .addComponent(btnModificar)
+                            .addComponent(btnNuevo)
+                            .addComponent(btnBorrar))))
                 .addContainerGap(18, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void configurarComponentes() {
+        txtBarraBusqueda.setText("");
+        jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        btnNuevo.setMnemonic('N');
+        btnModificar.setMnemonic('M');
+        btnBorrar.setMnemonic('B');
+        btnVolver.setMnemonic('V');
+        btnBuscar.setMnemonic('u');
+
+        btnNuevo.addActionListener(evt -> controlador.btnNuevoClic(evt));
+        btnModificar.addActionListener(evt -> controlador.btnModificarClic(evt));
+        btnBorrar.addActionListener(evt -> controlador.btnBorrarClic(evt));
+        btnVolver.addActionListener(evt -> controlador.btnVolverClic(evt));
+        btnBuscar.addActionListener(evt -> controlador.btnBuscarClic(evt));
+
+        txtBarraBusqueda.addKeyListener(new java.awt.event.KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent evt) {
+                controlador.txtDescripcionPresionarEnter(evt);
+            }
+        });
+    }
+    
+    public String verTextoBusqueda() {
+        return txtBarraBusqueda.getText();
+    }
+    
+    public JTable verTablaProductos() {
+        return jTable1;
+    }
+    
     public void cargarTabla(List<Producto> lista) {
+        if (jTable1.getModel() instanceof ModeloTablaProductos) {
+            ((ModeloTablaProductos) jTable1.getModel()).actualizar(lista);
+        } else {
+            jTable1.setModel(new ModeloTablaProductos(lista));
+        }
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
+    private javax.swing.JButton btnBorrar;
+    private javax.swing.JButton btnBuscar;
+    private javax.swing.JButton btnModificar;
+    private javax.swing.JButton btnNuevo;
+    private javax.swing.JButton btnVolver;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
     private javax.swing.JTextField txtBarraBusqueda;

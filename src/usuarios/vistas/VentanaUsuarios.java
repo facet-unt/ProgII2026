@@ -4,21 +4,18 @@
  */
 package usuarios.vistas;
 
-import interfaces.IControladorAMUsuario;
 import interfaces.IControladorUsuarios;
 import java.awt.Frame;
-import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.util.List;
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
-import usuarios.controladores.ControladorAMUsuario;
 import usuarios.modelos.ModeloTablaUsuarios;
 import usuarios.modelos.Usuario;
 
 /**
  *
- * @author ramir
+ * @author ramayo
  */
 public class VentanaUsuarios extends javax.swing.JDialog{
     private IControladorUsuarios controlador;
