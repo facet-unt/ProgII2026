@@ -17,21 +17,6 @@ import usuarios.modelos.Usuario;
  * @author ramir
  */
 public class VentanaAMUsuario1 extends javax.swing.JDialog implements IControladorAMUsuario{
-
-    @Override
-    public void btnAceptarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
-    public void btnCancelarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
-    public void comboPerfilesSeleccion(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
     private IControladorAMUsuario controlador;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaAMUsuario1.class.getName());
 
@@ -226,7 +211,22 @@ public class VentanaAMUsuario1 extends javax.swing.JDialog implements IControlad
     public String verClaveRepetida() {
         return new String(passRepetirClave.getPassword());
     }
+    
+    @Override
+    public void btnAceptarClic(ActionEvent evt) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 
+    @Override
+    public void btnCancelarClic(ActionEvent evt) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public void comboPerfilesSeleccion(ActionEvent evt) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAceptar;
     private javax.swing.JButton btnCancelar;
