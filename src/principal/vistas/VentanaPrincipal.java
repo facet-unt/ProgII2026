@@ -5,18 +5,14 @@
 package principal.vistas;
 
 import interfaces.IControladorPrincipal;
-import static interfaces.IControladorPrincipal.MENSAJE_CONFIRMACION;
-import javax.swing.JOptionPane;
-import pedidos.vistas.VentanaPedidos;
-import productos.vistas.VentanaProductos;
-import usuarios.vistas.VentanaUsuarios;
+
 
 /**
  *
  * @author ramir
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
-    private  IControladorPrincipal ControladorPrincipal;
+    private  IControladorPrincipal controladorPrincipal;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
     /**
@@ -24,7 +20,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
      * @param ControladorPrincipal
      */
     public VentanaPrincipal(IControladorPrincipal ControladorPrincipal) {
-        this.ControladorPrincipal = ControladorPrincipal;
+        this.controladorPrincipal = ControladorPrincipal;
         this.setTitle(ControladorPrincipal.TITULO_VENTANA);
         initComponents();
     }
@@ -145,32 +141,19 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnUsuariosClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUsuariosClic
-        VentanaUsuarios ventanaUsuario = new VentanaUsuarios(this);
-        ventanaUsuario.setLocationRelativeTo(this);
-        ventanaUsuario.setVisible(true);
+        this.controladorPrincipal.btnUsuariosClic(evt);
     }//GEN-LAST:event_btnUsuariosClic
 
     private void btnProductosClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProductosClic
-        VentanaProductos ventanaProducto = new VentanaProductos(this);
-        ventanaProducto.setLocationRelativeTo(this);
-        ventanaProducto.setVisible(true);
+        this.controladorPrincipal.btnProductosClic(evt);
     }//GEN-LAST:event_btnProductosClic
 
     private void btnPedidosClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPedidosClic
-        VentanaPedidos ventanaPedido = new VentanaPedidos(this);
-        ventanaPedido.setLocationRelativeTo(this);
-        ventanaPedido.setVisible(true);
+        this.controladorPrincipal.btnPedidosClic(evt);
     }//GEN-LAST:event_btnPedidosClic
 
     private void btnSalir(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalir
-        int opcion = JOptionPane.showOptionDialog(null,
-        MENSAJE_CONFIRMACION,
-        "Salir", JOptionPane.YES_NO_OPTION,
-        JOptionPane.QUESTION_MESSAGE, null,
-        new Object[] {"Sí", "No"}, "No");
-        
-        if(opcion==0)
-            this.dispose();
+        this.controladorPrincipal.btnSalirClic(evt);
     }//GEN-LAST:event_btnSalir
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

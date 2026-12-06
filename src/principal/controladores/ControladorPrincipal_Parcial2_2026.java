@@ -14,40 +14,50 @@ import usuarios.controladores.ControladorUsuarios;
 
 public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal {
     private VentanaPrincipal ventana;
-    
-    public ControladorPrincipal_Parcial2_2026() { 
+
+    public ControladorPrincipal_Parcial2_2026() {
         this.ventana = new VentanaPrincipal(this);
         this.ventana.setLocationRelativeTo(null);
         this.ventana.setVisible(true);
-    } 
+    }
 
     @Override
     public void btnSalirClic(ActionEvent evt) {
-        //Completar
+        int opcion = JOptionPane.showOptionDialog(
+                this.ventana,
+                MENSAJE_CONFIRMACION,
+                TITULO_VENTANA,
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                new Object[]{"Sí", "No"},
+                "No");
+        if (opcion == 0) {
+            this.ventana.dispose();
+            System.exit(0);
+        }
     }
 
     @Override
     public void btnUsuariosClic(ActionEvent evt) {
-        new ControladorUsuarios(this.ventana);
+        IControladorUsuarios controlador = new ControladorUsuarios(this.ventana);
     }
 
     @Override
     public void btnProductosClic(ActionEvent evt) {
-        new ControladorProductos(this.ventana);
+        IControladorProductos controlador = new ControladorProductos(this.ventana);
     }
 
     @Override
     public void btnPedidosClic(ActionEvent evt) {
-        new ControladorPedidos(this.ventana);
+        IControladorPedidos controlador = new ControladorPedidos(this.ventana);
     }
-    
-    
-    
+
     public static void main(String[] args) {
-        establecerLookAndFeel("Nimbus"); 
+        establecerLookAndFeel("Nimbus");
         IControladorPrincipal controlador = new ControladorPrincipal_Parcial2_2026();
-    }  
-    
+    }
+
     /**
      * Asigna el look and feel especificado a la ventana
      * @param laf cadena con el nombre del look and feel
@@ -62,8 +72,7 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
         } catch (Exception e) {
             try {
                 UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-            } 
-            catch (Exception e2) {
+            } catch (Exception e2) {
             }
         }
     }

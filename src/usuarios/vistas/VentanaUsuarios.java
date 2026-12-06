@@ -5,23 +5,31 @@
 package usuarios.vistas;
 
 import interfaces.IControladorUsuarios;
-import java.awt.event.ActionEvent;
+import java.awt.Frame;
 import java.awt.event.KeyEvent;
+import java.util.List;
+import javax.swing.JTable;
+import javax.swing.ListSelectionModel;
+import usuarios.modelos.ModeloTablaUsuarios;
+import usuarios.modelos.Usuario;
 
 /**
  *
  * @author ramir
  */
-public class VentanaUsuarios extends javax.swing.JDialog implements IControladorUsuarios{
+public class VentanaUsuarios extends javax.swing.JDialog{
+    private IControladorUsuarios controlador;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaUsuarios.class.getName());
 
     /**
      * Creates new form VentanasUsuarios
      */
-    public VentanaUsuarios(java.awt.Frame parent) {
+    public VentanaUsuarios(Frame parent, IControladorUsuarios controlador) {
         super(parent, true);
-        this.setTitle(TITULO_VENTANA);
+        this.controlador = controlador;
+        this.setTitle(IControladorUsuarios.TITULO_VENTANA);
         initComponents();
+        configurarComponentes();
     }
 
     /**
@@ -124,34 +132,43 @@ public class VentanaUsuarios extends javax.swing.JDialog implements IControlador
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    @Override
-    public void btnBuscarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    private void configurarComponentes() {
+        jTextField1.setText("");
+        jTable2.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        jButton1.setMnemonic('N');
+        jButton2.setMnemonic('M');
+        jButton3.setMnemonic('B');
+        jButton4.setMnemonic('V');
+        jButton5.setMnemonic('u');
+
+        jButton1.addActionListener(evt -> controlador.btnNuevoClic(evt));
+        jButton2.addActionListener(evt -> controlador.btnModificarClic(evt));
+        jButton3.addActionListener(evt -> controlador.btnBorrarClic(evt));
+        jButton4.addActionListener(evt -> controlador.btnVolverClic(evt));
+        jButton5.addActionListener(evt -> controlador.btnBuscarClic(evt));
+
+        jTextField1.addKeyListener(new java.awt.event.KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent evt) {
+                controlador.txtApellidoPresionarEnter(evt);
+            }
+        });
     }
 
-    @Override
-    public void btnNuevoClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public String verTextoBusqueda() {
+        return jTextField1.getText();
     }
 
-    @Override
-    public void btnModificarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public JTable verTablaUsuarios() {
+        return jTable2;
     }
 
-    @Override
-    public void btnBorrarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
-    public void btnVolverClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
-    public void txtApellidoPresionarEnter(KeyEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public void cargarTabla(List<Usuario> lista) {
+        if (jTable2.getModel() instanceof ModeloTablaUsuarios) {
+            ((ModeloTablaUsuarios) jTable2.getModel()).actualizar(lista);
+        } else {
+            jTable2.setModel(new ModeloTablaUsuarios(lista));
+        }
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
