@@ -9,7 +9,10 @@ import interfaces.IGestorProductos;
 import java.awt.Frame;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import java.util.List;
 import productos.modelos.GestorProductos;
+import productos.modelos.Producto;
+import productos.vistas.ModeloTablaProductos;
 import productos.vistas.VentanaProductos;
 
 /**
@@ -18,15 +21,19 @@ import productos.vistas.VentanaProductos;
  */
 public class ControladorProductos implements IControladorProductos{
     private VentanaProductos ventana;
-    private IGestorProductos gestorProductos;
+    private IGestorProductos gestor;
+    private List<Producto> listaProductos;
     
     public ControladorProductos(Frame ventanaPadre) {
-        gestorProductos = GestorProductos.instanciar();
+        gestor = GestorProductos.instanciar();
         ventana = new VentanaProductos(ventanaPadre, true);
         ventana.asignarControlador(this);
+        listaProductos = gestor.menu();
+        ModeloTablaProductos modelo = new ModeloTablaProductos(listaProductos);
+        ventana.asignarModeloTablaProducto(modelo);
         this.ventana.setLocationRelativeTo(null);
-        this.ventana.setVisible(true);
         this.ventana.setResizable(false);
+        this.ventana.setVisible(true);
     }
 
     @Override

@@ -13,7 +13,7 @@ import productos.modelos.Producto;
  *
  * @author Usuario
  */
-public class ModeloTablaProductos extends AbstractTableModel{
+public class ModeloTablaProductos extends AbstractTableModel {
 
     private List<Producto> productos;
     private List<String> columnas = new ArrayList<>();
@@ -26,7 +26,7 @@ public class ModeloTablaProductos extends AbstractTableModel{
         columnas.add("Estado");
         columnas.add("Precio");
     }
-    
+
     @Override
     public int getRowCount() {
         return this.productos.size();
@@ -34,11 +34,30 @@ public class ModeloTablaProductos extends AbstractTableModel{
 
     @Override
     public int getColumnCount() {
+        return this.columnas.size();
     }
 
     @Override
-    public Object getValueAt(int rowIndex, int columnIndex) {
+    public Object getValueAt(int fila, int columna) {
+        Producto productoObtenido = productos.get(fila);
+        switch (columna) {
+            case 0: return productoObtenido.verCodigo();
+            case 1: return productoObtenido.verDescripcion();
+            case 2: return productoObtenido.verCategoria();
+            case 3: return productoObtenido.verEstado();
+            case 4: return productoObtenido.verPrecio();
+            default:
+                throw new IndexOutOfBoundsException("La columna " + columna + " no existe");
+        }
+    }
+
+    @Override
+    public String getColumnName(int columna) {
+        return columnas.get(columna);
     }
     
-    
+    public boolean isCellEditable(int fila, int columna){
+        return false;
+    }
+
 }

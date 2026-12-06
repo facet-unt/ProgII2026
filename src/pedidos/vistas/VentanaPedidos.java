@@ -6,6 +6,7 @@ package pedidos.vistas;
 
 import interfaces.IControladorPedidos;
 import java.awt.Frame;
+import productos.vistas.ModeloTablaProductos;
 
 /**
  *
@@ -125,6 +126,9 @@ public class VentanaPedidos extends javax.swing.JDialog {
         this.controlador.btnVolverClic(evt);
     }//GEN-LAST:event_btnVolverClic
 
+    public void asignarModeloTablaProducto(ModeloTablaProductos modelo){
+        
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;
