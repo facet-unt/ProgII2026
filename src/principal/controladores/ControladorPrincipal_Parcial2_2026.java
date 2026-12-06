@@ -34,7 +34,7 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
 
     @Override
     public void btnProductosClic(ActionEvent evt) {
-        new ControladorProductos(this.ventana);
+        new ControladorProducto(this.ventana);
     }
 
     @Override

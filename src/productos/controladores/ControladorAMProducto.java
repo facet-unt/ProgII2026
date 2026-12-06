@@ -5,11 +5,22 @@
 package productos.controladores;
 
 import interfaces.IControladorAMProducto;
+import java.awt.event.ActionEvent;
 
 /**
  *
  * @author Home
  */
 public class ControladorAMProducto implements IControladorAMProducto {
+
+    @Override
+    public void btnAceptarClic(ActionEvent evt) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public void btnCancelarClic(ActionEvent evt) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
     
 }

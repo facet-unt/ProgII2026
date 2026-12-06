@@ -7,12 +7,16 @@ package productos.controladores;
 import interfaces.IControladorProductos;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import principal.vistas.VentanaPrincipal;
 
 /**
  *
  * @author Home
  */
 public class ControladorProducto implements IControladorProductos {
+
+    public ControladorProducto(VentanaPrincipal ventana) {
+    }
 
     @Override
     public void btnBuscarClic(ActionEvent evt) {
