@@ -1,0 +1,1 @@
+correo@hotmail.com;Apellido1;Nombre1;CLIENTE;clave

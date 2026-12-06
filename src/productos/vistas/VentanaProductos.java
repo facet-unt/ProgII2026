@@ -86,6 +86,7 @@ public class VentanaProductos extends javax.swing.JDialog {
         btnBorrar.setText("Borrar");
 
         btnVolver.setText("Volver");
+        btnVolver.addActionListener(this::btnVolverActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -152,6 +153,10 @@ public class VentanaProductos extends javax.swing.JDialog {
     private void txtDescripcionKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDescripcionKeyPressed
         this.controlador.txtDescripcionPresionarEnter(evt);
     }//GEN-LAST:event_txtDescripcionKeyPressed
+
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+    this.controlador.btnVolverClic(evt);
+    }//GEN-LAST:event_btnVolverActionPerformed
 
     /**
      * @param args the command line arguments
