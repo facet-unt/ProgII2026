@@ -5,7 +5,10 @@
 package pedidos.controladores;
 
 import interfaces.IControladorPedidos;
+import interfaces.IGestorPedidos;
 import java.awt.event.ActionEvent;
+import pedidos.modelos.GestorPedidos;
+import pedidos.vistas.VentanaPedidos;
 import principal.vistas.VentanaPrincipal;
 
 /**
@@ -14,9 +17,17 @@ import principal.vistas.VentanaPrincipal;
  */
 public class ControladorPedidos implements IControladorPedidos {
 
+    private IGestorPedidos gestor;
+    private VentanaPedidos vista;
+    
     public ControladorPedidos(VentanaPrincipal ventana) {
+        this.gestor = GestorPedidos.instanciar();
+        this.vista = new VentanaPedidos(ventana, this);
     }
 
+    public void mostrar(){
+        vista.setVisible(true);
+    }
     @Override
     public void btnNuevoClic(ActionEvent evt) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody

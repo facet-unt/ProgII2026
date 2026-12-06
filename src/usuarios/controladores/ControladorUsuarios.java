@@ -5,9 +5,12 @@
 package usuarios.controladores;
 
 import interfaces.IControladorUsuarios;
+import interfaces.IGestorUsuarios;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import principal.vistas.VentanaPrincipal;
+import usuarios.modelos.GestorUsuarios;
+import usuarios.vistas.VentanaUsuarios;
 
 /**
  *
@@ -15,7 +18,16 @@ import principal.vistas.VentanaPrincipal;
  */
 public class ControladorUsuarios implements IControladorUsuarios {
 
+    private IGestorUsuarios gestor;
+    private VentanaUsuarios vista;
+    
     public ControladorUsuarios(VentanaPrincipal ventana) {
+        this.gestor = GestorUsuarios.instanciar();
+        this.vista = new VentanaUsuarios(ventana, this);
+    }
+
+    public void mostrar(){
+        vista.setVisible(true);
     }
 
     @Override

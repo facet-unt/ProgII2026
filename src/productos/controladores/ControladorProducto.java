@@ -5,9 +5,12 @@
 package productos.controladores;
 
 import interfaces.IControladorProductos;
+import interfaces.IGestorProductos;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import principal.vistas.VentanaPrincipal;
+import productos.modelos.GestorProductos;
+import productos.vistas.VentanaProducto;
 
 /**
  *
@@ -15,9 +18,18 @@ import principal.vistas.VentanaPrincipal;
  */
 public class ControladorProducto implements IControladorProductos {
 
+    private IGestorProductos gestor;
+    private VentanaProducto vista;
+    
     public ControladorProducto(VentanaPrincipal ventana) {
+        this.gestor = GestorProductos.instanciar();
+        this.vista = new VentanaProducto(ventana, this);
     }
 
+    public void mostrar(){
+        vista.setVisible(true);
+    }
+    
     @Override
     public void btnBuscarClic(ActionEvent evt) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
@@ -35,7 +47,7 @@ public class ControladorProducto implements IControladorProductos {
 
     @Override
     public void btnBorrarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        this.vista.dispose();
     }
 
     @Override

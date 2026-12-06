@@ -29,17 +29,20 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
 
     @Override
     public void btnUsuariosClic(ActionEvent evt) {
-        new ControladorUsuarios(this.ventana);
+        ControladorUsuarios controladorUsuarios = new ControladorUsuarios(this.ventana);
+        controladorUsuarios.mostrar();
     }
 
     @Override
     public void btnProductosClic(ActionEvent evt) {
-        new ControladorProducto(this.ventana);
+        ControladorProducto controladorProducto = new ControladorProducto(this.ventana);
+        controladorProducto.mostrar();
     }
 
     @Override
     public void btnPedidosClic(ActionEvent evt) {
-        new ControladorPedidos(this.ventana);
+        ControladorPedidos controladorPedidos = new ControladorPedidos(this.ventana);
+        controladorPedidos.mostrar();
     }
     
     
