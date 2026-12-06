@@ -21,7 +21,7 @@ public class ModeloComboClientes extends DefaultComboBoxModel{
     public ModeloComboClientes(){
         for(Usuario u : gu.verUsuarios()){
             if(u instanceof Cliente){
-                this.addElement(u);
+                this.addElement(u.verApellido() + ", " + u.verNombre());
             }
         }
     }

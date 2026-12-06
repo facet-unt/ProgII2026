@@ -8,6 +8,7 @@ import interfaces.IControladorPedidos;
 import java.awt.Frame;
 import javax.swing.JDialog;
 import javax.swing.table.AbstractTableModel;
+import pedidos.modelos.ModeloTablaPedidos;
 
 /**
  *
@@ -124,6 +125,11 @@ public class VentanaPedidos extends JDialog {
         this.tablaPedidos.setModel(modelo);
     }
 
+    public void refrescarTabla(){
+        ModeloTablaPedidos mtpd = (ModeloTablaPedidos)this.tablaPedidos.getModel();
+        mtpd.actualizarTabla();
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnModificar;

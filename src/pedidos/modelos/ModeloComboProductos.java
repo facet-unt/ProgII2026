@@ -4,10 +4,24 @@
  */
 package pedidos.modelos;
 
+import interfaces.IGestorProductos;
+import javax.swing.DefaultComboBoxModel;
+import productos.modelos.Estado;
+import productos.modelos.GestorProductos;
+import productos.modelos.Producto;
+
 /**
  *
  * @author tobias150
  */
-public class ModeloComboProductos {
+public class ModeloComboProductos extends DefaultComboBoxModel{
+    private IGestorProductos gp = GestorProductos.instanciar();
     
+    public ModeloComboProductos(){
+        for(Producto p : gp.menu()){
+            if(p.verEstado() == Estado.DISPONIBLE){
+                this.addElement(p.verDescripcion());
+            }
+        }
+    }
 }

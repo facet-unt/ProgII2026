@@ -5,8 +5,12 @@
 package pedidos.controladores;
 
 import interfaces.IControladorAMPedido;
+import interfaces.IControladorAMProductoDelPedido;
+import interfaces.IGestorPedidos;
 import java.awt.Dialog;
 import java.awt.event.ActionEvent;
+import pedidos.modelos.GestorPedidos;
+import pedidos.modelos.ModeloComboClientes;
 import pedidos.modelos.ModeloComboEstadoPedidos;
 import pedidos.vistas.VentanaAMPedidos;
 
@@ -16,11 +20,13 @@ import pedidos.vistas.VentanaAMPedidos;
  */
 public class ControladorAMPedido implements IControladorAMPedido{
     private VentanaAMPedidos ventana;
+    private IGestorPedidos gpd = GestorPedidos.instanciar();
     
     public ControladorAMPedido(Dialog ventanaPadre){
         this.ventana = new VentanaAMPedidos(ventanaPadre, this);
         this.ventana.setLocationRelativeTo(null);
         this.ventana.asignarModeloComboEstado(new ModeloComboEstadoPedidos());
+        this.ventana.asignarModeloComboClientes(new ModeloComboClientes());
         this.ventana.setTitle(TITULO_NUEVO);
         this.ventana.setVisible(true);
     }
@@ -28,7 +34,7 @@ public class ControladorAMPedido implements IControladorAMPedido{
     
     @Override
     public void btnAgregarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        IControladorAMProductoDelPedido campdp = new ControladorAMProductoDelPedido(this.ventana);
     }
 
     @Override
