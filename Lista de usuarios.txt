@@ -1,0 +1,2 @@
+yo@gmail.com;kkk;popo;EMPLEADO;123
+ya@gmail.com;ppp;catorce;CLIENTE;456

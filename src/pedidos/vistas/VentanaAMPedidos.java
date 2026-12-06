@@ -15,8 +15,8 @@ public class VentanaAMPedidos extends javax.swing.JDialog {
     /**
      * Creates new form VentanaAMPedidos
      */
-    public VentanaAMPedidos(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
+    public VentanaAMPedidos(java.awt.Frame parent) {
+        super(parent, true);
         initComponents();
     }
 

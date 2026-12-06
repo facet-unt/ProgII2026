@@ -20,8 +20,7 @@ import usuarios.modelos.Usuario;
  *
  * @author ramir
  */
-public class VentanaUsuarios extends javax.swing.JDialog implements IControladorUsuarios{
-
+public class VentanaUsuarios extends javax.swing.JDialog{
     private IControladorUsuarios controlador;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaUsuarios.class.getName());
 
@@ -172,36 +171,6 @@ public class VentanaUsuarios extends javax.swing.JDialog implements IControlador
         } else {
             jTable2.setModel(new ModeloTablaUsuarios(lista));
         }
-    }
-    
-    @Override
-    public void btnBuscarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
-    public void btnNuevoClic(ActionEvent evt) {
-        IControladorAMUsuario controlador = new ControladorAMUsuario(this,usuarioAModificar);
-    }
-
-    @Override
-    public void btnModificarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
-    public void btnBorrarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
-    public void btnVolverClic(ActionEvent evt) {
-        this.dispose();
-    }
-
-    @Override
-    public void txtApellidoPresionarEnter(KeyEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables

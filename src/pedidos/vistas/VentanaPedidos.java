@@ -11,15 +11,15 @@ import java.awt.event.ActionEvent;
  *
  * @author ramir
  */
-public class VentanaPedidos extends javax.swing.JDialog implements IControladorPedidos{
+public class VentanaPedidos extends javax.swing.JDialog{
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPedidos.class.getName());
-
+    private IControladorPedidos controlador;
     /**
      * Creates new form VentanaPedidos
      */
     public VentanaPedidos(java.awt.Frame parent) {
         super(parent, true);
-        this.setTitle(TITULO_VENTANA);
+        this.setTitle(controlador.TITULO_VENTANA);
         initComponents();
     }
 
@@ -99,25 +99,6 @@ public class VentanaPedidos extends javax.swing.JDialog implements IControladorP
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    @Override
-    public void btnNuevoClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
-    public void btnModificarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
-    public void btnCancelarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
-    public void btnVolverClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
