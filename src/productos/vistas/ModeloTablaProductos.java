@@ -56,6 +56,11 @@ public class ModeloTablaProductos extends AbstractTableModel {
         return columnas.get(columna);
     }
     
+    public void actualizarTabla(List<Producto> productos){
+        this.productos = productos;
+        fireTableDataChanged();
+    }
+    
     public boolean isCellEditable(int fila, int columna){
         return false;
     }

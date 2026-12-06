@@ -4,20 +4,34 @@
  */
 package productos.vistas;
 
+import interfaces.IControladorAMProducto;
+import static interfaces.IControladorAMProducto.TITULO_MODIFICAR;
+import static interfaces.IControladorAMProducto.TITULO_NUEVO;
+import java.awt.Dialog;
+import javax.swing.JDialog;
+import productos.modelos.Categoria;
+import productos.modelos.Estado;
+
 /**
  *
  * @author Usuario
  */
-public class VentanaAMProducto extends javax.swing.JDialog {
+public class VentanaAMProducto extends JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaAMProducto.class.getName());
-
+    private IControladorAMProducto controlador;
     /**
      * Creates new form VentanaAMProducto
      */
-    public VentanaAMProducto(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
+    public VentanaAMProducto(Dialog ventanaPadre, boolean esModal) {
+        super(ventanaPadre, esModal);
         initComponents();
+        cargarComboCategoria();
+        cargarComboEstado();
+    }
+    
+    public void asignarControlador(IControladorAMProducto controlador){
+        this.controlador = controlador;
     }
 
     /**
@@ -50,17 +64,17 @@ public class VentanaAMProducto extends javax.swing.JDialog {
 
         lblPrecio.setText("Precio:");
 
-        comboCategoria.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        comboCategoria.addActionListener(this::comboCategoriaActionPerformed);
 
         lblCategoria.setText("Categoría:");
-
-        comboEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         jLabel1.setText("Estado:");
 
         btnCancelar.setText("Cancelar");
+        btnCancelar.addActionListener(this::btnCancelarClic);
 
         btnAceptar.setText("Aceptar");
+        btnAceptar.addActionListener(this::btnAceptarClic);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -130,41 +144,54 @@ public class VentanaAMProducto extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    private void btnAceptarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAceptarClic
+        this.controlador.btnAceptarClic(evt);
+    }//GEN-LAST:event_btnAceptarClic
 
-        /* Create and display the dialog */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            @Override
-            public void run() {
-                VentanaAMProducto dialog = new VentanaAMProducto(new javax.swing.JFrame(), true);
-                dialog.addWindowListener(new java.awt.event.WindowAdapter() {
-                    @Override
-                    public void windowClosing(java.awt.event.WindowEvent e) {
-                        System.exit(0);
-                    }
-                });
-                dialog.setVisible(true);
-            }
-        });
+    private void btnCancelarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarClic
+        this.controlador.btnCancelarClic(evt);
+    }//GEN-LAST:event_btnCancelarClic
+
+    private void comboCategoriaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboCategoriaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_comboCategoriaActionPerformed
+
+    public void cargarComboCategoria(){
+        for (Categoria categoria : Categoria.values()) {
+            comboCategoria.addItem(categoria.toString());
+        }
+    }
+    
+    public void cargarComboEstado(){
+        for (Estado estado : Estado.values()) {
+            comboEstado.addItem(estado.toString());
+        }
+    }
+    
+    public String obtenerCodigo(){
+        return txtCodigo.getText().trim();
+    }
+    
+    public String obtenerDescripcion(){
+        return txtDescripcion.getText().trim();
+    }
+    
+    public String obtenerPrecio(){
+        return txtPrecio.getText().trim();
+    }
+    
+    public String obtenerCategoria(){
+        return (String)comboCategoria.getSelectedItem();
+    }
+    
+    public String obtenerEstado(){
+        return (String)comboEstado.getSelectedItem();
+    }
+    
+    public void asignarNombreVentana(boolean clicEnAgregar){
+        if (clicEnAgregar) {
+           setTitle(TITULO_NUEVO);
+        }else setTitle(TITULO_MODIFICAR);  
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

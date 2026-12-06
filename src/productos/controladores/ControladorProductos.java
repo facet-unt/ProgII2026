@@ -4,6 +4,7 @@
  */
 package productos.controladores;
 
+import interfaces.IControladorAMProducto;
 import interfaces.IControladorProductos;
 import interfaces.IGestorProductos;
 import java.awt.Frame;
@@ -23,13 +24,14 @@ public class ControladorProductos implements IControladorProductos{
     private VentanaProductos ventana;
     private IGestorProductos gestor;
     private List<Producto> listaProductos;
+    private ModeloTablaProductos modelo;
     
     public ControladorProductos(Frame ventanaPadre) {
         gestor = GestorProductos.instanciar();
         ventana = new VentanaProductos(ventanaPadre, true);
         ventana.asignarControlador(this);
         listaProductos = gestor.menu();
-        ModeloTablaProductos modelo = new ModeloTablaProductos(listaProductos);
+        modelo = new ModeloTablaProductos(listaProductos);
         ventana.asignarModeloTablaProducto(modelo);
         this.ventana.setLocationRelativeTo(null);
         this.ventana.setResizable(false);
@@ -40,18 +42,20 @@ public class ControladorProductos implements IControladorProductos{
     public void btnBuscarClic(ActionEvent evt) {
         List<Producto> resultadoBusqueda = 
                 gestor.buscarProductos(this.ventana.obtenerDescripcion());
-        ModeloTablaProductos modelo = new ModeloTablaProductos(resultadoBusqueda);
+        modelo = new ModeloTablaProductos(resultadoBusqueda);
         this.ventana.asignarModeloTablaProducto(modelo);
     }
 
     @Override
     public void btnNuevoClic(ActionEvent evt) {
-        
+        IControladorAMProducto controlador = new ControladorAMProducto(this.ventana,true);
+        List<Producto> listaProductos = gestor.menu();
+        modelo.actualizarTabla(listaProductos);
     }
 
     @Override
     public void btnModificarClic(ActionEvent evt) {
-        
+        IControladorAMProducto controlador = new ControladorAMProducto(this.ventana, false);
     }
 
     @Override
