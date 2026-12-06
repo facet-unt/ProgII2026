@@ -187,7 +187,7 @@ public class GestorUsuarios implements IGestorUsuarios {
         if (usuario == null || !listaUsuarios.contains(usuario)) {
             return USUARIO_INEXISTENTE;
         }
-        if (GestorPedidos.instanciar().hayPedidosConEsteCliente((Cliente) usuario)) {
+        if (usuario instanceof Cliente && GestorPedidos.instanciar().hayPedidosConEsteCliente((Cliente) usuario)) {
             return PEDIDO_CON_CLIENTE;
         }
         listaUsuarios.remove(usuario);

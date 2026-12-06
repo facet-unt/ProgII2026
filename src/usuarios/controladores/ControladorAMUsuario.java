@@ -100,7 +100,7 @@ public class ControladorAMUsuario implements IControladorAMUsuario {
             resultado = this.gestorUsuarios.modificarUsuario(this.usuarioAModificar, correo, apellido, nombre, clave, repetirClave);
         }
 
-        //para mostrar una advertencia 
+        //para mostrar una amensaje
         JOptionPane.showMessageDialog(this.ventana, resultado, this.ventana.getTitle(), JOptionPane.INFORMATION_MESSAGE);
 
         if (resultado.equals(IGestorUsuarios.EXITO)) {
