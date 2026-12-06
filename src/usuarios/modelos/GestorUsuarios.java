@@ -37,6 +37,7 @@ public class GestorUsuarios implements IGestorUsuarios{
     
     //Constructor privado de la clase
     private GestorUsuarios(){        
+        this.leerArchivo();
     }
     
     //Metodo para poder crear una unica instancia de la clase
@@ -82,7 +83,7 @@ public class GestorUsuarios implements IGestorUsuarios{
         Usuario u = null;
         switch(perfil){
             case CLIENTE:
-                u = new Cliente(correo, clave, apellido, nombre);
+                u = new Cliente(correo, clave, apellido, nombre);               
                 break;
             case EMPLEADO:
                 u = new Empleado(correo, clave, apellido, nombre);
@@ -95,8 +96,9 @@ public class GestorUsuarios implements IGestorUsuarios{
         if(!this.existeEsteUsuario(u)){
             usuarios.add(u);
             this.escribirUsuario(u);
+            return EXITO;
         }
-        return EXITO;
+        return USUARIOS_DUPLICADOS;
     }
 
     @Override
@@ -231,12 +233,15 @@ public class GestorUsuarios implements IGestorUsuarios{
                     case CLIENTE :
                         unUsuario = new Cliente(correo, clave, apellido, nombre);
                         usuarios.add(unUsuario);
+                        break;
                     case EMPLEADO :
                         unUsuario = new Empleado(correo, clave, apellido, nombre);
                         usuarios.add(unUsuario);
+                        break;
                     case ENCARGADO :
                         unUsuario = new Encargado(correo, clave, apellido, nombre); 
                         usuarios.add(unUsuario);
+                        break;
                     }                
                 }
             }
@@ -249,6 +254,26 @@ public class GestorUsuarios implements IGestorUsuarios{
 
     @Override
     public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        String validacionDatos;
+        
+        if(!this.existeEsteUsuario(usuario)){
+            return USUARIO_INEXISTENTE;
+        }
+        
+        validacionDatos = this.validarDatos(correo, apellido, nombre, usuario.verPerfil(), clave, claveRepetida);
+        
+        if(!validacionDatos.equals(VALIDACION_EXITO)){
+            return validacionDatos;
+        }
+        
+        Usuario usuarioModificado = usuario;
+        
+        usuarioModificado.asignarApellido(apellido);
+        usuarioModificado.asignarNombre(nombre);
+        usuarioModificado.asignarClave(clave);
+        
+        usuarios.set(usuarios.indexOf(usuario), usuarioModificado);
+        this.modificarArchivo();
+        return EXITO;
     }
 }

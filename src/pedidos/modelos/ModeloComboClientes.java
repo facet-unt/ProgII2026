@@ -5,18 +5,24 @@
 package pedidos.modelos;
 
 import interfaces.IGestorPedidos;
+import interfaces.IGestorUsuarios;
 import javax.swing.DefaultComboBoxModel;
+import usuarios.modelos.Cliente;
+import usuarios.modelos.GestorUsuarios;
+import usuarios.modelos.Usuario;
 
 /**
  *
  * @author tobias150
  */
 public class ModeloComboClientes extends DefaultComboBoxModel{
-    private IGestorPedidos gp = GestorPedidos.instanciar();
+    private IGestorUsuarios gu = GestorUsuarios.instanciar();
     
     public ModeloComboClientes(){
-        for(Pedido p : gp.verPedidos()){
-            this.addElement(p.verCliente());
+        for(Usuario u : gu.verUsuarios()){
+            if(u instanceof Cliente){
+                this.addElement(u);
+            }
         }
     }
 }

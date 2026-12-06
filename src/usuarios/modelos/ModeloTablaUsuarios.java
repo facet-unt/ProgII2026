@@ -15,7 +15,7 @@ import javax.swing.table.AbstractTableModel;
 public class ModeloTablaUsuarios extends AbstractTableModel{
     private GestorUsuarios gu = GestorUsuarios.instanciar();
     private List<Usuario> usuarios = new ArrayList<>();
-    private String[] columnasTablas = {"Correo", "Apellido", "Nombre"};
+    private String[] columnasTablas = {"Correo", "Apellido", "Nombre", "Perfil"};
     
     public ModeloTablaUsuarios(){
         this.actualizarTabla();

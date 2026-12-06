@@ -9,6 +9,8 @@ import interfaces.IControladorUsuarios;
 import interfaces.IGestorUsuarios;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.JOptionPane;
 import principal.vistas.VentanaPrincipal;
 import usuarios.modelos.GestorUsuarios;
@@ -34,7 +36,17 @@ public class ControladorUsuarios implements IControladorUsuarios{
 
     @Override
     public void btnBuscarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        String apellido = this.ventana.obtenerApellido();
+        
+        List<Usuario> usuariosBuscados = new ArrayList<>();
+        
+        if(apellido.isBlank() || apellido.isEmpty()){
+            this.ventana.refrescarTablaUsuarios();
+        }
+        else{
+            usuariosBuscados = gu.buscarUsuarios(apellido);
+            this.ventana.refrescarTablaPorApellido(usuariosBuscados);
+        }
     }
 
     @Override

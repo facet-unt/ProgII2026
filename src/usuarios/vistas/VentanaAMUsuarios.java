@@ -9,6 +9,7 @@ import java.awt.Dialog;
 import java.awt.Frame;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.util.Arrays;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
 import javax.swing.JPasswordField;
@@ -40,11 +41,11 @@ public class VentanaAMUsuarios extends javax.swing.JDialog {
 
     // Getters para pasar los campos de texto a ControladorAMUsuario
     public String verClave() {
-        return this.passClave.getPassword().toString().trim();
+        return new String(this.passClave.getPassword()).trim();
     }
 
     public String verClaveRepetida() {
-        return this.passClaveRepetida.getPassword().toString().trim();
+        return new String(this.passClaveRepetida.getPassword()).trim();
     }
 
     public String verApellido() {
@@ -69,7 +70,9 @@ public class VentanaAMUsuarios extends javax.swing.JDialog {
         this.txtApellido.setText(u.verApellido());
         this.txtNombre.setText(u.verNombre());
         this.txtCorreo.setEditable(false);
-        this.comboPerfiles.setEditable(false);
+        this.comboPerfiles.setEnabled(false);
+        this.passClave.setText(u.verClave());
+        this.passClaveRepetida.setText(u.verClave());
     }
 
     /**
