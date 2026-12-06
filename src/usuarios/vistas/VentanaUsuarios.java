@@ -6,8 +6,11 @@ package usuarios.vistas;
 
 import interfaces.IControladorUsuarios;
 import java.awt.Frame;
+import java.util.List;
 import javax.swing.JDialog;
 import javax.swing.table.AbstractTableModel;
+import usuarios.modelos.ModeloTablaUsuarios;
+import usuarios.modelos.Usuario;
 
 /**
  *
@@ -148,6 +151,31 @@ public class VentanaUsuarios extends JDialog {
 
     public void asignarModeloTablaUsuarios(AbstractTableModel modelo){
         this.tablaUsuarios.setModel(modelo);
+    }
+    
+    public Usuario obtenerUsuarioSeleccionado(){
+        int fila = this.tablaUsuarios.getSelectedRow();
+        
+        if(fila == -1){
+            return null;
+        }
+
+        ModeloTablaUsuarios mtu = (ModeloTablaUsuarios)this.tablaUsuarios.getModel();
+        return mtu.obtenerUsuarioSeleccionado(fila);     
+    }
+    
+    public String obtenerApellido(){
+        return this.txtApellido.getText().trim();
+    }
+    
+    public void refrescarTablaUsuarios(){
+        ModeloTablaUsuarios mtu = (ModeloTablaUsuarios)this.tablaUsuarios.getModel();
+        mtu.actualizarTabla();
+    }
+    
+    public void refrescarTablaPorApellido(List<Usuario> lista){
+        ModeloTablaUsuarios mtu = (ModeloTablaUsuarios)this.tablaUsuarios.getModel();
+        mtu.actualizarTabla(lista);
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -15,6 +15,7 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import usuarios.modelos.ModeloComboPerfiles;
 import usuarios.modelos.Perfil;
+import usuarios.modelos.Usuario;
 
 /**
  *
@@ -32,19 +33,9 @@ public class VentanaAMUsuarios extends javax.swing.JDialog {
         this.controlador = controlador;
     }
 
-    // Metodo para hacer el correo ineditable en caso de modigicar
-    public void correoEditable(boolean editar) {
-        this.txtCorreo.setEnabled(editar);
-    }
-
     // Metodo para implementar el ModeloComboPerfil
     public void asignarModeloComboPerfil(DefaultComboBoxModel modelo) {
         this.comboPerfiles.setModel(modelo);
-    }
-
-    // Metodo para mostrar el perfil de un usuario al modificar
-    public void mostrarPerfilAModificar(Perfil perfil) {
-        this.comboPerfiles.setSelectedItem(perfil);
     }
 
     // Getters para pasar los campos de texto a ControladorAMUsuario
@@ -70,6 +61,15 @@ public class VentanaAMUsuarios extends javax.swing.JDialog {
 
     public Perfil verPerfil() {
         return (Perfil)this.comboPerfiles.getSelectedItem();
+    }
+    
+    public void cargarDatosUsuario(Usuario u){
+        this.comboPerfiles.setSelectedItem(u.verPerfil());
+        this.txtCorreo.setText(u.verCorreo());
+        this.txtApellido.setText(u.verApellido());
+        this.txtNombre.setText(u.verNombre());
+        this.txtCorreo.setEditable(false);
+        this.comboPerfiles.setEditable(false);
     }
 
     /**
@@ -133,14 +133,14 @@ public class VentanaAMUsuarios extends javax.swing.JDialog {
         btnGuardar.setText("Guardar");
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnGuardarActionPerformed(evt);
+                btnGuardarClic(evt);
             }
         });
 
         btnCancelar.setText("Cancelar");
         btnCancelar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCancelarActionPerformed(evt);
+                btnCancelarClic(evt);
             }
         });
 
@@ -229,13 +229,13 @@ public class VentanaAMUsuarios extends javax.swing.JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtNombreActionPerformed
 
-    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+    private void btnGuardarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarClic
         this.controlador.btnAceptarClic(evt);
-    }//GEN-LAST:event_btnGuardarActionPerformed
+    }//GEN-LAST:event_btnGuardarClic
 
-    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+    private void btnCancelarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarClic
         this.controlador.btnCancelarClic(evt);
-    }//GEN-LAST:event_btnCancelarActionPerformed
+    }//GEN-LAST:event_btnCancelarClic
 
     private void passClaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_passClaveActionPerformed
         // TODO add your handling code here:

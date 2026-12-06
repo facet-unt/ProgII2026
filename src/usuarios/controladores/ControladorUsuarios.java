@@ -4,11 +4,16 @@
  */
 package usuarios.controladores;
 
+import interfaces.IControladorAMUsuario;
 import interfaces.IControladorUsuarios;
+import interfaces.IGestorUsuarios;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import javax.swing.JOptionPane;
 import principal.vistas.VentanaPrincipal;
+import usuarios.modelos.GestorUsuarios;
 import usuarios.modelos.ModeloTablaUsuarios;
+import usuarios.modelos.Usuario;
 import usuarios.vistas.VentanaUsuarios;
 
 /**
@@ -17,6 +22,7 @@ import usuarios.vistas.VentanaUsuarios;
  */
 public class ControladorUsuarios implements IControladorUsuarios{
     private VentanaUsuarios ventana;
+    private IGestorUsuarios gu = GestorUsuarios.instanciar();
         
     public ControladorUsuarios(VentanaPrincipal ventanaPadre){
         this.ventana = new VentanaUsuarios(ventanaPadre, this);
@@ -33,13 +39,22 @@ public class ControladorUsuarios implements IControladorUsuarios{
 
     @Override
     public void btnNuevoClic(ActionEvent evt) {
-        new ControladorAMUsuarios(this.ventana);
+        IControladorAMUsuario cams = new ControladorAMUsuarios(this.ventana);
+        this.ventana.refrescarTablaUsuarios();
     }
     
 
     @Override
     public void btnModificarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        Usuario unUsuario = this.ventana.obtenerUsuarioSeleccionado();
+        
+        if(unUsuario == null){
+            JOptionPane.showMessageDialog(ventana, "Debe seleccionar un Usuario de la lista.");
+            return;
+        }
+        
+        IControladorAMUsuario cmu = new ControladorAMUsuarios(this.ventana, unUsuario);
+        this.ventana.refrescarTablaUsuarios();
     }
 
     @Override

@@ -23,6 +23,17 @@ public class GestorUsuarios implements IGestorUsuarios{
     //Atributos de la clase
     private ArrayList<Usuario> usuarios = new ArrayList<>();
     private static GestorUsuarios gestor;
+    private static final String SEPARADOR = "-";
+    private static final String NOMBRE_ARCHIVO = "Usuarios.txt";
+    private static final String ESCRITURA_OK = "Se pudo guardar el usuario";
+    private static final String USUARIO_BORRADO = "Usuario borrado exitosamente";
+    private static final String ERROR_BORRADO = "No se puede borrar el usuario, porque tiene Pedidos";
+    private static final String ESCRITURA_ERROR = "No se pudo escribir el usuario";
+    private static final String LECTURA_OK = "Se pudo leer el archivo de Usuarios";
+    private static final String LECTURA_ERROR = "No se pudo leer el archivo de Usuarios";
+    private static final String CREACION_OK = "Se ha creado el archivo de Usuarios";
+    private static final String CREACION_ERROR = "No se pudo crear el archivo de Usuarios";
+    
     
     //Constructor privado de la clase
     private GestorUsuarios(){        
@@ -235,4 +246,9 @@ public class GestorUsuarios implements IGestorUsuarios{
         
             return LECTURA_OK;
         }
+
+    @Override
+    public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }

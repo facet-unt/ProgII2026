@@ -35,21 +35,27 @@ public class ModeloTablaUsuarios extends AbstractTableModel{
     public Object getValueAt(int i, int j) {
         Usuario u = this.usuarios.get(i);
         
-        switch(i) {
+        switch(j) {
             case 0 :
                 return u.verCorreo();
             case 1 :
                 return u.verApellido();
             case 2 :
                 return u.verNombre();
+            case 3 :
+                return u.verPerfil();
             default :
-                return null;
-                
+                return null;               
         }
     }
     
     public void actualizarTabla(){
         this.usuarios = gu.verUsuarios();
+        fireTableDataChanged();
+    }
+    
+    public void actualizarTabla(List<Usuario> lista){
+        this.usuarios = lista;
         fireTableDataChanged();
     }
 
@@ -58,5 +64,7 @@ public class ModeloTablaUsuarios extends AbstractTableModel{
         return columnasTablas[column]; 
     }
     
-    
+    public Usuario obtenerUsuarioSeleccionado(int fila){
+        return this.usuarios.get(fila);
+    }
 }
