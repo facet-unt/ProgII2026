@@ -24,7 +24,7 @@ import usuarios.modelos.Cliente;
  */
 public class GestorPedidos implements IGestorPedidos {
 
-    List<Pedido> pedidos = new ArrayList<>();
+    private List<Pedido> pedidos = new ArrayList<>();
 
     private static GestorPedidos gestor;
     private int numeroSgte = 1;

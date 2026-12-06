@@ -31,7 +31,7 @@ import pedidos.modelos.GestorPedidos;
  */
 public class GestorProductos implements IGestorProductos {
 
-    List<Producto> productos = new ArrayList<>();
+    private List<Producto> productos = new ArrayList<>();
 
     private static GestorProductos gestor;
 

@@ -26,7 +26,7 @@ public class GestorUsuarios implements IGestorUsuarios {
     /**
      * Lista para guardar los usuarios que se ingresen
      */
-    List<Usuario> listaUsuarios = new ArrayList<>();
+    private List<Usuario> listaUsuarios = new ArrayList<>();
     private static GestorUsuarios instancia;
 
     private static final String ARCHIVO_USUARIOS = "usuarios.txt";
