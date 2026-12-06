@@ -211,8 +211,21 @@ public class GestorProductos implements IGestorProductos {
         if (GestorPedidos.instanciar().hayPedidosConEsteProducto(producto)) {
             return ERROR_ELIMINAR;
         }
+        
+        //guarda el indice de la lista por si falla al guardar
+        int indice = productos.indexOf(producto);
+        if (indice == -1) {
+            return PRODUCTO_INEXISTENTE;
+        }
+        
         productos.remove(producto);
-        guardarProductosEnArchivo();
+        
+        String estadoEscritura = guardarProductosEnArchivo();
+        if (!ESCRITURA_OK.equals(estadoEscritura)) {
+            productos.add(indice, producto);
+            return estadoEscritura;
+        }
+        
         return EXITO;
     }
 
