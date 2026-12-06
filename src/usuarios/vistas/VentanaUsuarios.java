@@ -4,12 +4,15 @@
  */
 package usuarios.vistas;
 
+import interfaces.IControladorAMUsuario;
 import interfaces.IControladorUsuarios;
 import java.awt.Frame;
+import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.util.List;
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
+import usuarios.controladores.ControladorAMUsuario;
 import usuarios.modelos.ModeloTablaUsuarios;
 import usuarios.modelos.Usuario;
 
@@ -17,7 +20,8 @@ import usuarios.modelos.Usuario;
  *
  * @author ramir
  */
-public class VentanaUsuarios extends javax.swing.JDialog{
+public class VentanaUsuarios extends javax.swing.JDialog implements IControladorUsuarios{
+
     private IControladorUsuarios controlador;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaUsuarios.class.getName());
 
@@ -41,20 +45,20 @@ public class VentanaUsuarios extends javax.swing.JDialog{
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jTextField1 = new javax.swing.JTextField();
+        txtBarraBusqueda = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable2 = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
+        btnNuevo = new javax.swing.JButton();
+        btnModificar = new javax.swing.JButton();
+        btnBorrar = new javax.swing.JButton();
+        btnVolver = new javax.swing.JButton();
+        btnBuscar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Usuarios");
         setModalityType(java.awt.Dialog.ModalityType.APPLICATION_MODAL);
 
-        jTextField1.setText("Barra de busqueda");
+        txtBarraBusqueda.setText("Barra de busqueda");
 
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -69,15 +73,15 @@ public class VentanaUsuarios extends javax.swing.JDialog{
         ));
         jScrollPane1.setViewportView(jTable2);
 
-        jButton1.setText("Nuevo");
+        btnNuevo.setText("Nuevo");
 
-        jButton2.setText("Modificar");
+        btnModificar.setText("Modificar");
 
-        jButton3.setText("Borrar");
+        btnBorrar.setText("Borrar");
 
-        jButton4.setText("Volver");
+        btnVolver.setText("Volver");
 
-        jButton5.setText("Buscar");
+        btnBuscar.setText("Buscar");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -87,7 +91,7 @@ public class VentanaUsuarios extends javax.swing.JDialog{
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton4))
+                        .addComponent(btnVolver))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(6, 6, 6)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
@@ -95,16 +99,16 @@ public class VentanaUsuarios extends javax.swing.JDialog{
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(12, 12, 12)
-                                .addComponent(jButton1)
+                                .addComponent(btnNuevo)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton2)
+                                .addComponent(btnModificar)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton3))
+                                .addComponent(btnBorrar))
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(115, 115, 115)
-                                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 212, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtBarraBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, 212, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(43, 43, 43)
-                                .addComponent(jButton5)))
+                                .addComponent(btnBuscar)))
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -113,19 +117,18 @@ public class VentanaUsuarios extends javax.swing.JDialog{
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton5))
+                    .addComponent(txtBarraBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnBuscar))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 235, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jButton1)
-                        .addComponent(jButton2)
-                        .addComponent(jButton3))
+                        .addComponent(btnNuevo)
+                        .addComponent(btnModificar)
+                        .addComponent(btnBorrar))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(26, 26, 26)
-                        .addComponent(jButton4)))
+                        .addComponent(btnVolver)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -133,21 +136,21 @@ public class VentanaUsuarios extends javax.swing.JDialog{
     }// </editor-fold>//GEN-END:initComponents
 
     private void configurarComponentes() {
-        jTextField1.setText("");
+        txtBarraBusqueda.setText("");
         jTable2.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        jButton1.setMnemonic('N');
-        jButton2.setMnemonic('M');
-        jButton3.setMnemonic('B');
-        jButton4.setMnemonic('V');
-        jButton5.setMnemonic('u');
+        btnNuevo.setMnemonic('N');
+        btnModificar.setMnemonic('M');
+        btnBorrar.setMnemonic('B');
+        btnVolver.setMnemonic('V');
+        btnBuscar.setMnemonic('u');
 
-        jButton1.addActionListener(evt -> controlador.btnNuevoClic(evt));
-        jButton2.addActionListener(evt -> controlador.btnModificarClic(evt));
-        jButton3.addActionListener(evt -> controlador.btnBorrarClic(evt));
-        jButton4.addActionListener(evt -> controlador.btnVolverClic(evt));
-        jButton5.addActionListener(evt -> controlador.btnBuscarClic(evt));
+        btnNuevo.addActionListener(evt -> controlador.btnNuevoClic(evt));
+        btnModificar.addActionListener(evt -> controlador.btnModificarClic(evt));
+        btnBorrar.addActionListener(evt -> controlador.btnBorrarClic(evt));
+        btnVolver.addActionListener(evt -> controlador.btnVolverClic(evt));
+        btnBuscar.addActionListener(evt -> controlador.btnBuscarClic(evt));
 
-        jTextField1.addKeyListener(new java.awt.event.KeyAdapter() {
+        txtBarraBusqueda.addKeyListener(new java.awt.event.KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent evt) {
                 controlador.txtApellidoPresionarEnter(evt);
@@ -156,7 +159,7 @@ public class VentanaUsuarios extends javax.swing.JDialog{
     }
 
     public String verTextoBusqueda() {
-        return jTextField1.getText();
+        return txtBarraBusqueda.getText();
     }
 
     public JTable verTablaUsuarios() {
@@ -171,14 +174,44 @@ public class VentanaUsuarios extends javax.swing.JDialog{
         }
     }
     
+    @Override
+    public void btnBuscarClic(ActionEvent evt) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public void btnNuevoClic(ActionEvent evt) {
+        IControladorAMUsuario controlador = new ControladorAMUsuario(this,usuarioAModificar);
+    }
+
+    @Override
+    public void btnModificarClic(ActionEvent evt) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public void btnBorrarClic(ActionEvent evt) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public void btnVolverClic(ActionEvent evt) {
+        this.dispose();
+    }
+
+    @Override
+    public void txtApellidoPresionarEnter(KeyEvent evt) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
+    private javax.swing.JButton btnBorrar;
+    private javax.swing.JButton btnBuscar;
+    private javax.swing.JButton btnModificar;
+    private javax.swing.JButton btnNuevo;
+    private javax.swing.JButton btnVolver;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable2;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTextField txtBarraBusqueda;
     // End of variables declaration//GEN-END:variables
 }
