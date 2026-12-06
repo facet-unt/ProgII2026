@@ -31,7 +31,7 @@ public class GestorUsuarios implements IGestorUsuarios {
 
     private static final String ARCHIVO_USUARIOS = "usuarios.txt";
     private static final String SEPARADOR = ";";
-    //public static final String ERROR_ELIMINAR = "El usuario no se pudo eliminar correctamente";
+    private static final String ERROR_GUARDAR = "Error al guardar los usuarios";
     
     private GestorUsuarios() {
         this.listaUsuarios = new ArrayList<>();
@@ -60,16 +60,16 @@ public class GestorUsuarios implements IGestorUsuarios {
      */
     @Override
     public String crearUsuario(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida) {
-        if (correo == null || !correo.contains("@")) {
+        if (correo == null || !correo.contains("@")|| contieneSeparador(correo)) {
             return ERROR_CORREO;
         }
 
         //trim() para que se recorte los espacios de los extremos,por si se ingresa solamente espacios
-        if (apellido == null || apellido.trim().isEmpty()) {
+        if (apellido == null || apellido.trim().isEmpty() || contieneSeparador(apellido)) {
             return ERROR_APELLIDO;
         }
 
-        if (nombre == null || nombre.trim().isEmpty()) {
+        if (nombre == null || nombre.trim().isEmpty() || contieneSeparador(nombre)) {
             return ERROR_NOMBRE;
         }
 
@@ -77,7 +77,7 @@ public class GestorUsuarios implements IGestorUsuarios {
             return ERROR_PERFIL;
         }
 
-        if (clave == null || clave.trim().isEmpty() || claveRepetida == null || !clave.equals(claveRepetida)) {
+        if (clave == null || clave.trim().isEmpty() || claveRepetida == null || !clave.equals(claveRepetida) || contieneSeparador(clave)) {
             return ERROR_CLAVES;
         }
 
@@ -93,6 +93,12 @@ public class GestorUsuarios implements IGestorUsuarios {
         }
 
         listaUsuarios.add(usuario);
+        
+        if (!guardarUsuariosEnArchivo()) {
+            listaUsuarios.remove(usuario);
+            return ERROR_GUARDAR;
+        }
+        
         guardarUsuariosEnArchivo();
         return EXITO;
 
@@ -114,20 +120,31 @@ public class GestorUsuarios implements IGestorUsuarios {
         if (usuario == null || !listaUsuarios.contains(usuario)) {
             return USUARIO_INEXISTENTE;
         }
-        if (apellido == null || apellido.isEmpty()) {
+        if (apellido == null || apellido.isEmpty() || contieneSeparador(apellido)) {
              return ERROR_APELLIDO;
         }
-        if (nombre == null || nombre.isEmpty()) {
+        if (nombre == null || nombre.isEmpty() || contieneSeparador(nombre)) {
             return ERROR_NOMBRE;
         }
-        if (clave == null || clave.isEmpty() || claveRepetida == null || !clave.equals(claveRepetida)) {
+        if (clave == null || clave.isEmpty() || claveRepetida == null || !clave.equals(claveRepetida) || contieneSeparador(clave)) {
             return ERROR_CLAVES;
         }
 
+        String apellidoAnterior = usuario.verApellido();
+        String nombreAnterior = usuario.verNombre();
+        String claveAnterior = usuario.verClave();
+        
         usuario.asignarApellido(apellido);
         usuario.asignarNombre(nombre);
         usuario.asignarClave(clave);
 
+        if (!guardarUsuariosEnArchivo()) {
+            usuario.asignarApellido(apellidoAnterior);
+            usuario.asignarNombre(nombreAnterior);
+            usuario.asignarClave(claveAnterior);
+            return ERROR_GUARDAR;
+        }
+        
         guardarUsuariosEnArchivo();
         return EXITO;
     }
@@ -190,8 +207,15 @@ public class GestorUsuarios implements IGestorUsuarios {
         if (usuario instanceof Cliente && GestorPedidos.instanciar().hayPedidosConEsteCliente((Cliente) usuario)) {
             return PEDIDO_CON_CLIENTE;
         }
-        listaUsuarios.remove(usuario);
-        guardarUsuariosEnArchivo();
+        
+        int indice = listaUsuarios.indexOf(usuario);
+        listaUsuarios.remove(indice);
+
+        if (!guardarUsuariosEnArchivo()) {
+            listaUsuarios.add(indice, usuario);
+            return ERROR_GUARDAR;
+        }
+        
         return EXITO;
     }
 
@@ -244,6 +268,15 @@ public class GestorUsuarios implements IGestorUsuarios {
         };
     }
     
+    /**
+     * metodo auxiliar para verificar si un texto contiene el separador
+     * @param texto
+     * @return true en caso de que si contenga el separador,false en caso contrario
+     */
+    private boolean contieneSeparador(String texto) {
+        return texto != null && texto.contains(SEPARADOR);
+    }
+    
     private void crearArchivoSiNoExiste() {
         File archivo = new File(ARCHIVO_USUARIOS);
         try {
@@ -264,25 +297,33 @@ public class GestorUsuarios implements IGestorUsuarios {
                     continue;
                 }
                 
+                try {
                 String[] datos = linea.split(SEPARADOR);
-                
+                    
+                if (datos.length != 5) continue;
+     
                 String correo = datos[0].trim();
                 String apellido = datos[1].trim();
                 String nombre = datos[2].trim();
                 Perfil perfil = Perfil.valueOf(datos[3].trim());
                 String clave = datos[4].trim();
 
+                if (correo.isEmpty() || apellido.isEmpty() || nombre.isEmpty() || clave.isEmpty()|| obtenerUsuario(correo) != null) continue;   
+                
                 Usuario u = instanciarPorPerfil(correo, apellido, nombre, perfil, clave);
-                if (u != null) {
-                    listaUsuarios.add(u);
+                if (u != null) listaUsuarios.add(u);
+                
+                }catch (IllegalArgumentException | IndexOutOfBoundsException e) {
+                 //saltea lineas no validas      
                 }
+                
             }
         } catch (IOException | IllegalArgumentException | ArrayIndexOutOfBoundsException e) {
             System.out.println("Error al leer los usuarios");
         }
     }
     
-    private void guardarUsuariosEnArchivo() {
+    private boolean guardarUsuariosEnArchivo() {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(ARCHIVO_USUARIOS))) {
             for (Usuario u : listaUsuarios) {
                 String perfil = switch (u) {
@@ -299,8 +340,10 @@ public class GestorUsuarios implements IGestorUsuarios {
                 bw.write(linea);
                 bw.newLine();
             }
+            return true;
         } catch (IOException e) {
-            System.out.println("Error al guardar los usuarios");
+            System.out.println(ERROR_GUARDAR);
+            return false;
         }
     }
 }
