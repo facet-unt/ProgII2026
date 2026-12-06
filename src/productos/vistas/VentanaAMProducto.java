@@ -172,26 +172,50 @@ public class VentanaAMProducto extends JDialog {
         return txtCodigo.getText().trim();
     }
     
+    public void asignarCodigo(String codigo){
+        txtCodigo.setText(codigo);
+    }
+    
     public String obtenerDescripcion(){
         return txtDescripcion.getText().trim();
+    }
+    
+    public void asignarDescripcion(String descripcion){
+        txtDescripcion.setText(descripcion);
     }
     
     public String obtenerPrecio(){
         return txtPrecio.getText().trim();
     }
     
+    public void asignarPrecio(String precio){
+        txtPrecio.setText(precio);
+    }
+    
     public String obtenerCategoria(){
         return (String)comboCategoria.getSelectedItem();
+    }
+    
+    public void asignarCategoria(Categoria categoria){
+        comboCategoria.setSelectedItem(categoria.toString());
     }
     
     public String obtenerEstado(){
         return (String)comboEstado.getSelectedItem();
     }
     
+    public void asignarEstado(Estado estado){
+        comboEstado.setSelectedItem(estado.toString());
+    }
+    
     public void asignarNombreVentana(boolean clicEnAgregar){
         if (clicEnAgregar) {
            setTitle(TITULO_NUEVO);
         }else setTitle(TITULO_MODIFICAR);  
+    }
+    
+    public void editarCodigo(boolean habilitar){
+        txtCodigo.setEnabled(habilitar);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

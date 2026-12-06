@@ -7,6 +7,7 @@ package productos.vistas;
 import interfaces.IControladorProductos;
 import java.awt.Frame;
 import javax.swing.JDialog;
+import productos.modelos.Producto;
 
 /**
  *
@@ -181,6 +182,12 @@ public class VentanaProductos extends JDialog {
 
     public void asignarModeloTablaProducto(ModeloTablaProductos modelo){
         tablaProductos.setModel(modelo);
+    }
+    
+    public Producto obtenerProductoSeleccionado(){
+        int filaSeleccionada = tablaProductos.getSelectedRow();
+        ModeloTablaProductos modelo = (ModeloTablaProductos)tablaProductos.getModel();
+        return modelo.obtenerProducto(filaSeleccionada);
     }
     
     public String obtenerDescripcion(){

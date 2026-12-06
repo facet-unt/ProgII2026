@@ -11,6 +11,7 @@ import java.awt.Frame;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.util.List;
+import javax.swing.JOptionPane;
 import productos.modelos.GestorProductos;
 import productos.modelos.Producto;
 import productos.vistas.ModeloTablaProductos;
@@ -20,12 +21,13 @@ import productos.vistas.VentanaProductos;
  *
  * @author estudiante
  */
-public class ControladorProductos implements IControladorProductos{
+public class ControladorProductos implements IControladorProductos {
+
     private VentanaProductos ventana;
     private IGestorProductos gestor;
     private List<Producto> listaProductos;
     private ModeloTablaProductos modelo;
-    
+
     public ControladorProductos(Frame ventanaPadre) {
         gestor = GestorProductos.instanciar();
         ventana = new VentanaProductos(ventanaPadre, true);
@@ -40,27 +42,50 @@ public class ControladorProductos implements IControladorProductos{
 
     @Override
     public void btnBuscarClic(ActionEvent evt) {
-        List<Producto> resultadoBusqueda = 
-                gestor.buscarProductos(this.ventana.obtenerDescripcion());
+        List<Producto> resultadoBusqueda
+                = gestor.buscarProductos(this.ventana.obtenerDescripcion());
         modelo = new ModeloTablaProductos(resultadoBusqueda);
         this.ventana.asignarModeloTablaProducto(modelo);
     }
 
     @Override
     public void btnNuevoClic(ActionEvent evt) {
-        IControladorAMProducto controlador = new ControladorAMProducto(this.ventana,true);
+        IControladorAMProducto controlador = new ControladorAMProducto(this.ventana, true);
         List<Producto> listaProductos = gestor.menu();
         modelo.actualizarTabla(listaProductos);
     }
 
     @Override
     public void btnModificarClic(ActionEvent evt) {
-        IControladorAMProducto controlador = new ControladorAMProducto(this.ventana, false);
+        Producto productoSeleccionado = this.ventana.obtenerProductoSeleccionado();
+        List<Producto> listaProductos = gestor.menu();
+        if (productoSeleccionado == null) {
+            System.out.println("Seleccione un producto para modificar");
+            return;
+        }
+        IControladorAMProducto controlador = new ControladorAMProducto(this.ventana, productoSeleccionado);
+        this.modelo.actualizarTabla(listaProductos);
     }
 
     @Override
     public void btnBorrarClic(ActionEvent evt) {
-        
+        Producto productoSeleccionado = this.ventana.obtenerProductoSeleccionado();
+        List<Producto> listaProductos = gestor.menu();
+        if (productoSeleccionado == null) {
+            System.out.println("Seleccione un producto para eliminar.");
+            return;
+        }
+        int opcAceptar = JOptionPane.showConfirmDialog(
+                this.ventana,
+                MENSAJE_CONFIRMACION,
+                TITULO_VENTANA,
+                JOptionPane.YES_NO_OPTION);
+
+        if (opcAceptar == JOptionPane.YES_OPTION) {
+            gestor.borrarProducto(productoSeleccionado);
+            this.modelo.actualizarTabla(listaProductos);
+        } 
+
     }
 
     @Override

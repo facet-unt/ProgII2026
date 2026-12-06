@@ -23,23 +23,41 @@ public class ControladorAMProducto implements IControladorAMProducto{
     private List<Producto> listaProductos;
     private VentanaAMProducto ventana;
     private IGestorProductos gestor;
+    private Producto productoAModificar;
     
-    public ControladorAMProducto(Dialog ventanaPadre, boolean clicEnAgregar) {
+    public ControladorAMProducto(Dialog ventanaPadre, Producto productoAModificar, boolean clicEnAgregar) {
         gestor = GestorProductos.instanciar();
+        this.productoAModificar = productoAModificar;
         ventana = new VentanaAMProducto(ventanaPadre, true);
         ventana.asignarControlador(this);
         ventana.asignarNombreVentana(clicEnAgregar);
+        if (productoAModificar != null) {
+            this.ventana.asignarCodigo(String.valueOf(productoAModificar.verCodigo()));
+            this.ventana.asignarDescripcion(productoAModificar.verDescripcion());
+            this.ventana.asignarPrecio(String.valueOf(productoAModificar.verPrecio()));
+            this.ventana.asignarCategoria(productoAModificar.verCategoria());
+            this.ventana.asignarEstado(productoAModificar.verEstado());
+            this.ventana.editarCodigo(false);
+        }
         this.ventana.setLocationRelativeTo(null);
         this.ventana.setResizable(false);
         this.ventana.setVisible(true);
+    }
+    
+    public ControladorAMProducto(Dialog ventanaPadre, boolean clicEnAgregar){
+        this(ventanaPadre, null, clicEnAgregar);
+    }
+    
+    public ControladorAMProducto(Dialog ventanaPadre, Producto productoAModificar){
+        this(ventanaPadre, productoAModificar, false);
     }
     
     @Override
     public void btnAceptarClic(ActionEvent evt) {
         Categoria categoria = null;
         Estado estado = null;
+        String resultado;
         
-       int codigo = Integer.parseInt(ventana.obtenerCodigo());
        String descripcion = ventana.obtenerDescripcion();
        float precio = Float.parseFloat(ventana.obtenerPrecio());
        
@@ -57,7 +75,12 @@ public class ControladorAMProducto implements IControladorAMProducto{
             }
         }
         
-        String resultado = gestor.crearProducto(codigo, descripcion, precio, categoria, estado);
+        if (productoAModificar  == null) {
+            int codigo = Integer.parseInt(this.ventana.obtenerCodigo());
+            resultado = gestor.crearProducto(codigo, descripcion, precio, categoria, estado);
+        }else {
+            resultado = gestor.modificarProducto(productoAModificar, descripcion, precio, categoria, estado);
+        }
         System.out.println(resultado);
         if (resultado.equals(IGestorProductos.EXITO)) {
             this.ventana.dispose();
