@@ -40,7 +40,7 @@ public class VentanaPedidos extends javax.swing.JDialog {
     private void initComponents() {
 
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tablaPedidos = new javax.swing.JTable();
         btnNuevo = new javax.swing.JButton();
         btnModificar = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
@@ -49,7 +49,7 @@ public class VentanaPedidos extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Pedidos");
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tablaPedidos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -60,8 +60,8 @@ public class VentanaPedidos extends javax.swing.JDialog {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jTable1.setName("tablaPedidos"); // NOI18N
-        jScrollPane1.setViewportView(jTable1);
+        tablaPedidos.setName("tablaPedidos"); // NOI18N
+        jScrollPane1.setViewportView(tablaPedidos);
 
         btnNuevo.setText("Nuevo");
         btnNuevo.addActionListener(this::btnNuevoClic);
@@ -126,8 +126,8 @@ public class VentanaPedidos extends javax.swing.JDialog {
         this.controlador.btnVolverClic(evt);
     }//GEN-LAST:event_btnVolverClic
 
-    public void asignarModeloTablaProducto(ModeloTablaProductos modelo){
-        
+    public void asignarModeloTablaPedidos(ModeloTablaPedidos modelo){
+     tablaPedidos.setModel(modelo);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -136,6 +136,6 @@ public class VentanaPedidos extends javax.swing.JDialog {
     private javax.swing.JButton btnNuevo;
     private javax.swing.JButton btnVolver;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tablaPedidos;
     // End of variables declaration//GEN-END:variables
 }

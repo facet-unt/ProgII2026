@@ -8,7 +8,10 @@ import interfaces.IControladorPedidos;
 import interfaces.IGestorPedidos;
 import java.awt.Frame;
 import java.awt.event.ActionEvent;
+import java.util.List;
 import pedidos.modelos.GestorPedidos;
+import pedidos.modelos.Pedido;
+import pedidos.vistas.ModeloTablaPedidos;
 import pedidos.vistas.VentanaPedidos;
 
 /**
@@ -18,11 +21,16 @@ import pedidos.vistas.VentanaPedidos;
 public class ControladorPedidos implements IControladorPedidos{
     private VentanaPedidos ventana;
     private IGestorPedidos gestor;
+    private List<Pedido> listaPedidos;
+    private ModeloTablaPedidos modelo;
 
     public ControladorPedidos(Frame ventanaPadre) {
-        IGestorPedidos gestor = GestorPedidos.instanciar();
+        gestor = GestorPedidos.instanciar();
         ventana = new VentanaPedidos(ventanaPadre, true);
         ventana.asignarControlador(this);
+        listaPedidos = gestor.verPedidos();
+        modelo = new ModeloTablaPedidos(listaPedidos);
+        this.ventana.asignarModeloTablaPedidos(modelo);
         this.ventana.setLocationRelativeTo(null);
         this.ventana.setVisible(true);
         this.ventana.setResizable(false);
@@ -38,6 +46,7 @@ public class ControladorPedidos implements IControladorPedidos{
 
     @Override
     public void btnCancelarClic(ActionEvent evt) {
+        
     }
 
     @Override
