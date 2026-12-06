@@ -43,6 +43,8 @@ public class ControladorPedidos implements IControladorPedidos {
         listaPedidos = gestor.verPedidos();
         modelo = new ModeloTablaPedidos(listaPedidos);
 
+        //Pedido de prueba
+        /*
         Cliente cliente = (Cliente) GestorUsuarios.instanciar()
                 .verUsuarios().stream()
                 .filter(u -> u instanceof Cliente)
@@ -57,7 +59,8 @@ public class ControladorPedidos implements IControladorPedidos {
         LocalDate fecha = LocalDate.now();
         LocalTime hora = LocalTime.now();
         gestor.crearPedido(fecha, hora, productosDelPedido, cliente);
-
+         */
+        this.ventana.setTitle(TITULO_VENTANA);
         this.ventana.asignarModeloTablaPedidos(modelo);
         this.ventana.setLocationRelativeTo(null);
         this.ventana.setVisible(true);
