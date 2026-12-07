@@ -119,9 +119,9 @@ public class GestorUsuarios implements IGestorUsuarios{
         }
         return null;
     }
-    
-     //Validador de datos
-            
+    //========================================================
+    //                Validador de datos
+    //========================================================        
     private String validarDatos(String correo,String apellido,String nombre,Perfil perfil,String clave,String claveRepetida){
         if(correo == null || !correo.contains("@")){
             return ERROR_CORREO;
@@ -140,9 +140,9 @@ public class GestorUsuarios implements IGestorUsuarios{
         }
         return VALIDACION_EXITO;
     }
-    
-    //Creador de usuarios
-    
+    //================================================
+    //              Creador de usuarios
+    //================================================
     @Override
     public String crearUsuario(String correo,String apellido,String nombre,Perfil perfil,String clave,String claveRepetida){
         String validacion = validarDatos(correo,apellido,nombre,perfil,clave,claveRepetida);
@@ -167,6 +167,9 @@ public class GestorUsuarios implements IGestorUsuarios{
         this.usuarios.add(nuevoUsuario);
         return EXITO;
     }
+    //======================================================================================
+    //              Metodo para modificar usuarios
+    //======================================================================================
     @Override
     public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida) {
         if (usuario == null || !this.usuarios.contains(usuario)) {
@@ -193,9 +196,9 @@ public class GestorUsuarios implements IGestorUsuarios{
         }
         return EXITO;
     }
-    
-    //Devolver todos los usuarios
-    
+    //==============================================
+    //      Devolver todos los usuarios
+    //==============================================
     @Override
     public List<Usuario> verUsuarios(){
         this.usuarios.sort(new CompararApellido().thenComparing(new CompararNombre()));
