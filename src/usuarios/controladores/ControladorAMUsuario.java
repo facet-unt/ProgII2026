@@ -8,6 +8,8 @@ import interfaces.IControladorAMUsuario;
 import interfaces.IGestorUsuarios;
 import java.awt.event.ActionEvent;
 import usuarios.modelos.GestorUsuarios;
+import usuarios.modelos.Perfil;
+import usuarios.modelos.Usuario;
 import usuarios.vistas.VentanaAMUsuario;
 import usuarios.vistas.VentanaUsuarios;
 
@@ -29,9 +31,25 @@ public class ControladorAMUsuario implements IControladorAMUsuario {
         vista.setVisible(true);
     }
     
+    public void mostrarMod(Usuario u){
+        vista.modificarUsuario(u);
+        vista.setVisible(true);
+    }
+    
     @Override
     public void btnAceptarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+       String correo = vista.obtenerCorreo();
+       String apellido = vista.obtenerApellido();
+       String nombre = vista.obtenerNombre();
+       String clave = vista.obtenerClave();
+       String claveRep = vista.obtenerClaveRep();
+       Perfil perfil = vista.obtenerPerfil();
+       String salida = gestor.crearUsuario(correo, apellido, nombre, perfil, clave, claveRep);
+       if (salida.equals(IGestorUsuarios.USUARIOS_DUPLICADOS)) {
+           salida = gestor.modificarUsuario(gestor.obtenerUsuario(correo), correo, apellido, nombre, clave, claveRep);
+       }
+       vista.mostrarMensaje(salida);
+       if (salida.equals(IGestorUsuarios.EXITO)) this.vista.dispose();
     }
 
     @Override

@@ -32,6 +32,7 @@ public class GestorUsuarios implements IGestorUsuarios{
     public static GestorUsuarios instanciar() {
         if (gestor == null) {
             gestor = new GestorUsuarios();
+            gestor.abrirArchivo();
         }
         return gestor;
     }
@@ -136,6 +137,31 @@ public class GestorUsuarios implements IGestorUsuarios{
     this.usuarios.remove(usuario);
     return USUARIO_BORRADO;
 }
+    
+    @Override
+    public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida) {
+        String validacionDatos;
+        
+        if(!this.existeEsteUsuario(usuario)){
+            return USUARIO_NO_EXISTE;
+        }
+        
+        validacionDatos = this.validarDatos(correo, apellido, nombre, usuario.verPerfil(), clave, claveRepetida);
+        
+        if(!validacionDatos.equals(VALIDACION_EXITO)){
+            return validacionDatos;
+        }
+        
+        Usuario usuarioModificado = usuario;
+        
+        usuarioModificado.asignarApellido(apellido);
+        usuarioModificado.asignarNombre(nombre);
+        usuarioModificado.asignarClave(clave);
+        
+        usuarios.set(usuarios.indexOf(usuario), usuarioModificado);
+        this.guardarArchivo();
+        return EXITO;
+    }
     
 @Override
 public void abrirArchivo(){

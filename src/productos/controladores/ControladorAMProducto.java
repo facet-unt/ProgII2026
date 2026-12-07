@@ -44,10 +44,12 @@ public class ControladorAMProducto implements IControladorAMProducto {
         float precio = Float.parseFloat(vista.obtenerPrecio());
         Categoria categoria = vista.obtenerCategoria();
         Estado estado = vista.obtenerEstado();
-        if (gestor.crearProducto(codigo, descripcion, precio, categoria, estado).equals(gestor.PRODUCTOS_DUPLICADOS)){
-            gestor.modificarProducto(gestor.obtenerProducto(codigo), codigo, descripcion, precio, categoria, estado);
+        String salida = gestor.crearProducto(codigo, descripcion, precio, categoria, estado);
+        if (salida.equals(IGestorProductos.PRODUCTOS_DUPLICADOS)){ // Primero se intenta crear, si no se puede, significa que el producto ya existe, entonces se lo modifica
+            salida = gestor.modificarProducto(gestor.obtenerProducto(codigo), codigo, descripcion, precio, categoria, estado);
         }
-        this.vista.dispose();
+        vista.mostrarMensaje(salida);
+        if (salida.equals(IGestorProductos.EXITO)) this.vista.dispose();
     }
 
     @Override

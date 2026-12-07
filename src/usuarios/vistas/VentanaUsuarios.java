@@ -5,8 +5,12 @@
 package usuarios.vistas;
 
 import interfaces.IControladorUsuarios;
+import java.util.List;
 import javax.swing.JDialog;
+import javax.swing.JOptionPane;
 import principal.vistas.VentanaPrincipal;
+import usuarios.modelos.ModeloTablaUsuarios;
+import usuarios.modelos.Usuario;
 
 /**
  *
@@ -23,7 +27,34 @@ public class VentanaUsuarios extends JDialog{
         this.setLocationRelativeTo(null);
         initComponents(); 
     }
-
+    
+    public void cargarTabla(List<Usuario> usuarios) {
+        ModeloTablaUsuarios modelo = (ModeloTablaUsuarios) tablaUsuarios.getModel();
+        modelo.setUsuarios(usuarios);
+    }
+    public boolean confirmar(String texto) {
+        String[] botones = {"Aceptar", "Cancelar"};
+        int opcion = JOptionPane.showOptionDialog(this, texto, "Confirmar",
+                JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE,
+                null, botones, botones[1]);
+        return opcion == 0;
+    }
+    
+    
+    public void mostrarMensaje(String texto) {
+        JOptionPane.showMessageDialog(this, texto, "Aviso", JOptionPane.INFORMATION_MESSAGE);
+    }
+    
+    
+    public Usuario obtenerUsuarioSeleccionado() {
+        int fila = tablaUsuarios.getSelectedRow();
+        ModeloTablaUsuarios modelo = (ModeloTablaUsuarios) tablaUsuarios.getModel();
+        return modelo.getUsuario(fila);
+    }
+    
+    public String obtenerApellido() {
+        return txtApellido.getText();
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -36,8 +67,8 @@ public class VentanaUsuarios extends JDialog{
         jLabel1 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
-        jTextField1 = new javax.swing.JTextField();
+        tablaUsuarios = new javax.swing.JTable();
+        txtApellido = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
@@ -50,31 +81,13 @@ public class VentanaUsuarios extends JDialog{
 
         jPanel1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
-            new String [] {
-                "Perfil", "Apellido", "Nombre", "Correo"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        jScrollPane1.setViewportView(jTable1);
-        if (jTable1.getColumnModel().getColumnCount() > 0) {
-            jTable1.getColumnModel().getColumn(0).setResizable(false);
-            jTable1.getColumnModel().getColumn(1).setResizable(false);
-            jTable1.getColumnModel().getColumn(2).setResizable(false);
-            jTable1.getColumnModel().getColumn(3).setResizable(false);
+        tablaUsuarios.setModel(new usuarios.modelos.ModeloTablaUsuarios());
+        jScrollPane1.setViewportView(tablaUsuarios);
+        if (tablaUsuarios.getColumnModel().getColumnCount() > 0) {
+            tablaUsuarios.getColumnModel().getColumn(0).setResizable(false);
+            tablaUsuarios.getColumnModel().getColumn(1).setResizable(false);
+            tablaUsuarios.getColumnModel().getColumn(2).setResizable(false);
+            tablaUsuarios.getColumnModel().getColumn(3).setResizable(false);
         }
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -94,20 +107,24 @@ public class VentanaUsuarios extends JDialog{
                 .addContainerGap())
         );
 
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
+        txtApellido.addActionListener(this::txtApellidoActionPerformed);
 
         jLabel2.setText("Menu");
 
         jButton1.setText("Buscar");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        jButton1.addActionListener(this::btnBuscarClic);
 
         jButton2.setText("Nuevo");
+        jButton2.addActionListener(this::btnNuevoClic);
 
         jButton3.setText("Borrar");
+        jButton3.addActionListener(this::btnBorrarClic);
 
         jButton4.setText("Modificar");
+        jButton4.addActionListener(this::btnModificarClic);
 
         jButton5.setText("Volver");
+        jButton5.addActionListener(this::btnVolverClic);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -122,7 +139,7 @@ public class VentanaUsuarios extends JDialog{
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 337, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(txtApellido, javax.swing.GroupLayout.PREFERRED_SIZE, 337, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -141,7 +158,7 @@ public class VentanaUsuarios extends JDialog{
                 .addGap(9, 9, 9)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtApellido, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton1))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel2)
@@ -162,13 +179,29 @@ public class VentanaUsuarios extends JDialog{
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    private void btnBuscarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarClic
+        controlador.btnBuscarClic(evt);
+    }//GEN-LAST:event_btnBuscarClic
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void txtApellidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtApellidoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_txtApellidoActionPerformed
+
+    private void btnNuevoClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoClic
+        controlador.btnNuevoClic(evt);
+    }//GEN-LAST:event_btnNuevoClic
+
+    private void btnBorrarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBorrarClic
+        controlador.btnBorrarClic(evt);
+    }//GEN-LAST:event_btnBorrarClic
+
+    private void btnModificarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarClic
+        controlador.btnModificarClic(evt);
+    }//GEN-LAST:event_btnModificarClic
+
+    private void btnVolverClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverClic
+        controlador.btnVolverClic(evt);
+    }//GEN-LAST:event_btnVolverClic
 
     /**
      * @param args the command line arguments
@@ -183,7 +216,7 @@ public class VentanaUsuarios extends JDialog{
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTable tablaUsuarios;
+    private javax.swing.JTextField txtApellido;
     // End of variables declaration//GEN-END:variables
 }

@@ -8,6 +8,7 @@ package productos.vistas;
 import interfaces.IControladorAMProducto;
 import java.util.List;
 import javax.swing.JDialog;
+import javax.swing.JOptionPane;
 import productos.modelos.Categoria;
 import productos.modelos.Estado;
 import productos.modelos.ModeloComboCategorias;
@@ -40,7 +41,9 @@ public class VentanaAMProducto extends JDialog {
     }
     
     
-
+    public void mostrarMensaje(String texto) {
+        JOptionPane.showMessageDialog(this, texto, "Aviso", JOptionPane.INFORMATION_MESSAGE);
+    }
           
     public String obtenerCodigo() {
     return txtCodigo.getText().trim();

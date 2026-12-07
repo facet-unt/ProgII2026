@@ -24,6 +24,7 @@ public interface IGestorUsuarios {
     public static final String VALIDACION_EXITO = "Los datos del usuario son correctos";
     public static final String USUARIO_BORRADO = "Usuario borrado con éxito";
     public static final String ERROR_BORRAR_USUARIO = "No se puede borrar el usuario porque tiene pedidos asociados";
+    public static final String USUARIO_NO_EXISTE = "El usuario no existe";
     public static final String NOMBRE_ARCHIVO = "./src/media/usuarios.txt";
     public static final String SEPARADOR = ";";
     public static final String LECTURA_ERROR = "Error al leer los usuarios";
@@ -36,6 +37,7 @@ public interface IGestorUsuarios {
     public String crearUsuario(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida);
     public List<Usuario> verUsuarios();
     public List<Usuario> buscarUsuarios(String apellido);
+    public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida);
     public String borrarUsuario(Usuario usuario);
     public boolean existeEsteUsuario(Usuario usuario);
     public Usuario obtenerUsuario(String correo);

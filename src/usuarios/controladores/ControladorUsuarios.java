@@ -10,6 +10,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import principal.vistas.VentanaPrincipal;
 import usuarios.modelos.GestorUsuarios;
+import usuarios.modelos.Usuario;
 import usuarios.vistas.VentanaUsuarios;
 
 /**
@@ -27,27 +28,42 @@ public class ControladorUsuarios implements IControladorUsuarios {
     }
 
     public void mostrar(){
+        vista.cargarTabla(gestor.verUsuarios());
         vista.setVisible(true);
     }
 
     @Override
     public void btnBuscarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        String apellido = vista.obtenerApellido();
+        if(apellido.isEmpty() || apellido.isBlank()){
+            vista.cargarTabla(gestor.verUsuarios());            
+        }
+        else vista.cargarTabla(gestor.buscarUsuarios(apellido));
     }
 
     @Override
     public void btnNuevoClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        ControladorAMUsuario controlAMUsuario = new ControladorAMUsuario(vista);
+        controlAMUsuario.mostrar();
+        vista.cargarTabla(gestor.verUsuarios());
     }
 
     @Override
     public void btnModificarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
+        ControladorAMUsuario controlAMUsuario = new ControladorAMUsuario(vista);
+        Usuario u = vista.obtenerUsuarioSeleccionado();
+        if (u == null) vista.mostrarMensaje("Seleccionar un producto");
+        controlAMUsuario.mostrarMod(gestor.obtenerUsuario(u.verCorreo()));
+        vista.cargarTabla(gestor.verUsuarios());    }
 
     @Override
     public void btnBorrarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        Usuario u = vista.obtenerUsuarioSeleccionado();
+        if (vista.confirmar("Eliminar el usuario " + u.verApellido() + " ?")){
+            gestor.borrarUsuario(gestor.obtenerUsuario(u.verCorreo()));
+            vista.cargarTabla(gestor.verUsuarios());
+        }    
+        else vista.cargarTabla(gestor.verUsuarios());
     }
 
     @Override
