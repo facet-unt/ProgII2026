@@ -36,4 +36,6 @@ public interface IGestorPedidos {
     public String cancelarPedido(Pedido pedido);
     public boolean existeEstePedido(Pedido pedido);
     public Pedido obtenerPedido(Integer numero);
+
+    public int getContadorPedidos();
 }

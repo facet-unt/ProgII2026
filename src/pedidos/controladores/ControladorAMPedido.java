@@ -36,7 +36,7 @@ public class ControladorAMPedido implements IControladorAMPedido {
     public ControladorAMPedido(VentanaPedidos ventana) {
         this.gestor = GestorPedidos.instanciar();
         this.gu = GestorUsuarios.instanciar();
-        this.vista = new VentanaAMPedido(ventana, this);
+        this.vista = new VentanaAMPedido(ventana, this, gestor.getContadorPedidos() + 1);
     }
 
     public void mostrar(){

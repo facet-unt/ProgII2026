@@ -18,7 +18,7 @@ public class ModeloComboProductos extends DefaultComboBoxModel{
     
     public ModeloComboProductos() {
         for (Producto p: gestor.menu())
-            this.addElement(p.verDescripcion());
+            this.addElement(p);
     }
     
     

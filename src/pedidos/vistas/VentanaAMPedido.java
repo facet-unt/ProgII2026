@@ -5,6 +5,8 @@
 package pedidos.vistas;
 
 import interfaces.IControladorAMPedido;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -27,15 +29,20 @@ public class VentanaAMPedido extends javax.swing.JDialog {
     private final IControladorAMPedido controlador;
     
     
-    public VentanaAMPedido(VentanaPedidos ventana, IControladorAMPedido controlador) {
+    public VentanaAMPedido(VentanaPedidos ventana, IControladorAMPedido controlador, int contadorPedido) {
         super(ventana, "Creacion de Pedidos", true);
         this.controlador = controlador;
         this.setLocationRelativeTo(null);
         initComponents(); 
         ModeloComboEstados mce = new ModeloComboEstados();
-        this.comboEstados.setEditable(false);
+        this.txtNumero.setText(String.valueOf(contadorPedido));
+        this.txtNumero.setEditable(false);
         this.comboEstados.setModel(mce);
+        this.comboEstados.setSelectedItem(Estado.CREADO);
+        this.comboEstados.setEditable(false);
         this.comboClientes.setModel(modeloClientes);
+        this.txtFecha.setText(LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        this.txtHora.setText(LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm")));
     }
     
     public void cargarClientes(List<Usuario> clientes) {
@@ -166,7 +173,7 @@ public class VentanaAMPedido extends javax.swing.JDialog {
                     .addComponent(btnPDPModificar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnPDPAgregar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnPDPEliminar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addGap(0, 36, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -209,7 +216,7 @@ public class VentanaAMPedido extends javax.swing.JDialog {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(txtNumero)
                             .addComponent(comboClientes, 0, 230, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jLabel4)

@@ -149,4 +149,10 @@ public class GestorPedidos implements IGestorPedidos{
         }
         return EXITO;
     }
+
+    @Override
+    public int getContadorPedidos() {
+        return contadorPedidos;
+    }
+    
 }

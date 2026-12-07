@@ -32,8 +32,6 @@ public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
     }
 
     public Producto obtenerProducto() {
-        Object sel = comboProductos.getSelectedItem();
-System.out.println(sel == null ? "null" : sel.getClass());
         return (Producto) comboProductos.getSelectedItem();
     }
     
