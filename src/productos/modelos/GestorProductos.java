@@ -31,6 +31,7 @@ public class GestorProductos implements IGestorProductos{
     private static final String LECTURA_ERROR = "Error al leer los productos";
     private static final String ESCRITURA_OK = "Se pudieron guardar los productos";
     private static final String ESCRITURA_ERROR = "Error al guardar los productos";
+    private static final String ERROR_BORRAR_PRODUCTO_EN_PEDIDO = "No se puede borrar el producto porque esta en un pedido";
     
     private static GestorProductos gestor;
     
@@ -259,7 +260,7 @@ public String borrarProducto(Producto producto) {
 
     IGestorPedidos gp = GestorPedidos.instanciar();
     if (gp.hayPedidosConEsteProducto(producto)) {
-        return ERROR_NO_ESTA;
+        return ERROR_BORRAR_PRODUCTO_EN_PEDIDO;
     }
     
     int indice = this.productos.indexOf(producto);
