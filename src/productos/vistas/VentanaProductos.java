@@ -14,7 +14,7 @@ import productos.controladores.ControladorProductos;
 public class VentanaProductos extends javax.swing.JDialog{
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaProductos.class.getName());
-    ProductosTabla pt = new ProductosTabla();
+    private ProductosTabla pt = new ProductosTabla();
     private final IControladorProductos cop;
     /**
      * Creates new form VentanaProductos

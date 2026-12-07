@@ -15,7 +15,7 @@ import productos.modelos.Producto;
  */
 public class ProductosTabla extends AbstractTableModel{
     
-    private final String [] columnas = {"codigo", "Categoria", "Descripcion", "Precio", "Estado"};
+    private final String [] columnas = {"Codigo", "Categoria", "Descripcion", "Precio", "Estado"};
     private final List<Producto> prods = new ArrayList<>(); 
     
     public void verProductos(List<Producto> nuevosProductos) {
@@ -54,6 +54,11 @@ public class ProductosTabla extends AbstractTableModel{
             case 4 -> u.verEstado();
             default -> null;
         };
+    }
+    
+    @Override
+    public String getColumnName(int column){
+        return this.columnas[column];
     }
     
     @Override

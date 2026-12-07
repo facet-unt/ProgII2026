@@ -90,8 +90,12 @@ public class GestorPedidos implements IGestorPedidos
             pedidoAModificar.asignarEstado(Estado.ENTREGADO);
         }
         return EXITO;
+        
     }
-    
+
+      public String modificarPedido(Pedido pedidoAModificar, List<ProductoDelPedido> productosDelPedido, Estado estado){
+          return null;
+      }
     public List<Pedido> verPedidos()
     {
         List<Pedido> orden = new ArrayList<>(pedidos);
