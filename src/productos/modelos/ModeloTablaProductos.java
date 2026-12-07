@@ -13,7 +13,7 @@ import javax.swing.table.AbstractTableModel;
  * @author ramayo
  */
 public class ModeloTablaProductos extends AbstractTableModel{
-private static final String[] COLUMNAS = {"Codigo", "Descripcion", "Categoría", "Precio", "Estado"};
+    private static final String[] COLUMNAS = {"Codigo", "Descripcion", "Categoría", "Precio", "Estado"};
     private List<Producto> productos = new ArrayList<>();
 
     public ModeloTablaProductos(List<Producto> usuarios) {

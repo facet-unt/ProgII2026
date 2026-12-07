@@ -90,7 +90,7 @@
   <SubComponents>
     <Component class="javax.swing.JTextField" name="txtBarraBusqueda">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Barra de busqueda"/>
+        <Property name="name" type="java.lang.String" value="" noResource="true"/>
       </Properties>
     </Component>
     <Container class="javax.swing.JScrollPane" name="jScrollPane1">

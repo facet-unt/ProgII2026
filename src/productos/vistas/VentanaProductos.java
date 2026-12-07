@@ -21,6 +21,9 @@ public class VentanaProductos extends javax.swing.JDialog{
     private IControladorProductos controlador;
     /**
      * Creates new form VentanaProductos
+     * 
+     * @param parent
+     * @param controlador
      */
     public VentanaProductos(java.awt.Frame parent,IControladorProductos controlador) {
         super(parent, true);
@@ -167,6 +170,7 @@ public class VentanaProductos extends javax.swing.JDialog{
             jTable1.setModel(new ModeloTablaProductos(lista));
         }
     }
+    //No vuelve a mostrar los elementos de la tabla. Borrar persistencia de productos y pedidos fcompleto.
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBorrar;

@@ -10,7 +10,7 @@ import javax.swing.DefaultComboBoxModel;
  *
  * @author luis
  */
-public class ModeloComboCategorias extends DefaultComboBoxModel {
+public class ModeloComboCategorias extends DefaultComboBoxModel<Categoria> {
     
     public ModeloComboCategorias() {
         for(Categoria c : Categoria.values()) {
@@ -22,4 +22,7 @@ public class ModeloComboCategorias extends DefaultComboBoxModel {
         return (Categoria)this.getSelectedItem();
     }
 
+    public void seleccionarPerfil(Categoria categoria) {
+        this.setSelectedItem(categoria);
+    }
 }

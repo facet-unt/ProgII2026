@@ -5,30 +5,34 @@
  */
 package productos.vistas;
 
+import interfaces.IControladorAMProducto;
+import interfaces.IControladorAMUsuario;
 import java.awt.Dialog;
 import java.util.ArrayList;
 import javax.swing.JDialog;
+import productos.modelos.Categoria;
+import static productos.modelos.Categoria.PLATO_PRINCIPAL;
+import static productos.modelos.Categoria.POSTRE;
+import productos.modelos.Estado;
 import productos.modelos.ModeloComboCategorias;
 import productos.modelos.ModeloComboEstados;
-import productos.modelos.*;
 import productos.modelos.Producto;
 
 public class VentanaAMProducto extends JDialog {
     private ArrayList<Producto> productos = new ArrayList<>();
+    private IControladorAMProducto controlador;
     
     /**
      * Constructor
      * @param ventanaPadre ventana padre (VentanaUsuarios en este caso)
+     * @param controlador
+     * @param productoAModificar
      */
-    public VentanaAMProducto(Dialog ventanaPadre) {
+    public VentanaAMProducto(Dialog ventanaPadre, IControladorAMProducto controlador, Producto productoAModificar) {
         super(ventanaPadre, true);
+        this.controlador = controlador;
         initComponents();
-        ModeloComboCategorias mcc = new ModeloComboCategorias();
-        this.comboCategorias.setModel(mcc);
-        ModeloComboEstados mce = new ModeloComboEstados();
-        this.comboEstado.setModel(mce);
-        this.setLocationRelativeTo(null);
-        this.setVisible(true);
+        configurarComponentes(productoAModificar);
     }
           
     /**
@@ -40,12 +44,8 @@ public class VentanaAMProducto extends JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        buttonGroup1 = new javax.swing.ButtonGroup();
         jLabel1 = new javax.swing.JLabel();
-        txtDescripcion = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
-        btnGuardar = new javax.swing.JButton();
-        btnCancelar = new javax.swing.JButton();
         jLabel4 = new javax.swing.JLabel();
         txtCodigo = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
@@ -53,6 +53,9 @@ public class VentanaAMProducto extends JDialog {
         txtPrecio = new javax.swing.JTextField();
         comboCategorias = new javax.swing.JComboBox<>();
         comboEstado = new javax.swing.JComboBox<>();
+        txtDescripcion = new javax.swing.JTextField();
+        btnCancelar = new javax.swing.JButton();
+        btnAceptar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Nuevo Producto");
@@ -60,32 +63,7 @@ public class VentanaAMProducto extends JDialog {
 
         jLabel1.setText("Descripción:");
 
-        txtDescripcion.setToolTipText("Apellidos del profesor");
-        txtDescripcion.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtDescripcionActionPerformed(evt);
-            }
-        });
-
         jLabel2.setText("Precio:");
-
-        btnGuardar.setMnemonic('G');
-        btnGuardar.setText("Guardar");
-        btnGuardar.setToolTipText("Guarda el profesor");
-        btnGuardar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnGuardarClic(evt);
-            }
-        });
-
-        btnCancelar.setMnemonic('C');
-        btnCancelar.setText("Cancelar");
-        btnCancelar.setToolTipText("Cancela la operación");
-        btnCancelar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCancelarClic(evt);
-            }
-        });
 
         jLabel4.setText("Código:");
 
@@ -95,9 +73,13 @@ public class VentanaAMProducto extends JDialog {
 
         jLabel3.setText("Categoría");
 
-        comboCategorias.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        comboCategorias.setModel(new ModeloComboCategorias());
 
-        comboEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        comboEstado.setModel(new ModeloComboEstados());
+
+        btnCancelar.setText("Cancelar");
+
+        btnAceptar.setText("Aceptar");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -117,14 +99,15 @@ public class VentanaAMProducto extends JDialog {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtCodigo, javax.swing.GroupLayout.DEFAULT_SIZE, 354, Short.MAX_VALUE)
                             .addComponent(txtPrecio)
-                            .addComponent(txtDescripcion)
                             .addComponent(comboCategorias, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(comboEstado, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                            .addComponent(comboEstado, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtDescripcion)))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btnGuardar)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnCancelar)))
+                        .addComponent(btnAceptar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnCancelar)
+                        .addGap(6, 6, 6)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -136,8 +119,8 @@ public class VentanaAMProducto extends JDialog {
                     .addComponent(jLabel4))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel1))
+                    .addComponent(jLabel1)
+                    .addComponent(txtDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -147,50 +130,74 @@ public class VentanaAMProducto extends JDialog {
                     .addComponent(jLabel3)
                     .addComponent(comboCategorias, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel6)
                     .addComponent(comboEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 52, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 38, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnGuardar)
-                    .addComponent(btnCancelar))
-                .addContainerGap())
+                    .addComponent(btnCancelar)
+                    .addComponent(btnAceptar))
+                .addGap(20, 20, 20))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+    
+    private void configurarComponentes(Producto productoAModificar) {
+        comboCategorias.setModel(new ModeloComboCategorias());
+        comboEstado.setModel(new ModeloComboEstados());
 
-    private void btnCancelarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarClic
-        this.dispose();
-    }//GEN-LAST:event_btnCancelarClic
+        btnAceptar.setMnemonic('A');
+        btnCancelar.setMnemonic('C');
 
-    private void btnGuardarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarClic
-        int codigo = Integer.parseInt(this.txtCodigo.getText().trim());
-        String descripcion = this.txtDescripcion.getText().trim();
-        float precio = Float.parseFloat(this.txtPrecio.getText().trim());
-        Categoria c = ((ModeloComboCategorias)this.comboCategorias.getModel()).obtenerCategoria();
-        Estado e = ((ModeloComboEstados)this.comboEstado.getModel()).obtenerEstado();
-        Producto unProducto = new Producto(codigo, descripcion, precio, c, e);
-        this.productos.add(unProducto);
-        
-        System.out.println("Productos");
-        System.out.println("=========");
-        for(Producto p : this.productos) {
-            p.mostrar();
-            System.out.println();
+        btnAceptar.addActionListener(evt -> controlador.btnAceptarClic(evt));
+        btnCancelar.addActionListener(evt -> controlador.btnCancelarClic(evt));
+
+        if (productoAModificar == null) {
+            this.setTitle(IControladorAMProducto.TITULO_NUEVO);
+            comboCategorias.setSelectedItem(Categoria.ENTRADA);
+        } else {
+            this.setTitle(IControladorAMUsuario.TITULO_MODIFICAR);
+            txtCodigo.setText(String.valueOf(productoAModificar.verCodigo()));
+            txtCodigo.setEditable(false);
+            txtCodigo.setEnabled(false);
+
+            txtDescripcion.setText(productoAModificar.verDescripcion());
+            txtPrecio.setText(Float.toString(productoAModificar.verPrecio()));
+
+            switch (productoAModificar.verCategoria()) {
+                case PLATO_PRINCIPAL -> comboCategorias.setSelectedItem(Categoria.PLATO_PRINCIPAL);
+                case POSTRE -> comboCategorias.setSelectedItem(Categoria.POSTRE);
+                default -> comboCategorias.setSelectedItem(Categoria.ENTRADA);
+            }
         }
-    }//GEN-LAST:event_btnGuardarClic
-
-    private void txtDescripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDescripcionActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtDescripcionActionPerformed
+    }
+    
+    public int verCodigo() {
+        return Integer.parseInt(txtCodigo.getText());
+    }
+    
+    public String verDescripcion(){
+        return txtDescripcion.getText();
+    }
+    
+    public float verPrecio(){
+        return Float.parseFloat(txtPrecio.getText());
+    }
+    
+    public Categoria verCategoria(){
+        return ((ModeloComboCategorias)comboCategorias.getModel()).obtenerCategoria();
+    }
+    
+    public Estado verEstado(){
+        return ((ModeloComboEstados)comboEstado.getModel()).obtenerEstado();
+    }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAceptar;
     private javax.swing.JButton btnCancelar;
-    private javax.swing.JButton btnGuardar;
-    private javax.swing.ButtonGroup buttonGroup1;
-    private javax.swing.JComboBox<String> comboCategorias;
-    private javax.swing.JComboBox<String> comboEstado;
+    private javax.swing.JComboBox<Categoria> comboCategorias;
+    private javax.swing.JComboBox<Estado> comboEstado;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

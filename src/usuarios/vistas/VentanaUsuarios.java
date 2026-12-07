@@ -54,7 +54,7 @@ public class VentanaUsuarios extends javax.swing.JDialog{
         setTitle("Usuarios");
         setModalityType(java.awt.Dialog.ModalityType.APPLICATION_MODAL);
 
-        txtBarraBusqueda.setText("Barra de busqueda");
+        txtBarraBusqueda.setName(""); // NOI18N
 
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {

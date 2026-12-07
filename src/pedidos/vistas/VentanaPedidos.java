@@ -5,7 +5,11 @@
 package pedidos.vistas;
 
 import interfaces.IControladorPedidos;
-import java.awt.event.ActionEvent;
+import java.util.List;
+import javax.swing.JTable;
+import javax.swing.ListSelectionModel;
+import pedidos.modelos.ModeloTablaPedidos;
+import pedidos.modelos.Pedido;
 
 /**
  *
@@ -99,7 +103,32 @@ public class VentanaPedidos extends javax.swing.JDialog{
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void configurarComponentes() {
+        jTable2.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        btnNuevo.setMnemonic('N');
+        btnModificar.setMnemonic('M');
+        btnCancelar.setMnemonic('C');
+        btnVolver.setMnemonic('V');
+
+        btnNuevo.addActionListener(evt -> controlador.btnNuevoClic(evt));
+        btnModificar.addActionListener(evt -> controlador.btnModificarClic(evt));
+        btnCancelar.addActionListener(evt -> controlador.btnCancelarClic(evt));
+        btnVolver.addActionListener(evt -> controlador.btnVolverClic(evt));
+    }
     
+   
+    
+    public JTable verTablaProductos() {
+        return jTable2;
+    }
+    
+    public void cargarTabla(List<Pedido> lista) {
+        if (jTable2.getModel() instanceof ModeloTablaPedidos) {
+            ((ModeloTablaPedidos) jTable2.getModel()).actualizar(lista);
+        } else {
+            jTable2.setModel(new ModeloTablaPedidos(lista));
+        }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;
