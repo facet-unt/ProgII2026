@@ -8,6 +8,8 @@ import interfaces.IControladorAMProductoDelPedido;
 import java.awt.Dialog;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JDialog;
+import pedidos.modelos.ProductoDelPedido;
+import productos.modelos.Producto;
 
 /**
  *
@@ -107,8 +109,18 @@ public class VentanaAMProductoDelPedido extends JDialog {
         return Integer.parseInt(this.txtCantidad.getText().trim());
     }
     
+    public Producto obtenerProducto(){
+        return (Producto)this.comboProductoDelPedido.getSelectedItem();
+    }
+    
     public void asignarModeloComboProductos(DefaultComboBoxModel modelo){
         this.comboProductoDelPedido.setModel(modelo);
+    }
+    
+    public void cargarProductoDelPedido(ProductoDelPedido pdp){
+        this.txtCantidad.setText(String.valueOf(pdp.verCantidad()));
+        this.comboProductoDelPedido.setSelectedItem(pdp.verProducto().verDescripcion());
+        this.comboProductoDelPedido.setEnabled(false);
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables

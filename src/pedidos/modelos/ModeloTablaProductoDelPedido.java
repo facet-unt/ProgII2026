@@ -16,6 +16,7 @@ public class ModeloTablaProductoDelPedido extends AbstractTableModel{
     private List<ProductoDelPedido> productosDelPedido = new ArrayList<>();
     private String[] columnasTablas = {"Producto", "Cantidad"};
     
+    
     public ModeloTablaProductoDelPedido(){
         this.actualizarTabla(productosDelPedido);
     }
@@ -56,6 +57,10 @@ public class ModeloTablaProductoDelPedido extends AbstractTableModel{
     public void actualizarTabla(List<ProductoDelPedido> productos){
         this.productosDelPedido = productos;
         fireTableDataChanged();
+    }
+    
+    public void actualizarTabla(){
+        
     }
     
 }

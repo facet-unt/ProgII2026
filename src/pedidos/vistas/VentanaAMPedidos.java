@@ -6,11 +6,14 @@ package pedidos.vistas;
 
 import interfaces.IControladorAMPedido;
 import java.awt.Dialog;
+import java.util.List;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JDialog;
 import javax.swing.table.AbstractTableModel;
 import pedidos.modelos.EstadoPedido;
+import pedidos.modelos.ModeloTablaProductoDelPedido;
 import pedidos.modelos.Pedido;
+import pedidos.modelos.ProductoDelPedido;
 import usuarios.modelos.Cliente;
 
 /**
@@ -244,6 +247,22 @@ public class VentanaAMPedidos extends JDialog {
         this.txtFecha.setEditable(false);
         this.txtHora.setEditable(false);
         this.comboClientes.setEnabled(false);
+    }
+    
+    public ProductoDelPedido obtenerProductoPedidoSeleccionado(){
+        int fila = this.tablaProductoDelPedido.getSelectedRow();
+        ModeloTablaProductoDelPedido mtpdp = (ModeloTablaProductoDelPedido)this.tablaProductoDelPedido.getModel();
+        
+        if(fila != -1){
+            return mtpdp.obtenerProductoDelPedido(fila);
+        }
+        
+        return null;
+    }
+    
+    public void refrescarTabla(List<ProductoDelPedido> productos){
+        ModeloTablaProductoDelPedido mtpdp = (ModeloTablaProductoDelPedido)this.tablaProductoDelPedido.getModel();
+        mtpdp.actualizarTabla(productos);
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
