@@ -36,14 +36,14 @@ public class ControladorProductos implements IControladorProductos {
         modelo = new ModeloTablaProductos(listaProductos);
         ventana.asignarModeloTablaProducto(modelo);
         this.ventana.setLocationRelativeTo(null);
+        this.ventana.setTitle(TITULO_VENTANA);
         this.ventana.setResizable(false);
         this.ventana.setVisible(true);
     }
 
     @Override
     public void btnBuscarClic(ActionEvent evt) {
-        List<Producto> resultadoBusqueda
-                = gestor.buscarProductos(this.ventana.obtenerDescripcion());
+        List<Producto> resultadoBusqueda = gestor.buscarProductos(this.ventana.obtenerDescripcion());
         modelo = new ModeloTablaProductos(resultadoBusqueda);
         this.ventana.asignarModeloTablaProducto(modelo);
     }
@@ -59,10 +59,12 @@ public class ControladorProductos implements IControladorProductos {
     public void btnModificarClic(ActionEvent evt) {
         Producto productoSeleccionado = this.ventana.obtenerProductoSeleccionado();
         List<Producto> listaProductos = gestor.menu();
+        
         if (productoSeleccionado == null) {
-            System.out.println("Seleccione un producto para modificar");
+            JOptionPane.showMessageDialog(this.ventana,"Debe seleccionar un producto para modificar","Productos",JOptionPane.WARNING_MESSAGE);
             return;
         }
+        
         IControladorAMProducto controlador = new ControladorAMProducto(this.ventana, productoSeleccionado);
         this.modelo.actualizarTabla(listaProductos);
     }
@@ -72,7 +74,7 @@ public class ControladorProductos implements IControladorProductos {
         Producto productoSeleccionado = this.ventana.obtenerProductoSeleccionado();
         List<Producto> listaProductos = gestor.menu();
         if (productoSeleccionado == null) {
-            System.out.println("Seleccione un producto para eliminar.");
+            JOptionPane.showMessageDialog(this.ventana,"Debe seleccionar un producto para borrar","Productos",JOptionPane.WARNING_MESSAGE);            
             return;
         }
         int opcAceptar = JOptionPane.showConfirmDialog(
@@ -82,7 +84,10 @@ public class ControladorProductos implements IControladorProductos {
                 JOptionPane.YES_NO_OPTION);
 
         if (opcAceptar == JOptionPane.YES_OPTION) {
-            gestor.borrarProducto(productoSeleccionado);
+            String resultado = gestor.borrarProducto(productoSeleccionado);
+            if (!IGestorProductos.EXITO.equals(resultado)) {
+                JOptionPane.showMessageDialog(this.ventana,resultado,"Productos",JOptionPane.WARNING_MESSAGE);
+        }            
             this.modelo.actualizarTabla(listaProductos);
         } 
 

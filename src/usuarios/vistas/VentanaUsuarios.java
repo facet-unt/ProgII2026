@@ -7,7 +7,7 @@ package usuarios.vistas;
 import interfaces.IControladorUsuarios;
 import java.awt.Frame;
 import javax.swing.JDialog;
-import javax.swing.JTable;
+import usuarios.modelos.Usuario;
 
 /**
  *
@@ -22,6 +22,7 @@ public class VentanaUsuarios extends JDialog {
     public VentanaUsuarios(Frame ventanaPadre, boolean esModal) {
         super(ventanaPadre, esModal);
         initComponents();
+        tablaUsuarios.getTableHeader().setReorderingAllowed(false);
     }
 
     public void asignarControlador(IControladorUsuarios controlador) {
@@ -32,9 +33,21 @@ public class VentanaUsuarios extends JDialog {
         return this.txtApellido.getText();
     }
 
-    public JTable verTablaUsuarios() {
-        return this.tablaUsuarios;
-    } 
+    public void asignarModeloTablaUsuarios(ModeloTablaUsuarios modelo) {
+        tablaUsuarios.setModel(modelo);
+    }
+
+    public Usuario obtenerUsuarioSeleccionado() {
+        int filaSeleccionada = tablaUsuarios.getSelectedRow();
+        
+        if (filaSeleccionada == -1) {
+         return null;
+        }
+    
+        ModeloTablaUsuarios modelo = (ModeloTablaUsuarios) tablaUsuarios.getModel();
+    
+        return modelo.obtenerUsuario(filaSeleccionada);
+}
     /**
      * Creates new form VentanaUsuarios
      */
@@ -95,7 +108,7 @@ public class VentanaUsuarios extends JDialog {
                 {null, null, null, null}
             },
             new String [] {
-                "Correo", "Apellido", "Nombre", "Perfil"
+                "Perfil", "Nombre", "Apellido", "Correo"
             }
         ));
         jScrollPane2.setViewportView(tablaUsuarios);

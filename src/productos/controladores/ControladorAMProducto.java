@@ -9,6 +9,7 @@ import interfaces.IGestorProductos;
 import java.awt.Dialog;
 import java.awt.event.ActionEvent;
 import java.util.List;
+import javax.swing.JOptionPane;
 import productos.modelos.Categoria;
 import productos.modelos.Estado;
 import productos.modelos.GestorProductos;
@@ -20,6 +21,7 @@ import productos.vistas.VentanaAMProducto;
  * @author Usuario
  */
 public class ControladorAMProducto implements IControladorAMProducto{
+    
     private List<Producto> listaProductos;
     private VentanaAMProducto ventana;
     private IGestorProductos gestor;
@@ -84,9 +86,13 @@ public class ControladorAMProducto implements IControladorAMProducto{
         System.out.println(resultado);
         if (resultado.equals(IGestorProductos.EXITO)) {
             this.ventana.dispose();
+        }else {
+            JOptionPane.showMessageDialog(this.ventana,resultado,this.ventana.getTitle(),JOptionPane.INFORMATION_MESSAGE);
+    
         }
     }
 
+  
     @Override
     public void btnCancelarClic(ActionEvent evt) {
         this.ventana.dispose();

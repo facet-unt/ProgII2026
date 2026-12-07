@@ -21,10 +21,13 @@ public class VentanaProductos extends JDialog {
     
     /**
      * Creates new form VentanaAMProductos
+     * @param ventanaPadre
+     * @param esModal
      */
     public VentanaProductos(Frame ventanaPadre, boolean esModal) {
         super(ventanaPadre, esModal);
         initComponents();
+        tablaProductos.getTableHeader().setReorderingAllowed(false);
     }
     
     public void asignarControlador(IControladorProductos controlador){
