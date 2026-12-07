@@ -6,7 +6,7 @@ package productos.vistas;
 
 import interfaces.IControladorProductos;
 import productos.controladores.ProductosTabla;
-import productos.controladores.ControladorProductos;
+import productos.modelos.Producto;
 /**
  *
  * @author Usuario
@@ -50,6 +50,11 @@ public class VentanaProductos extends javax.swing.JDialog{
         txtDescripcion.setText("Descripcion");
 
         txtDescripcionPresionarEnter.addActionListener(this::txtDescripcionPresionarEnterActionPerformed);
+        txtDescripcionPresionarEnter.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtDescripcionPresionarEnterKeyPressed(evt);
+            }
+        });
 
         BtnBuscar.setText("Buscar");
         BtnBuscar.addActionListener(this::BtnBuscarActionPerformed);
@@ -129,20 +134,24 @@ public class VentanaProductos extends javax.swing.JDialog{
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtDescripcionPresionarEnterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDescripcionPresionarEnterActionPerformed
-        // TODO add your handling code here:
+        
     }//GEN-LAST:event_txtDescripcionPresionarEnterActionPerformed
 
     private void BtnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBuscarActionPerformed
-        // TODO add your handling code here:
+        cop.btnBuscarClic(evt);
     }//GEN-LAST:event_BtnBuscarActionPerformed
 
     private void btnNuevoClicActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoClicActionPerformed
-        // TODO add your handling code here:
+        cop.btnNuevoClic(evt);
     }//GEN-LAST:event_btnNuevoClicActionPerformed
 
     private void btnVolverClicActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverClicActionPerformed
         cop.btnVolverClic(evt);
     }//GEN-LAST:event_btnVolverClicActionPerformed
+
+    private void txtDescripcionPresionarEnterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDescripcionPresionarEnterKeyPressed
+        cop.txtDescripcionPresionarEnter(evt);
+    }//GEN-LAST:event_txtDescripcionPresionarEnterKeyPressed
 
     /**
      * @param args the command line arguments
@@ -152,6 +161,20 @@ public class VentanaProductos extends javax.swing.JDialog{
     public void asignarModelo(ProductosTabla modelo){
         TablaProds.setModel(modelo);
     }
+    
+    public String verDescripcionBuscada() {
+        return txtDescripcionPresionarEnter.getText().trim();
+    }
+    
+    public Producto ObtenerProductos(){
+        int fila = TablaProds.getRowCount();
+        if (fila == -1){
+            return null;
+        }
+        ProductosTabla modelo = (ProductosTabla) TablaProds.getModel();
+        return modelo.asignarProductos(fila);
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BtnBuscar;
     private javax.swing.JTable TablaProds;

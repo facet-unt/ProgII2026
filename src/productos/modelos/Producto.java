@@ -20,11 +20,11 @@ public class Producto {
         return descripcion;
     }
     
-    public String verEstado() {
-        return estado.toString();
+    public Estado verEstado() {
+        return estado;
     }
-    public String verCategoria() {
-        return categoria.toString();
+    public Categoria verCategoria() {
+        return categoria;
     }
 
     public float verPrecio() {

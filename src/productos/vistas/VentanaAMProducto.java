@@ -56,8 +56,8 @@ public class VentanaAMProducto extends JDialog {
        txtCodigo.setText(String.valueOf(p.verCodigo()));
        txtDescripcion.setText(p.verDescripcion());
        txtPrecio.setText(String.valueOf(p.verPrecio()));
-       comboCategorias.setSelectedItem(p.verCategoria().toString());
-       comboEstado.setSelectedItem(p.verEstado().toString());
+       comboCategorias.setSelectedItem(p.verCategoria());
+       comboEstado.setSelectedItem(p.verEstado());
     }
     
     public void deshabilitarCodigo() {

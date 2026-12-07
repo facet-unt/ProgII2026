@@ -75,6 +75,10 @@ public class GestorPedidos implements IGestorPedidos
         return verificacion;
     }
     
+    public Pedido crearPedido(){
+        return null;
+    }
+    
     public String cambiarEstado(Pedido pedidoAModificar)
     {
         if (pedidoAModificar == null) 

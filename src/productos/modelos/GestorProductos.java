@@ -75,26 +75,25 @@ public class GestorProductos implements IGestorProductos
     public String modificarProducto(Producto productoAModificar, String descripcion, float precio, Categoria
     categoria, Estado estado)
     {
-        String proceso = verificarDatos(productoAModificar.verCodigo(), descripcion, precio, categoria, estado);
-        if (!prods.contains(productoAModificar))
+        if (productoAModificar == null || !prods.contains(productoAModificar))
         {
             return PRODUCTO_INEXISTENTE;
         }
+        String proceso = verificarDatos(productoAModificar.verCodigo(), descripcion, precio, categoria, estado);
         if (proceso.equals(EXITO))
         {
-            int posicion = prods.indexOf(productoAModificar);
-            Producto p = new Producto (productoAModificar.verCodigo(),descripcion,categoria, estado, precio);
-            prods.set(posicion, p);
+            productoAModificar.asignarDescripcion(descripcion);
+            productoAModificar.asignarPrecio(precio);
+            productoAModificar.asignarCategoria(categoria);
+            productoAModificar.asignarEstado(estado);
             proceso = VALIDACION_EXITO;
         }
-        
         return proceso;
     }  
     
     public List<Producto> menu()
     { //primero toma los pedidos que se hayan leido del archivo, los ordena por descripcion en una lista y la retona
         List<Producto> ordenado = new ArrayList <>();
-        System.out.println("Ordenados por desc.");
         Comparator<Producto> CatYDescComp = new Comparator<Producto>()
         {
         @Override
@@ -117,9 +116,12 @@ public class GestorProductos implements IGestorProductos
     public List<Producto> buscarProductos(String descripcion) 
     {  
         List<Producto> encontrados = new ArrayList<>(); //crea una lista que se pondran los productos encontrados
+        if (descripcion == null || descripcion.trim().isEmpty()){
+            return menu();
+        }
         for (Producto p : prods) 
         {
-            if (p.verDescripcion().contains(descripcion)) 
+            if (p.verDescripcion().toLowerCase().contains(descripcion)) 
             { 
                 encontrados.add(p); //en caso que la descripcion coincida los elemtos se añadiran a la lista
             }
@@ -192,8 +194,7 @@ public class GestorProductos implements IGestorProductos
             return "No se puede borrar el producto porque esta en un pedido"; //si el producto exite pero esta en un pedido no permite borrarlo
         }
         prods.remove(producto); //en caso que si este el producto y no este en un pedido lo borra 
-   //Reescribe el archivo de texto con el cambio que se hizo al borrar el producto
-        return EXITO; //retorna EXITO si se logra borrar sin problemas el producto buscado
+        return EXITO_BORRAR; //retorna EXITO si se logra borrar sin problemas el producto buscado
     }
     
 }
