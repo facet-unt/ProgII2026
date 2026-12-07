@@ -9,9 +9,16 @@ import interfaces.IControladorAMProductoDelPedido;
 import interfaces.IGestorPedidos;
 import java.awt.Dialog;
 import java.awt.event.ActionEvent;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import javax.swing.JOptionPane;
 import pedidos.modelos.GestorPedidos;
 import pedidos.modelos.ModeloComboClientes;
 import pedidos.modelos.ModeloComboEstadoPedidos;
+import pedidos.modelos.ModeloTablaProductoDelPedido;
+import pedidos.modelos.Pedido;
 import pedidos.vistas.VentanaAMPedidos;
 
 /**
@@ -21,16 +28,33 @@ import pedidos.vistas.VentanaAMPedidos;
 public class ControladorAMPedido implements IControladorAMPedido{
     private VentanaAMPedidos ventana;
     private IGestorPedidos gpd = GestorPedidos.instanciar();
+    private Pedido unPedido;
+    private final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("hh:mm");
     
     public ControladorAMPedido(Dialog ventanaPadre){
-        this.ventana = new VentanaAMPedidos(ventanaPadre, this);
-        this.ventana.setLocationRelativeTo(null);
-        this.ventana.asignarModeloComboEstado(new ModeloComboEstadoPedidos());
-        this.ventana.asignarModeloComboClientes(new ModeloComboClientes());
-        this.ventana.setTitle(TITULO_NUEVO);
-        this.ventana.setVisible(true);
+        this(ventanaPadre, null);
     }
     
+    public ControladorAMPedido(Dialog ventanaPadre, Pedido pedido){
+        this.ventana = new VentanaAMPedidos(ventanaPadre, this);
+        this.unPedido = pedido;
+        this.ventana.setLocationRelativeTo(null);
+        this.ventana.asignarModeloComboEstado(new ModeloComboEstadoPedidos());
+        this.ventana.asignarModeloTablaProductoDelPedido(new ModeloTablaProductoDelPedido());
+        this.ventana.asignarModeloComboClientes(new ModeloComboClientes());
+        
+        if(pedido == null){
+            this.ventana.setTitle(TITULO_NUEVO);
+            this.ventana.bloquearEstadoPedido();
+        }
+        else{
+            this.ventana.setTitle(TITULO_MODIFICAR);
+            this.ventana.cargarDatosPedido(pedido);
+        }
+
+        this.ventana.setVisible(true);
+    }
     
     @Override
     public void btnAgregarClic(ActionEvent evt) {
@@ -49,7 +73,21 @@ public class ControladorAMPedido implements IControladorAMPedido{
 
     @Override
     public void btnAceptarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        String respuesta;
+        
+        try{
+            LocalDate fecha = LocalDate.parse(this.ventana.obtenerFecha(), FORMATO_FECHA);
+        }
+        catch(DateTimeParseException e){
+            JOptionPane.showMessageDialog(this.ventana, IGestorPedidos.ERROR_FECHA, "ERROR", JOptionPane.ERROR_MESSAGE);            
+        }
+        
+        try{
+            LocalTime hora = LocalTime.parse(this.ventana.obtenerHora(), FORMATO_HORA);           
+        }
+        catch(DateTimeParseException e){
+                JOptionPane.showMessageDialog(this.ventana, IGestorPedidos.ERROR_HORA, "ERROR", JOptionPane.ERROR_MESSAGE);            
+        }
     }
 
     @Override

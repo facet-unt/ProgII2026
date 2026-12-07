@@ -9,6 +9,9 @@ import java.awt.Dialog;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JDialog;
 import javax.swing.table.AbstractTableModel;
+import pedidos.modelos.EstadoPedido;
+import pedidos.modelos.Pedido;
+import usuarios.modelos.Cliente;
 
 /**
  *
@@ -204,12 +207,43 @@ public class VentanaAMPedidos extends JDialog {
         this.comboEstados.setModel(modelo);
     }
     
+    public EstadoPedido obtenerEstado(){
+        return (EstadoPedido)this.comboEstados.getSelectedItem();
+    }
+    
+    public Integer obtenerNumero(){
+        return Integer.parseInt(this.txtNumero.getText().trim());
+    }
+    
+    public Cliente obtenerCliente(){
+        return (Cliente)this.comboClientes.getSelectedItem();
+    }
+    
+    public String obtenerFecha(){
+        return this.txtFecha.getText().trim();
+    }
+    
+    public String obtenerHora(){
+        return this.txtHora.getText().trim();
+    }
+    
+    public void bloquearEstadoPedido(){
+        this.comboEstados.setEnabled(false);
+    }
+    
     public void asignarModeloComboClientes(DefaultComboBoxModel modelo){
         this.comboClientes.setModel(modelo);
     }
 
     public void asignarModeloTablaProductoDelPedido(AbstractTableModel modelo){
         this.tablaProductoDelPedido.setModel(modelo);
+    }
+    
+    public void cargarDatosPedido(Pedido pd){
+        this.txtNumero.setEditable(false);
+        this.txtFecha.setEditable(false);
+        this.txtHora.setEditable(false);
+        this.comboClientes.setEnabled(false);
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables

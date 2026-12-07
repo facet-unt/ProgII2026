@@ -21,6 +21,7 @@ import usuarios.modelos.Cliente;
 public class GestorPedidos implements IGestorPedidos{
     List<Pedido> pedidos = new ArrayList<>();
     private static GestorPedidos gestor;
+    private final String PEDIDO_BORRADO = "El pedido fue borrado exitosamente";
     private static int contadorPedidos = 1;
     
     //Patron Singleton
@@ -152,6 +153,31 @@ public class GestorPedidos implements IGestorPedidos{
                return ERROR_CLIENTE;
            
            return VALIDACION_EXITO;
+    }
+
+    @Override
+    public Pedido crearPedido() {
+        int numeroPedido = contadorPedidos;
+        return new Pedido(numeroPedido, LocalDateTime.now(), new ArrayList<>(), null);
+    }
+
+    @Override
+    public String modificarPedido(Pedido pedidoAModificar, List<ProductoDelPedido> productosDelPedido, EstadoPedido estado) {
+        if(pedidoAModificar == null || !pedidos.contains(pedidoAModificar)){
+            return PEDIDO_INEXISTENTE;
+        }
+        
+        if(productosDelPedido == null || productosDelPedido.isEmpty()){
+            return ERROR_PRODUCTOS_DEL_PEDIDO;
+        }
+        
+        if(estado == null){
+            return ERROR_ESTADO;
+        }
+        
+        pedidoAModificar.asignarEstado(estado);
+        pedidoAModificar.asignarListaProductos(productosDelPedido);
+        return EXITO;
     }
     
 }

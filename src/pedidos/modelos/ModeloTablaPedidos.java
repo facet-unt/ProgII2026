@@ -62,4 +62,8 @@ public class ModeloTablaPedidos extends AbstractTableModel{
         fireTableDataChanged();
     }
     
+    public Pedido obtenerPedidoSeleccionado(int fila){
+        return this.pedidos.get(fila);
+    }
+    
 }

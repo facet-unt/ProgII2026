@@ -16,8 +16,8 @@ public class ModeloTablaProductoDelPedido extends AbstractTableModel{
     private List<ProductoDelPedido> productosDelPedido = new ArrayList<>();
     private String[] columnasTablas = {"Producto", "Cantidad"};
     
-    public ModeloTablaProductoDelPedido(List<ProductoDelPedido> productos){
-        this.productosDelPedido = productos;
+    public ModeloTablaProductoDelPedido(){
+        this.actualizarTabla(productosDelPedido);
     }
     
     @Override
@@ -41,9 +41,9 @@ public class ModeloTablaProductoDelPedido extends AbstractTableModel{
         
         switch(j){
             case 0 :
-                return "Producto";
+                return pdp.verProducto().verDescripcion();
             case 1 :
-                return "Cantidad";
+                return pdp.verCantidad();
             default :
                 return null;
         }

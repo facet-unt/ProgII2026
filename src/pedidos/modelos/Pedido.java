@@ -66,6 +66,10 @@ public class Pedido implements Comparable<Pedido>{
      public List<ProductoDelPedido> verListaPedidos(){
          return this.listaProductos;
      }
+
+    public void asignarListaProductos(List<ProductoDelPedido> listaProductos) {
+        this.listaProductos = listaProductos;
+    }
      
     
      private String horaFormateada(){

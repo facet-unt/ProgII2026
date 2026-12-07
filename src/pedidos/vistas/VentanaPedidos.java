@@ -9,6 +9,7 @@ import java.awt.Frame;
 import javax.swing.JDialog;
 import javax.swing.table.AbstractTableModel;
 import pedidos.modelos.ModeloTablaPedidos;
+import pedidos.modelos.Pedido;
 
 /**
  *
@@ -128,6 +129,17 @@ public class VentanaPedidos extends JDialog {
     public void refrescarTabla(){
         ModeloTablaPedidos mtpd = (ModeloTablaPedidos)this.tablaPedidos.getModel();
         mtpd.actualizarTabla();
+    }
+    
+    public Pedido obtenerPedidoSeleccionado(){
+        int fila = this.tablaPedidos.getSelectedRow();
+        ModeloTablaPedidos mtpd = (ModeloTablaPedidos)this.tablaPedidos.getModel();
+        
+        if(fila != -1){
+            return mtpd.obtenerPedidoSeleccionado(fila);
+        }
+        
+        return null;
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables

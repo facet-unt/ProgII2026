@@ -4,11 +4,18 @@
  */
 package pedidos.controladores;
 
+import interfaces.IControladorAMPedido;
+import interfaces.IControladorAMProducto;
 import interfaces.IControladorPedidos;
+import interfaces.IGestorPedidos;
 import java.awt.Frame;
 import java.awt.event.ActionEvent;
+import javax.swing.JOptionPane;
+import pedidos.modelos.GestorPedidos;
 import pedidos.modelos.ModeloTablaPedidos;
+import pedidos.modelos.Pedido;
 import pedidos.vistas.VentanaPedidos;
+import productos.controladores.ControladorAMProductos;
 
 /**
  *
@@ -16,6 +23,7 @@ import pedidos.vistas.VentanaPedidos;
  */
 public class ControladorPedidos implements IControladorPedidos{
     private VentanaPedidos ventana;
+    private IGestorPedidos gestor = GestorPedidos.instanciar();
     
     public ControladorPedidos(Frame ventanaPadre){
         this.ventana = new VentanaPedidos(ventanaPadre, this);
@@ -27,17 +35,40 @@ public class ControladorPedidos implements IControladorPedidos{
     
     @Override
     public void btnNuevoClic(ActionEvent evt) {
-        new ControladorAMPedido(this.ventana);
+        IControladorAMPedido campd = new ControladorAMPedido(this.ventana);
+        this.ventana.refrescarTabla();
     }
 
     @Override
     public void btnModificarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        Pedido pedidoAModificar = this.ventana.obtenerPedidoSeleccionado();
+        
+        if(pedidoAModificar == null){
+            JOptionPane.showMessageDialog(ventana, "Debe seleccionar un pedido de la lista.");
+            return;
+        }
+       
+        IControladorAMPedido campdos = new ControladorAMPedido(this.ventana, pedidoAModificar);
+        this.ventana.refrescarTabla();
     }
 
     @Override
     public void btnCancelarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        Pedido pedidoACancelar = this.ventana.obtenerPedidoSeleccionado();
+        
+        if(pedidoACancelar == null){
+            JOptionPane.showMessageDialog(ventana, "Debe seleccionar un pedido de la lista.");
+            return;
+        }
+        else{
+            int respuesta = JOptionPane.showConfirmDialog(this.ventana, MENSAJE_CONFIRMACION, TITULO_VENTANA, JOptionPane.YES_NO_OPTION);
+            
+            if(respuesta == JOptionPane.YES_OPTION){
+                String borrarResultado = gestor.cancelarPedido(pedidoACancelar);
+                JOptionPane.showMessageDialog(this.ventana, borrarResultado, TITULO_VENTANA, JOptionPane.INFORMATION_MESSAGE);
+                this.ventana.refrescarTabla();
+            }   
+        }
     }
 
     @Override
