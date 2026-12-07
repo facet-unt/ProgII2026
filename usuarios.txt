@@ -1,1 +1,3 @@
-correo@hotmail.com;Apellido1;Nombre1;CLIENTE;clave
+cliente1@gmail.com;cliente;1;CLIENTE;cliente1
+empleado1@hotmail.com;empleado;1;EMPLEADO;empleado1
+encargado1@yahoo.com;encargado;1;ENCARGADO;encargado1

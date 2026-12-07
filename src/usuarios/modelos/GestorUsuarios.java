@@ -25,7 +25,7 @@ public class GestorUsuarios implements IGestorUsuarios{
     private static final String SEPARADOR = ";";    
     private static GestorUsuarios gestor;
     
-    private ArrayList<Usuario> usuarios = new ArrayList<>();
+    private List<Usuario> usuarios = new ArrayList<>();
     
           
             
@@ -201,27 +201,27 @@ public class GestorUsuarios implements IGestorUsuarios{
         this.usuarios.sort(new CompararApellido().thenComparing(new CompararNombre()));
         return this.usuarios;
     }
-    
-    //Buscar usuarios por apellido
-    
+    //===============================================
+    //  Buscar usuarios por apellido
+    //===============================================
     @Override
-    public List<Usuario> buscarUsuarios(String apellido){
-        List<Usuario> resultado = new ArrayList<>();
-        if(apellido == null || apellido.trim().isEmpty()){
-            return resultado;
+    public List<Usuario> buscarUsuarios(String apellido) {
+        if (apellido == null || apellido.trim().isEmpty()) {
+            return this.verUsuarios();
         }
-        String buscado =apellido.trim().toLowerCase();
-        for(Usuario u : this.usuarios){
-            if(u.verApellido() != null && u.verApellido().toLowerCase().contains(buscado)){
+        List<Usuario> resultado = new ArrayList<>();
+        String buscado = apellido.trim().toLowerCase();
+        for (Usuario u : this.usuarios) {
+            if (u.verApellido() != null && u.verApellido().toLowerCase().contains(buscado)) {
                 resultado.add(u);
             }
-        }
-        resultado.sort(new CompararApellido().thenComparing(new CompararNombre()));
-        return resultado;
     }
-    
-    //Comprobar si un usuario existe o no
-    
+    resultado.sort(new CompararApellido().thenComparing(new CompararNombre()));
+    return resultado;
+    }
+    //================================================================
+    //          Comprobar si un usuario existe o no
+    //================================================================
     @Override
     public boolean existeEsteUsuario(Usuario usuario){
         if (usuario == null){
@@ -229,9 +229,9 @@ public class GestorUsuarios implements IGestorUsuarios{
         }
         return this.usuarios.contains(usuario);
     }
-    
-    //Obtener un usuario por su correo
-    
+    //================================================================
+    //          Obtener un usuario por su correo
+    //================================================================
     @Override
     public Usuario obtenerUsuario(String correo){
         if(correo == null || correo.trim().isEmpty()){
@@ -244,9 +244,9 @@ public class GestorUsuarios implements IGestorUsuarios{
         }
         return null;
     }
-    
-    //Borrar un usuario
-    
+    //===============================================================
+    //                  Borrar un usuario
+    //===============================================================
     
     @Override
 public String borrarUsuario(Usuario usuario) {
