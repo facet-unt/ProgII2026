@@ -51,8 +51,10 @@ public class ControladorProductos implements IControladorProductos {
             gestor.PRODUCTO_INEXISTENTE,
             "ERROR",
             JOptionPane.ERROR_MESSAGE);
+            return;
         }
         new ControladorAMProducto(this.ventana, seleccionado);
+        actualizarTabla();
     }
     
     @Override
@@ -63,14 +65,18 @@ public class ControladorProductos implements IControladorProductos {
             gestor.PRODUCTO_INEXISTENTE,
             "ERROR",
             JOptionPane.ERROR_MESSAGE);
+            return;
         }
         int opcion = JOptionPane.showOptionDialog(null,
         MENSAJE_CONFIRMACION,
         TITULO_VENTANA, JOptionPane.YES_NO_OPTION,
         JOptionPane.QUESTION_MESSAGE, null,
         new Object[] {"Sí", "No"}, "No");
-        gestor.borrarProducto(seleccionado);
-        actualizarTabla();
+        if (opcion == 0) {
+            String resultado = gestor.borrarProducto(seleccionado);
+            JOptionPane.showMessageDialog(ventana, resultado, TITULO_VENTANA, JOptionPane.INFORMATION_MESSAGE);
+            actualizarTabla();
+        }
     }
     
     @Override

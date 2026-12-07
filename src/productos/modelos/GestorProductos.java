@@ -86,7 +86,6 @@ public class GestorProductos implements IGestorProductos
             productoAModificar.asignarPrecio(precio);
             productoAModificar.asignarCategoria(categoria);
             productoAModificar.asignarEstado(estado);
-            proceso = VALIDACION_EXITO;
         }
         return proceso;
     }  
@@ -121,7 +120,7 @@ public class GestorProductos implements IGestorProductos
         }
         for (Producto p : prods) 
         {
-            if (p.verDescripcion().toLowerCase().contains(descripcion)) 
+            if (p.verDescripcion().toLowerCase().contains(descripcion.trim().toLowerCase())) 
             { 
                 encontrados.add(p); //en caso que la descripcion coincida los elemtos se añadiran a la lista
             }
@@ -151,7 +150,7 @@ public class GestorProductos implements IGestorProductos
         List<Producto> encontrados = new ArrayList<>();
         for(Producto p: prods)
         {
-            if(p.verCategoria().equals(categoria.toString()))
+            if(p.verCategoria() == categoria)
             {
                 encontrados.add(p); //los añade en un ArrayList a los elementos que tengan la misma categoria
             }

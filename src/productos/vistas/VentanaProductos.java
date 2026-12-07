@@ -63,8 +63,10 @@ public class VentanaProductos extends javax.swing.JDialog{
         btnNuevoClic.addActionListener(this::btnNuevoClicActionPerformed);
 
         btnBorrarClic.setText("Borrar");
+        btnBorrarClic.addActionListener(this::btnBorrarClicActionPerformed);
 
         btnModificarClic.setText("Modificar");
+        btnModificarClic.addActionListener(this::btnModificarClicActionPerformed);
 
         btnVolverClic.setText("Volver");
         btnVolverClic.addActionListener(this::btnVolverClicActionPerformed);
@@ -153,6 +155,14 @@ public class VentanaProductos extends javax.swing.JDialog{
         cop.txtDescripcionPresionarEnter(evt);
     }//GEN-LAST:event_txtDescripcionPresionarEnterKeyPressed
 
+    private void btnModificarClicActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarClicActionPerformed
+        cop.btnModificarClic(evt);
+    }//GEN-LAST:event_btnModificarClicActionPerformed
+
+    private void btnBorrarClicActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBorrarClicActionPerformed
+        cop.btnBorrarClic(evt);
+    }//GEN-LAST:event_btnBorrarClicActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -167,7 +177,7 @@ public class VentanaProductos extends javax.swing.JDialog{
     }
     
     public Producto ObtenerProductos(){
-        int fila = TablaProds.getRowCount();
+        int fila = TablaProds.getSelectedRow();
         if (fila == -1){
             return null;
         }
