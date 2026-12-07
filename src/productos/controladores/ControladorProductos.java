@@ -51,14 +51,12 @@ public class ControladorProductos implements IControladorProductos {
     @Override
     public void btnNuevoClic(ActionEvent evt) {
         IControladorAMProducto controlador = new ControladorAMProducto(this.ventana, true);
-        List<Producto> listaProductos = gestor.menu();
-        modelo.actualizarTabla(listaProductos);
+        modelo.actualizarTabla(gestor.menu());
     }
 
     @Override
     public void btnModificarClic(ActionEvent evt) {
         Producto productoSeleccionado = this.ventana.obtenerProductoSeleccionado();
-        List<Producto> listaProductos = gestor.menu();
         
         if (productoSeleccionado == null) {
             JOptionPane.showMessageDialog(this.ventana,"Debe seleccionar un producto para modificar","Productos",JOptionPane.WARNING_MESSAGE);
@@ -66,7 +64,7 @@ public class ControladorProductos implements IControladorProductos {
         }
         
         IControladorAMProducto controlador = new ControladorAMProducto(this.ventana, productoSeleccionado);
-        this.modelo.actualizarTabla(listaProductos);
+        this.modelo.actualizarTabla(gestor.menu());
     }
 
     @Override
@@ -77,11 +75,7 @@ public class ControladorProductos implements IControladorProductos {
             JOptionPane.showMessageDialog(this.ventana,"Debe seleccionar un producto para borrar","Productos",JOptionPane.WARNING_MESSAGE);            
             return;
         }
-        int opcAceptar = JOptionPane.showConfirmDialog(
-                this.ventana,
-                MENSAJE_CONFIRMACION,
-                TITULO_VENTANA,
-                JOptionPane.YES_NO_OPTION);
+        int opcAceptar = JOptionPane.showConfirmDialog(this.ventana,MENSAJE_CONFIRMACION,TITULO_VENTANA,JOptionPane.YES_NO_OPTION);
 
         if (opcAceptar == JOptionPane.YES_OPTION) {
             String resultado = gestor.borrarProducto(productoSeleccionado);

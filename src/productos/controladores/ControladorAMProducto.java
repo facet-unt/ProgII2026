@@ -56,13 +56,20 @@ public class ControladorAMProducto implements IControladorAMProducto{
     
     @Override
     public void btnAceptarClic(ActionEvent evt) {
-        Categoria categoria = null;
-        Estado estado = null;
-        String resultado;
-        
+       Categoria categoria = null;
+       Estado estado = null;
+       String resultado;
+       int codigo = 0;
+       float precio; 
        String descripcion = ventana.obtenerDescripcion();
-       float precio = Float.parseFloat(ventana.obtenerPrecio());
        
+       try {
+            precio = Float.parseFloat(ventana.obtenerPrecio());
+       } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this.ventana,"Precio inválido", this.ventana.getTitle(), JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
         for (Categoria c : Categoria.values()) {
             if (c.toString().equals(ventana.obtenerCategoria())) {
                 categoria = c;
@@ -78,12 +85,20 @@ public class ControladorAMProducto implements IControladorAMProducto{
         }
         
         if (productoAModificar  == null) {
-            int codigo = Integer.parseInt(this.ventana.obtenerCodigo());
+            try {
+                codigo = Integer.parseInt(this.ventana.obtenerCodigo());
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this.ventana, "Código inválido", this.ventana.getTitle(),JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
+        }
+        
+        if (productoAModificar == null) {
             resultado = gestor.crearProducto(codigo, descripcion, precio, categoria, estado);
-        }else {
+        } else {
             resultado = gestor.modificarProducto(productoAModificar, descripcion, precio, categoria, estado);
         }
-        System.out.println(resultado);
+        
         if (resultado.equals(IGestorProductos.EXITO)) {
             this.ventana.dispose();
         }else {
