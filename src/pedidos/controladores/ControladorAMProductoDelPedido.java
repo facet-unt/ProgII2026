@@ -7,7 +7,10 @@ package pedidos.controladores;
 import interfaces.IControladorAMProductoDelPedido;
 import interfaces.IGestorPedidos;
 import java.awt.event.ActionEvent;
+import java.util.ArrayList;
+import java.util.List;
 import pedidos.modelos.GestorPedidos;
+import pedidos.modelos.ProductoDelPedido;
 import pedidos.vistas.VentanaAMPedido;
 import pedidos.vistas.VentanaAMProductoDelPedido;
 
@@ -20,23 +23,40 @@ public class ControladorAMProductoDelPedido implements IControladorAMProductoDel
     
     private IGestorPedidos gestor;
     private VentanaAMProductoDelPedido vista;
+    private List<ProductoDelPedido> pdpLista = new ArrayList<>(); 
+
     
-    public ControladorAMProductoDelPedido(VentanaAMPedido ventana) {
+    public ControladorAMProductoDelPedido(VentanaAMPedido ventana, List<ProductoDelPedido> pdp) {
         this.gestor = GestorPedidos.instanciar();
+        this.pdpLista = pdp;
         this.vista = new VentanaAMProductoDelPedido(ventana, this);
     }
 
     public void mostrar(){
         vista.setVisible(true);
     }
+    public void mostrarMod(ProductoDelPedido p){
+        vista.modificarProductoDelPedido(p);
+        vista.setVisible(true);
+    }    
+    
     @Override
     public void btnAceptarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        int cantidad = Integer.parseInt(vista.obtenerCantidad());
+        if(cantidad <= 0){
+            vista.mostrarMensaje("Debe haber una cantidad positiva de productos");
+            return;
+        }
+        ProductoDelPedido pdp = new ProductoDelPedido(vista.obtenerProducto(), cantidad); 
+        for (ProductoDelPedido p : pdpLista)
+            if (p.equals(pdp)) p.asignarCantidad(pdp.verCantidad());
+        if(!pdpLista.contains(pdp)) pdpLista.add(pdp);
+        vista.dispose();
     }
 
     @Override
     public void btnCancelarClic(ActionEvent evt) {
-        
+        vista.dispose();
     }
     
 }

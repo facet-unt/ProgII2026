@@ -7,9 +7,14 @@ package pedidos.vistas;
 import interfaces.IControladorAMPedido;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import javax.swing.JOptionPane;
+import pedidos.modelos.Estado;
 import pedidos.modelos.ModeloComboClientes;
 import pedidos.modelos.ModeloComboEstados;
+import pedidos.modelos.ModeloTablaProductoDelPedido;
 import pedidos.modelos.Pedido;
+import pedidos.modelos.ProductoDelPedido;
+import usuarios.modelos.Cliente;
 import usuarios.modelos.Usuario;
 
 /**
@@ -28,6 +33,7 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         this.setLocationRelativeTo(null);
         initComponents(); 
         ModeloComboEstados mce = new ModeloComboEstados();
+        this.comboEstados.setEditable(false);
         this.comboEstados.setModel(mce);
         this.comboClientes.setModel(modeloClientes);
     }
@@ -44,10 +50,45 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         txtFecha.setEditable(false);
         txtHora.setText( p.verFechaHora().toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm")));
         txtHora.setEditable(false);
+        comboEstados.setEditable(true);
         comboClientes.setSelectedItem(p.verCliente());
         comboEstados.setSelectedItem(p.verEstado());
     }
-
+    
+    public void cargarTabla(List<ProductoDelPedido> pdp) {
+        ModeloTablaProductoDelPedido modelo = (ModeloTablaProductoDelPedido) tablaProductosDelPedido.getModel();
+        modelo.setProductoDelPedido(pdp);
+    }
+    public ProductoDelPedido obtenerProductoDelPedidoSeleccionado() {
+        int fila = tablaProductosDelPedido.getSelectedRow();
+        ModeloTablaProductoDelPedido modelo = (ModeloTablaProductoDelPedido) tablaProductosDelPedido.getModel();
+        return modelo.getProductoDelPedido(fila);
+    }
+    
+    
+    public boolean confirmar(String texto) {
+        String[] botones = {"Aceptar", "Cancelar"};
+        int opcion = JOptionPane.showOptionDialog(this, texto, "Confirmar",
+                JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE,
+                null, botones, botones[1]);
+        return opcion == 0;
+    }
+    public void mostrarMensaje(String texto) {
+        JOptionPane.showMessageDialog(this, texto, "Aviso", JOptionPane.INFORMATION_MESSAGE);
+    }    
+    
+    public String obtenerFecha() {
+        return txtFecha.getText();
+    }
+    public String obtenerHora() {
+        return txtHora.getText();
+    }
+    public Cliente obtenerCliente() {
+        return (Cliente) comboClientes.getSelectedItem();
+    }
+    public Estado obtenerEstado() {
+        return (Estado) comboEstados.getSelectedItem();
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -68,7 +109,7 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         comboEstados = new javax.swing.JComboBox<>();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tablaProductosDelPedido = new javax.swing.JTable();
         btnPDPAgregar = new javax.swing.JButton();
         btnPDPModificar = new javax.swing.JButton();
         btnPDPEliminar = new javax.swing.JButton();
@@ -98,29 +139,11 @@ public class VentanaAMPedido extends javax.swing.JDialog {
 
         jPanel1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)), javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED)));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null},
-                {null, null},
-                {null, null},
-                {null, null}
-            },
-            new String [] {
-                "Producto", "Cantidad"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                true, false
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        jScrollPane1.setViewportView(jTable1);
-        if (jTable1.getColumnModel().getColumnCount() > 0) {
-            jTable1.getColumnModel().getColumn(0).setResizable(false);
-            jTable1.getColumnModel().getColumn(1).setResizable(false);
+        tablaProductosDelPedido.setModel(new pedidos.modelos.ModeloTablaProductoDelPedido());
+        jScrollPane1.setViewportView(tablaProductosDelPedido);
+        if (tablaProductosDelPedido.getColumnModel().getColumnCount() > 0) {
+            tablaProductosDelPedido.getColumnModel().getColumn(0).setResizable(false);
+            tablaProductosDelPedido.getColumnModel().getColumn(1).setResizable(false);
         }
 
         btnPDPAgregar.setText("Agregar");
@@ -277,7 +300,7 @@ public class VentanaAMPedido extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tablaProductosDelPedido;
     private javax.swing.JTextField txtFecha;
     private javax.swing.JTextField txtHora;
     private javax.swing.JTextField txtNumero;

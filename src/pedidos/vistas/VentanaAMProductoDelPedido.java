@@ -5,6 +5,10 @@
 package pedidos.vistas;
 
 import interfaces.IControladorAMProductoDelPedido;
+import javax.swing.JOptionPane;
+import pedidos.modelos.ModeloComboProductos;
+import pedidos.modelos.ProductoDelPedido;
+import productos.modelos.Producto;
 
 /**
  *
@@ -13,6 +17,7 @@ import interfaces.IControladorAMProductoDelPedido;
 public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
     
     private final IControladorAMProductoDelPedido controlador;
+    private final ModeloComboProductos modeloProductos = new ModeloComboProductos();
     
     
     public VentanaAMProductoDelPedido(VentanaAMPedido ventana, IControladorAMProductoDelPedido controlador) {
@@ -20,8 +25,28 @@ public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
         this.controlador = controlador;
         this.setLocationRelativeTo(null);
         initComponents(); 
+        this.comboProductos.setModel(modeloProductos);
+    }
+    public String obtenerCantidad() {
+        return txtCant.getText().trim();
     }
 
+    public Producto obtenerProducto() {
+        Object sel = comboProductos.getSelectedItem();
+System.out.println(sel == null ? "null" : sel.getClass());
+        return (Producto) comboProductos.getSelectedItem();
+    }
+    
+    public void mostrarMensaje(String texto) {
+        JOptionPane.showMessageDialog(this, texto, "Aviso", JOptionPane.INFORMATION_MESSAGE);
+    }
+    
+    public void modificarProductoDelPedido(ProductoDelPedido p){
+        txtCant.setText(String.valueOf(p.verCantidad()));
+        comboProductos.setSelectedItem(p.verProducto());
+        comboProductos.setEditable(false);
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -32,9 +57,9 @@ public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
     private void initComponents() {
 
         jLabel1 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        comboProductos = new javax.swing.JComboBox<>();
         jLabel2 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        txtCant = new javax.swing.JTextField();
         btnPDPAceptar = new javax.swing.JButton();
         btnPDPCancelar = new javax.swing.JButton();
 
@@ -42,13 +67,18 @@ public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
 
         jLabel1.setText("Producto");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        comboProductos.setModel(comboProductos.getModel());
+        comboProductos.addActionListener(this::comboProductosActionPerformed);
 
         jLabel2.setText("Cantidad");
 
+        txtCant.addActionListener(this::txtCantActionPerformed);
+
         btnPDPAceptar.setText("Aceptar");
+        btnPDPAceptar.addActionListener(this::btnPDPAceptarClic);
 
         btnPDPCancelar.setText("Cancelar");
+        btnPDPCancelar.addActionListener(this::btnPDPCancelarClic);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -60,11 +90,11 @@ public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(comboProductos, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField1)))
+                        .addComponent(txtCant)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -79,11 +109,11 @@ public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(comboProductos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtCant, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnPDPAceptar)
@@ -94,13 +124,29 @@ public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void txtCantActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCantActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtCantActionPerformed
+
+    private void btnPDPAceptarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPDPAceptarClic
+        controlador.btnAceptarClic(evt);
+    }//GEN-LAST:event_btnPDPAceptarClic
+
+    private void btnPDPCancelarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPDPCancelarClic
+        controlador.btnCancelarClic(evt);
+    }//GEN-LAST:event_btnPDPCancelarClic
+
+    private void comboProductosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboProductosActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_comboProductosActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnPDPAceptar;
     private javax.swing.JButton btnPDPCancelar;
-    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JComboBox<Producto> comboProductos;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTextField txtCant;
     // End of variables declaration//GEN-END:variables
 }

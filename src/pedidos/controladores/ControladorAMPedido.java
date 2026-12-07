@@ -8,10 +8,18 @@ import interfaces.IControladorAMPedido;
 import interfaces.IGestorPedidos;
 import interfaces.IGestorUsuarios;
 import java.awt.event.ActionEvent;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
+import java.util.List;
 import pedidos.modelos.GestorPedidos;
 import pedidos.modelos.Pedido;
+import pedidos.modelos.ProductoDelPedido;
 import pedidos.vistas.VentanaAMPedido;
 import pedidos.vistas.VentanaPedidos;
+import usuarios.modelos.Cliente;
 import usuarios.modelos.GestorUsuarios;
 
 /**
@@ -23,6 +31,7 @@ public class ControladorAMPedido implements IControladorAMPedido {
     private IGestorPedidos gestor;
     private IGestorUsuarios gu;
     private VentanaAMPedido vista;
+    private List<ProductoDelPedido> pdp = new ArrayList<>(); 
     
     public ControladorAMPedido(VentanaPedidos ventana) {
         this.gestor = GestorPedidos.instanciar();
@@ -43,23 +52,41 @@ public class ControladorAMPedido implements IControladorAMPedido {
     
     @Override
     public void btnAgregarClic(ActionEvent evt) {
-        ControladorAMProductoDelPedido controladorAMProductoDelPedido = new ControladorAMProductoDelPedido(vista);
+        ControladorAMProductoDelPedido controladorAMProductoDelPedido = new ControladorAMProductoDelPedido(vista, pdp);
         controladorAMProductoDelPedido.mostrar();
+        vista.cargarTabla(pdp);
     }
 
     @Override
     public void btnModificarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        ControladorAMProductoDelPedido controladorAMProductoDelPedido = new ControladorAMProductoDelPedido(vista, pdp);
+        controladorAMProductoDelPedido.mostrarMod(vista.obtenerProductoDelPedidoSeleccionado());
+        vista.cargarTabla(pdp);       
     }
 
     @Override
     public void btnQuitarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        ProductoDelPedido p = vista.obtenerProductoDelPedidoSeleccionado();
+        if (vista.confirmar("Eliminar el Producto " + p.verProducto() + " ?")){
+            pdp.remove(p);
+            vista.cargarTabla(pdp);
+        }    
+        else vista.cargarTabla(pdp);
     }
 
     @Override
     public void btnAceptarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm");
+        try {
+            LocalDate fecha = LocalDate.parse(vista.obtenerFecha(), FORMATO_FECHA);
+            LocalTime hora = LocalTime.parse(vista.obtenerHora(), FORMATO_HORA);
+            Cliente c = vista.obtenerCliente();
+            gestor.crearPedido(fecha, hora, pdp, c);
+        } catch (DateTimeParseException e) {
+            vista.mostrarMensaje("Fecha (dd/MM/aaaa) u hora (HH:mm) inválida");
+            return;
+        }
     }
 
     @Override

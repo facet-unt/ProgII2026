@@ -45,12 +45,12 @@ public class ModeloTablaPedidos extends AbstractTableModel {
     @Override
     public Object getValueAt(int fila, int col) {
         Pedido p = pedidos.get(fila);
-        switch (col) {
-            case 0: return p.verNumero();
-            case 1: return p.verFechaHora().toLocalDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-            case 2: return p.verFechaHora().toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm"));
-            case 3: return p.verCliente();
-            default: return p.verEstado();
-        }
+        return switch (col) {
+            case 0 -> p.verNumero();
+            case 1 -> p.verFechaHora().toLocalDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+            case 2 -> p.verFechaHora().toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm"));
+            case 3 -> p.verCliente();
+            default -> p.verEstado();
+        };
     }
 }

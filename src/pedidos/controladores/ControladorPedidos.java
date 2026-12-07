@@ -50,7 +50,7 @@ public class ControladorPedidos implements IControladorPedidos {
     @Override
     public void btnCancelarClic(ActionEvent evt) {
         Pedido p = vista.obtenerPedidoSeleccionado();
-        if (vista.confirmar("Eliminar el producto " + p.verNumero() + " ?")){
+        if (vista.confirmar("Eliminar el pedido " + p.verNumero() + " ?")){
             gestor.cancelarPedido(gestor.obtenerPedido(p.verNumero()));
             vista.cargarTabla(gestor.verPedidos());
         }    

@@ -71,13 +71,6 @@ public class VentanaPedidos extends JDialog{
 
         tablaPedidos.setModel(new pedidos.modelos.ModeloTablaPedidos());
         jScrollPane1.setViewportView(tablaPedidos);
-        if (tablaPedidos.getColumnModel().getColumnCount() > 0) {
-            tablaPedidos.getColumnModel().getColumn(0).setResizable(false);
-            tablaPedidos.getColumnModel().getColumn(1).setResizable(false);
-            tablaPedidos.getColumnModel().getColumn(2).setResizable(false);
-            tablaPedidos.getColumnModel().getColumn(3).setResizable(false);
-            tablaPedidos.getColumnModel().getColumn(4).setResizable(false);
-        }
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
