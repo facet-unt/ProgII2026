@@ -5,7 +5,11 @@
 package pedidos.vistas;
 
 import interfaces.IControladorPedidos;
+import java.util.List;
 import javax.swing.JDialog;
+import javax.swing.JOptionPane;
+import pedidos.modelos.ModeloTablaPedidos;
+import pedidos.modelos.Pedido;
 import principal.vistas.VentanaPrincipal;
 
 /**
@@ -24,6 +28,28 @@ public class VentanaPedidos extends JDialog{
         initComponents(); 
     }
 
+    public void cargarTabla(List<Pedido> pedidos) {
+        ModeloTablaPedidos modelo = (ModeloTablaPedidos) tablaPedidos.getModel();
+        modelo.setPedidos(pedidos);
+    }
+    
+    public Pedido obtenerPedidoSeleccionado() {
+        int fila = tablaPedidos.getSelectedRow();
+        ModeloTablaPedidos modelo = (ModeloTablaPedidos) tablaPedidos.getModel();
+        return modelo.getPedido(fila);
+    }
+    
+    public void mostrarMensaje(String texto) {
+        JOptionPane.showMessageDialog(this, texto, "Aviso", JOptionPane.INFORMATION_MESSAGE);
+    }
+    
+    public boolean confirmar(String texto) {
+        String[] botones = {"Aceptar", "Cancelar"};
+        int opcion = JOptionPane.showOptionDialog(this, texto, "Confirmar",
+                JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE,
+                null, botones, botones[1]);
+        return opcion == 0;
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -35,40 +61,22 @@ public class VentanaPedidos extends JDialog{
 
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tablaPedidos = new javax.swing.JTable();
         btnPedidoNuevo = new javax.swing.JButton();
-        btnPedidoBorrar = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
+        btnPedidoCancelar = new javax.swing.JButton();
+        btnPedidoModificar = new javax.swing.JButton();
+        btnPedidoVolver = new javax.swing.JButton();
 
         jPanel1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
-            },
-            new String [] {
-                "Numero", "Fecha", "Hora", "Cliente", "Estado"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false, false
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        jScrollPane1.setViewportView(jTable1);
-        if (jTable1.getColumnModel().getColumnCount() > 0) {
-            jTable1.getColumnModel().getColumn(0).setResizable(false);
-            jTable1.getColumnModel().getColumn(1).setResizable(false);
-            jTable1.getColumnModel().getColumn(2).setResizable(false);
-            jTable1.getColumnModel().getColumn(3).setResizable(false);
-            jTable1.getColumnModel().getColumn(4).setResizable(false);
+        tablaPedidos.setModel(new pedidos.modelos.ModeloTablaPedidos());
+        jScrollPane1.setViewportView(tablaPedidos);
+        if (tablaPedidos.getColumnModel().getColumnCount() > 0) {
+            tablaPedidos.getColumnModel().getColumn(0).setResizable(false);
+            tablaPedidos.getColumnModel().getColumn(1).setResizable(false);
+            tablaPedidos.getColumnModel().getColumn(2).setResizable(false);
+            tablaPedidos.getColumnModel().getColumn(3).setResizable(false);
+            tablaPedidos.getColumnModel().getColumn(4).setResizable(false);
         }
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -91,12 +99,14 @@ public class VentanaPedidos extends JDialog{
         btnPedidoNuevo.setText("Nuevo");
         btnPedidoNuevo.addActionListener(this::btnNuevoClic);
 
-        btnPedidoBorrar.setText("Cancelar");
-        btnPedidoBorrar.addActionListener(this::btnCancelarClic);
+        btnPedidoCancelar.setText("Cancelar");
+        btnPedidoCancelar.addActionListener(this::btnCancelarClic);
 
-        jButton4.setText("Modificar");
+        btnPedidoModificar.setText("Modificar");
+        btnPedidoModificar.addActionListener(this::btnModificarClic);
 
-        jButton5.setText("Volver");
+        btnPedidoVolver.setText("Volver");
+        btnPedidoVolver.addActionListener(this::btnVolverClic);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -107,10 +117,10 @@ public class VentanaPedidos extends JDialog{
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jButton4, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnPedidoBorrar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnPedidoModificar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnPedidoCancelar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnPedidoNuevo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnPedidoVolver, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(30, 30, 30))
         );
         layout.setVerticalGroup(
@@ -123,11 +133,11 @@ public class VentanaPedidos extends JDialog{
                         .addGap(9, 9, 9)
                         .addComponent(btnPedidoNuevo)
                         .addGap(18, 18, 18)
-                        .addComponent(btnPedidoBorrar)
+                        .addComponent(btnPedidoCancelar)
                         .addGap(18, 18, 18)
-                        .addComponent(jButton4)
+                        .addComponent(btnPedidoModificar)
                         .addGap(179, 179, 179)
-                        .addComponent(jButton5)
+                        .addComponent(btnPedidoVolver)
                         .addGap(0, 48, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -143,16 +153,24 @@ public class VentanaPedidos extends JDialog{
         controlador.btnCancelarClic(evt);
     }//GEN-LAST:event_btnCancelarClic
 
+    private void btnModificarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarClic
+        controlador.btnModificarClic(evt);
+    }//GEN-LAST:event_btnModificarClic
+
+    private void btnVolverClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverClic
+        controlador.btnVolverClic(evt);
+    }//GEN-LAST:event_btnVolverClic
+
     /**
      * @param args the command line arguments
      */
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnPedidoBorrar;
+    private javax.swing.JButton btnPedidoCancelar;
+    private javax.swing.JButton btnPedidoModificar;
     private javax.swing.JButton btnPedidoNuevo;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
+    private javax.swing.JButton btnPedidoVolver;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tablaPedidos;
     // End of variables declaration//GEN-END:variables
 }

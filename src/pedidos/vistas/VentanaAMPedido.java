@@ -5,6 +5,12 @@
 package pedidos.vistas;
 
 import interfaces.IControladorAMPedido;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import pedidos.modelos.ModeloComboClientes;
+import pedidos.modelos.ModeloComboEstados;
+import pedidos.modelos.Pedido;
+import usuarios.modelos.Usuario;
 
 /**
  *
@@ -12,6 +18,7 @@ import interfaces.IControladorAMPedido;
  */
 public class VentanaAMPedido extends javax.swing.JDialog {
     
+    private final ModeloComboClientes modeloClientes = new ModeloComboClientes();
     private final IControladorAMPedido controlador;
     
     
@@ -20,6 +27,24 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         this.controlador = controlador;
         this.setLocationRelativeTo(null);
         initComponents(); 
+        ModeloComboEstados mce = new ModeloComboEstados();
+        this.comboEstados.setModel(mce);
+        this.comboClientes.setModel(modeloClientes);
+    }
+    
+    public void cargarClientes(List<Usuario> clientes) {
+        modeloClientes.addAll(clientes);
+    }
+    
+    public void modificarPedido(Pedido p){
+        txtNumero.setText(String.valueOf(p.verNumero()));
+        txtNumero.setEditable(false);
+        txtFecha.setText(p.verFechaHora().toLocalDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        txtFecha.setEditable(false);
+        txtHora.setText( p.verFechaHora().toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm")));
+        txtHora.setEditable(false);
+        comboClientes.setSelectedItem(p.verCliente());
+        comboEstados.setSelectedItem(p.verEstado());
     }
 
     /**
@@ -36,10 +61,10 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField3 = new javax.swing.JTextField();
-        jTextField4 = new javax.swing.JTextField();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        txtNumero = new javax.swing.JTextField();
+        txtFecha = new javax.swing.JTextField();
+        txtHora = new javax.swing.JTextField();
+        comboEstados = new javax.swing.JComboBox<>();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
@@ -48,7 +73,7 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         btnPDPEliminar = new javax.swing.JButton();
         btnAMPedidoAceptar = new javax.swing.JButton();
         btnAMPedidoCancelar = new javax.swing.JButton();
-        jComboBox2 = new javax.swing.JComboBox<>();
+        comboClientes = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -67,8 +92,8 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel5.setText("Estado");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jComboBox1.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        comboEstados.setModel(comboEstados.getModel());
+        comboEstados.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
         jPanel1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)), javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED)));
 
@@ -98,11 +123,13 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         }
 
         btnPDPAgregar.setText("Agregar");
+        btnPDPAgregar.addActionListener(this::btnAgregarClic);
 
         btnPDPModificar.setText("Modificar");
         btnPDPModificar.addActionListener(this::btnPDPModificarActionPerformed);
 
-        btnPDPEliminar.setText("Eliminar");
+        btnPDPEliminar.setText("Quitar");
+        btnPDPEliminar.addActionListener(this::btnQuitarClic);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -133,11 +160,15 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         );
 
         btnAMPedidoAceptar.setText("Aceptar");
+        btnAMPedidoAceptar.addActionListener(this::btnAceptarClic);
 
         btnAMPedidoCancelar.setText("Cancelar");
+        btnAMPedidoCancelar.addActionListener(this::btnCancelarClic);
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jComboBox2.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        comboClientes.setModel(comboClientes.getModel());
+        comboClientes.setSelectedItem(comboClientes);
+        comboClientes.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        comboClientes.addActionListener(this::comboClientesActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -152,22 +183,22 @@ public class VentanaAMPedido extends javax.swing.JDialog {
                             .addComponent(jLabel2))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jTextField1)
-                            .addComponent(jComboBox2, 0, 230, Short.MAX_VALUE))
+                            .addComponent(txtNumero)
+                            .addComponent(comboClientes, 0, 230, Short.MAX_VALUE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jLabel4)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(jLabel3)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jTextField4))
+                                .addComponent(txtHora))
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jLabel5)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jComboBox1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                                .addComponent(comboEstados, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                     .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
@@ -185,15 +216,15 @@ public class VentanaAMPedido extends javax.swing.JDialog {
                     .addComponent(jLabel1)
                     .addComponent(jLabel3)
                     .addComponent(jLabel4)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtNumero, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtHora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
                     .addComponent(jLabel5)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(comboEstados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(comboClientes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -210,14 +241,34 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnPDPModificarActionPerformed
 
+    private void comboClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboClientesActionPerformed
+            // TODO add your handling code here:
+    }//GEN-LAST:event_comboClientesActionPerformed
+
+    private void btnAgregarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarClic
+        controlador.btnAgregarClic(evt);
+    }//GEN-LAST:event_btnAgregarClic
+
+    private void btnQuitarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarClic
+        controlador.btnQuitarClic(evt);
+    }//GEN-LAST:event_btnQuitarClic
+
+    private void btnAceptarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAceptarClic
+        controlador.btnAceptarClic(evt);
+    }//GEN-LAST:event_btnAceptarClic
+
+    private void btnCancelarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarClic
+        controlador.btnCancelarClic(evt);
+    }//GEN-LAST:event_btnCancelarClic
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAMPedidoAceptar;
     private javax.swing.JButton btnAMPedidoCancelar;
     private javax.swing.JButton btnPDPAgregar;
     private javax.swing.JButton btnPDPEliminar;
     private javax.swing.JButton btnPDPModificar;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JComboBox<String> jComboBox2;
+    private javax.swing.JComboBox<String> comboClientes;
+    private javax.swing.JComboBox<String> comboEstados;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -226,8 +277,8 @@ public class VentanaAMPedido extends javax.swing.JDialog {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
+    private javax.swing.JTextField txtFecha;
+    private javax.swing.JTextField txtHora;
+    private javax.swing.JTextField txtNumero;
     // End of variables declaration//GEN-END:variables
 }

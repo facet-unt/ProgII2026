@@ -147,7 +147,8 @@ public String borrarProducto(Producto producto) {
         this.guardarArchivo();
         return PRODUCTO_BORRADO;
     }
-    
+
+@Override
 public void abrirArchivo(){
    File f = new File(NOMBRE_ARCHIVO);
         if (f.exists()) {
@@ -175,10 +176,12 @@ public void abrirArchivo(){
         }
     }
 
+@Override
 public String aCSV(Producto p) {
     return p.verCodigo() + SEPARADOR + p.verDescripcion() + SEPARADOR + p.verPrecio() + SEPARADOR + p.verCategoria() + SEPARADOR + p.verEstado();
 }
 
+@Override
 public void guardarArchivo(){
     File f = new File(NOMBRE_ARCHIVO);
         if (f.exists()) {

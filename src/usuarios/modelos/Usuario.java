@@ -60,6 +60,8 @@ public abstract class Usuario implements Comparable<Usuario> {
     System.out.println("Correo: " + correo + " | Clave: " + clave);
     }
     
+    public abstract Perfil verPerfil();
+    
     @Override
     public int compareTo(Usuario u){
         if(this.verApellido().equals(u.verApellido())){

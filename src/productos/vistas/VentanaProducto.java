@@ -36,27 +36,27 @@ public class VentanaProducto extends JDialog{
     }
     
     public boolean confirmar(String texto) {
-    String[] botones = {"Aceptar", "Cancelar"};
-    int opcion = JOptionPane.showOptionDialog(this, texto, "Confirmar",
-            JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE,
-            null, botones, botones[1]);
-    return opcion == 0;
+        String[] botones = {"Aceptar", "Cancelar"};
+        int opcion = JOptionPane.showOptionDialog(this, texto, "Confirmar",
+                JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE,
+                null, botones, botones[1]);
+        return opcion == 0;
     }
     
     
     public void mostrarMensaje(String texto) {
-    JOptionPane.showMessageDialog(this, texto, "Aviso", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this, texto, "Aviso", JOptionPane.INFORMATION_MESSAGE);
     }
     
     
     public Producto obtenerProductoSeleccionado() {
-    int fila = tablaProductos.getSelectedRow();
-    ModeloTablaProductos modelo = (ModeloTablaProductos) tablaProductos.getModel();
-    return modelo.getProducto(fila);
+        int fila = tablaProductos.getSelectedRow();
+        ModeloTablaProductos modelo = (ModeloTablaProductos) tablaProductos.getModel();
+        return modelo.getProducto(fila);
     }
     
     public String obtenerDescripcion() {
-    return txtDescripcion.getText();
+        return txtDescripcion.getText();
     }
     /**
      * This method is called from within the constructor to initialize the form.

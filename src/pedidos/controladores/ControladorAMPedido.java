@@ -8,6 +8,7 @@ import interfaces.IControladorAMPedido;
 import interfaces.IGestorPedidos;
 import java.awt.event.ActionEvent;
 import pedidos.modelos.GestorPedidos;
+import pedidos.modelos.Pedido;
 import pedidos.vistas.VentanaAMPedido;
 import pedidos.vistas.VentanaPedidos;
 
@@ -28,6 +29,11 @@ public class ControladorAMPedido implements IControladorAMPedido {
     public void mostrar(){
         vista.setVisible(true);
     }
+    
+    public void mostrarMod(Pedido p){
+        vista.modificarPedido(p);
+        vista.setVisible(true);
+    } 
     
     @Override
     public void btnAgregarClic(ActionEvent evt) {

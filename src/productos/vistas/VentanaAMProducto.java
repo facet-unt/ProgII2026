@@ -6,12 +6,14 @@
 package productos.vistas;
 
 import interfaces.IControladorAMProducto;
+import java.util.List;
 import javax.swing.JDialog;
 import productos.modelos.Categoria;
 import productos.modelos.Estado;
 import productos.modelos.ModeloComboCategorias;
 import productos.modelos.ModeloComboEstados;
 import productos.modelos.Producto;
+import usuarios.modelos.Usuario;
 
 public class VentanaAMProducto extends JDialog {
     
@@ -36,7 +38,9 @@ public class VentanaAMProducto extends JDialog {
         comboCategorias.setSelectedItem(p.verCategoria());
         comboEstado.setSelectedItem(p.verEstado());
     }
-            
+    
+    
+
           
     public String obtenerCodigo() {
     return txtCodigo.getText().trim();

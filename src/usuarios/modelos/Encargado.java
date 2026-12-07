@@ -23,5 +23,9 @@ public class Encargado extends Usuario {
         System.out.println("DATOS DEL ENCARGADO");
         super.mostrar();
     }
+    @Override
+    public Perfil verPerfil(){
+        return Perfil.ENCARGADO;
+    }    
 }
 

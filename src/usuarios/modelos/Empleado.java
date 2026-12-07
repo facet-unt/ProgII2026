@@ -23,4 +23,9 @@ public class Empleado extends Usuario {
         System.out.println("DATOS DEL EMPLEADO");
         super.mostrar();
     }
+    
+    @Override
+    public Perfil verPerfil(){
+        return Perfil.EMPLEADO;
+    }
 }

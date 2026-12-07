@@ -44,10 +44,10 @@ public class ControladorAMProducto implements IControladorAMProducto {
         float precio = Float.parseFloat(vista.obtenerPrecio());
         Categoria categoria = vista.obtenerCategoria();
         Estado estado = vista.obtenerEstado();
-        
         if (gestor.crearProducto(codigo, descripcion, precio, categoria, estado).equals(gestor.PRODUCTOS_DUPLICADOS)){
             gestor.modificarProducto(gestor.obtenerProducto(codigo), codigo, descripcion, precio, categoria, estado);
         }
+        this.vista.dispose();
     }
 
     @Override

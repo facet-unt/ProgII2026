@@ -39,6 +39,12 @@ public class Cliente extends Usuario {
         System.out.println("DATOS DEL CLIENTE");
         super.mostrar();
     }
+    
+    @Override
+    public Perfil verPerfil(){
+        return Perfil.CLIENTE;
+    }
+
 }
     
 

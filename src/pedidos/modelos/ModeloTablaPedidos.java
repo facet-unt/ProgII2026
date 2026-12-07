@@ -2,35 +2,36 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package productos.modelos;
+package pedidos.modelos;
 
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
 
 
-public class ModeloTablaProductos extends AbstractTableModel {
-    private List<Producto> productos = new ArrayList<>();
-    private final String[] columnas = {"Código", "Categoría", "Descripción", "Precio", "Estado"};
+public class ModeloTablaPedidos extends AbstractTableModel {
+    private List<Pedido> pedidos = new ArrayList<>();
+    private final String[] columnas = {"Numero", "Fecha", "Hora", "Cliente", "Estado"};
 
-    public ModeloTablaProductos(){}
+    public ModeloTablaPedidos(){}
     
-    public void setProductos(List<Producto> productos) {
-        this.productos = productos;
+    public void setPedidos(List<Pedido> pedidos) {
+        this.pedidos = pedidos;
         fireTableDataChanged();               // avisa a la tabla que se redibuje
     }
     
-    public Producto getProducto(int fila) {
-    if (fila < 0 || fila >= productos.size()) {
+    public Pedido getPedido(int fila) {
+    if (fila < 0 || fila >= pedidos.size()) {
         return null;
     }
-    return productos.get(fila);
+    return pedidos.get(fila);
     }
     
     @Override
     public int getRowCount(){
-        return productos.size();
+        return pedidos.size();
     }
     @Override
     public int getColumnCount() {
@@ -43,12 +44,12 @@ public class ModeloTablaProductos extends AbstractTableModel {
 
     @Override
     public Object getValueAt(int fila, int col) {
-        Producto p = productos.get(fila);
+        Pedido p = pedidos.get(fila);
         switch (col) {
-            case 0: return p.verCodigo();
-            case 1: return p.verCategoria();
-            case 2: return p.verDescripcion();
-            case 3: return p.verPrecio();
+            case 0: return p.verNumero();
+            case 1: return p.verFechaHora().toLocalDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+            case 2: return p.verFechaHora().toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm"));
+            case 3: return p.verCliente();
             default: return p.verEstado();
         }
     }

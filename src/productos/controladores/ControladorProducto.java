@@ -55,7 +55,6 @@ public class ControladorProducto implements IControladorProductos {
         if (p == null) vista.mostrarMensaje("Seleccionar un producto");
         controlAMProd.mostrarMod(gestor.obtenerProducto(p.verCodigo()));
         vista.cargarTabla(gestor.menu());
-        
     }
 
     @Override

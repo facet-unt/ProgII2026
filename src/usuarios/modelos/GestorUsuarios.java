@@ -10,9 +10,16 @@ package usuarios.modelos;
 import interfaces.IGestorPedidos;
 import java.util.List;
 import interfaces.IGestorUsuarios;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import pedidos.modelos.GestorPedidos;
+import productos.modelos.Producto;
 public class GestorUsuarios implements IGestorUsuarios{
     
     private static GestorUsuarios gestor;
@@ -57,15 +64,9 @@ public class GestorUsuarios implements IGestorUsuarios{
 
         Usuario nuevoUsuario = null;
         switch (perfil) {
-            case CLIENTE:
-                nuevoUsuario = new Cliente(correo, clave, apellido, nombre);
-                break;
-            case EMPLEADO:
-                nuevoUsuario = new Empleado(correo, clave, apellido, nombre);
-                break;
-            case ENCARGADO:
-                nuevoUsuario = new Encargado(correo, clave, apellido, nombre);
-                break;
+            case CLIENTE -> nuevoUsuario = new Cliente(correo, clave, apellido, nombre);
+            case EMPLEADO -> nuevoUsuario = new Empleado(correo, clave, apellido, nombre);
+            case ENCARGADO -> nuevoUsuario = new Encargado(correo, clave, apellido, nombre);
         }
 
         if (this.usuarios.contains(nuevoUsuario)) {
@@ -80,6 +81,17 @@ public class GestorUsuarios implements IGestorUsuarios{
         Collections.sort(this.usuarios);
         return this.usuarios;
     }
+
+@Override
+    public List<Usuario> verClientes() {
+        List<Usuario> clientes = new ArrayList<>();
+        for (Usuario u : this.usuarios)
+            if(u instanceof Cliente){
+                clientes.add(u);
+            }
+        return clientes;
+    }
+    
 @Override
     public List<Usuario> buscarUsuarios(String apellido) {
         List<Usuario> encontrados = new ArrayList<>();
@@ -124,5 +136,60 @@ public class GestorUsuarios implements IGestorUsuarios{
     this.usuarios.remove(usuario);
     return USUARIO_BORRADO;
 }
+    
+@Override
+public void abrirArchivo(){
+   File f = new File(NOMBRE_ARCHIVO);
+        if (f.exists()) {
+            try (BufferedReader buff = new BufferedReader(new FileReader(f))) {
+                String linea;
+                while ((linea = buff.readLine()) != null) {
+                    String[] atributos = linea.split(SEPARADOR);
+                    Perfil perfil = Perfil.valueOf(atributos[0]);
+                    String nombre = atributos[1];
+                    String apellido = atributos[2];
+                    String correo = atributos[3];
+                    String clave = atributos[4];
+                    this.crearUsuario(correo, apellido, nombre, perfil, clave, clave);
+                }
+            } catch (IOException ioe) {
+                System.out.println(LECTURA_ERROR);
+            }
+        } else {
+            try {
+                if (f.getParentFile() != null && !f.getParentFile().exists()) {
+                    f.getParentFile().mkdirs();
+                }
+                f.createNewFile();
+                System.out.println(CREACION_OK);
+            } catch (IOException ex) {
+                System.out.println(CREACION_ERROR);
+            }
+        }
+    }
+
+@Override
+public String aCSV(Usuario u) {
+    return u.verPerfil() + SEPARADOR + u.verNombre() + SEPARADOR + u.verApellido() + SEPARADOR + u.verCorreo() + SEPARADOR + u.verClave();
 }
+
+@Override
+public void guardarArchivo(){
+    File f = new File(NOMBRE_ARCHIVO);
+        if (f.exists()) {
+            try (BufferedWriter buff = new BufferedWriter(new FileWriter(f))) {
+                for (Usuario u : this.usuarios) {
+                    String producto = aCSV(u);
+                    buff.write(producto);
+                    buff.newLine();
+                }
+            } catch (IOException ioe) {
+                System.out.println(ESCRITURA_ERROR);
+            }
+        }
+    }
+
+}
+
+
     
