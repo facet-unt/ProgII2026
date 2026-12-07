@@ -33,6 +33,7 @@ public class VentanaAMPedido extends javax.swing.JDialog {
     }
     
     public void cargarClientes(List<Usuario> clientes) {
+        modeloClientes.removeAllElements();
         modeloClientes.addAll(clientes);
     }
     

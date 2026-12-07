@@ -19,7 +19,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import pedidos.modelos.GestorPedidos;
-import productos.modelos.Producto;
 public class GestorUsuarios implements IGestorUsuarios{
     
     private static GestorUsuarios gestor;
@@ -73,8 +72,8 @@ public class GestorUsuarios implements IGestorUsuarios{
         if (this.usuarios.contains(nuevoUsuario)) {
             return USUARIOS_DUPLICADOS;
         }
-
         this.usuarios.add(nuevoUsuario);
+        this.guardarArchivo();
         return EXITO;
     }
 @Override
@@ -87,7 +86,7 @@ public class GestorUsuarios implements IGestorUsuarios{
     public List<Usuario> verClientes() {
         List<Usuario> clientes = new ArrayList<>();
         for (Usuario u : this.usuarios)
-            if(u instanceof Cliente){
+            if(u.verPerfil() == Perfil.CLIENTE){
                 clientes.add(u);
             }
         return clientes;
@@ -135,6 +134,7 @@ public class GestorUsuarios implements IGestorUsuarios{
     }
 
     this.usuarios.remove(usuario);
+    this.guardarArchivo();
     return USUARIO_BORRADO;
 }
     
@@ -171,7 +171,7 @@ public void abrirArchivo(){
                 String linea;
                 while ((linea = buff.readLine()) != null) {
                     String[] atributos = linea.split(SEPARADOR);
-                    Perfil perfil = Perfil.valueOf(atributos[0]);
+                    Perfil perfil = Perfil.valueOf(atributos[0].toUpperCase());
                     String nombre = atributos[1];
                     String apellido = atributos[2];
                     String correo = atributos[3];

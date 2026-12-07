@@ -6,11 +6,13 @@ package pedidos.controladores;
 
 import interfaces.IControladorAMPedido;
 import interfaces.IGestorPedidos;
+import interfaces.IGestorUsuarios;
 import java.awt.event.ActionEvent;
 import pedidos.modelos.GestorPedidos;
 import pedidos.modelos.Pedido;
 import pedidos.vistas.VentanaAMPedido;
 import pedidos.vistas.VentanaPedidos;
+import usuarios.modelos.GestorUsuarios;
 
 /**
  *
@@ -19,19 +21,23 @@ import pedidos.vistas.VentanaPedidos;
 public class ControladorAMPedido implements IControladorAMPedido {
 
     private IGestorPedidos gestor;
+    private IGestorUsuarios gu;
     private VentanaAMPedido vista;
     
     public ControladorAMPedido(VentanaPedidos ventana) {
         this.gestor = GestorPedidos.instanciar();
+        this.gu = GestorUsuarios.instanciar();
         this.vista = new VentanaAMPedido(ventana, this);
     }
 
     public void mostrar(){
+        vista.cargarClientes(gu.verClientes());
         vista.setVisible(true);
     }
     
     public void mostrarMod(Pedido p){
         vista.modificarPedido(p);
+        vista.cargarClientes(gu.verClientes());
         vista.setVisible(true);
     } 
     
