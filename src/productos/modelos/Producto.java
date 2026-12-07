@@ -117,8 +117,8 @@ public class Producto implements Comparable<Producto>{
     //                            ToString
     //====================================================================================     
     @Override
-    public String toString(){
-        return  "[1]" + descripcion + "\t" +     precio;
+    public String toString() {
+        return this.descripcion;
     }
     
     @Override

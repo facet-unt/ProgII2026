@@ -89,4 +89,11 @@ public abstract class Usuario {
     public int hashCode() {
         return Objects.hash(correo);
     }
+    //=============================================================================
+    //                                  toString
+    //=============================================================================
+    @Override
+    public String toString() {
+        return this.apellido + ", " + this.nombre;
+    }
 }
