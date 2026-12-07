@@ -95,11 +95,6 @@ public class VentanaAMProducto extends javax.swing.JDialog {
         jLabel1.setText("Descripción:");
 
         txtDescripcion.setToolTipText("Descripción del producto");
-        txtDescripcion.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtDescripcionActionPerformed(evt);
-            }
-        });
 
         jLabel2.setText("Precio:");
 
@@ -205,10 +200,6 @@ public class VentanaAMProducto extends javax.swing.JDialog {
     private void btnAceptarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAceptarClic
         controlador.btnAceptarClic(evt);
     }//GEN-LAST:event_btnAceptarClic
-
-    private void txtDescripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDescripcionActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtDescripcionActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

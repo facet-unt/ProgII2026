@@ -19,10 +19,6 @@ public enum Perfil {
     private Perfil(String descripcion) {
         this.descripcion = descripcion;
     }
-    
-    public String verDescripcion() {
-        return descripcion;
-    }
 
     @Override
     public String toString() {

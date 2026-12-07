@@ -22,16 +22,22 @@ public class ModeloTablaUsuarios extends AbstractTableModel{
         usuarios = gu.verUsuarios();
     }
     
-    public void refrescar (){
-        this.usuarios=gu.verUsuarios();
-        fireTableDataChanged();
-    }
-    
+    /**
+     * Actualiza la tabla para mostrar los usuarios contenidos en el
+     * List recibido
+     * @param usuariosBuscados 
+     */
     public void usuariosBuscados(List<Usuario> usuariosBuscados){
         this.usuarios = usuariosBuscados;
         fireTableDataChanged();
     }
     
+    /**
+     * Recibe la posicion de una fila y devuelve el usuario
+     * ubicado en esa fila
+     * @param fila
+     * @return Usuario en la fila especificada 
+     */
     public Usuario verUsuarioPorFila (int fila){
         if(fila<0 || fila>=usuarios.size())
             return null;

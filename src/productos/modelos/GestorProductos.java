@@ -33,7 +33,7 @@ public class GestorProductos implements IGestorProductos {
     private static final String NOMBRE_ARCHIVO = "Productos.txt";
     private static final String SEPARADOR = ";";
     private File archivo = new File (NOMBRE_ARCHIVO);
-    private ArrayList<Producto> productos =new ArrayList<>();
+    private List<Producto> productos =new ArrayList<>();
     private static GestorProductos gestor;
  
     private GestorProductos(){
@@ -110,7 +110,7 @@ public class GestorProductos implements IGestorProductos {
     /**
      * Busca los productos cuya descripción coincida, total o parcialmente, con la especificada.
      * @param descripcion La descripción del producto.
-     * @return Un ArrayList de productos coincidentes.
+     * @return Un List de productos coincidentes.
      */
     @Override
     public List<Producto> buscarProductos(String descripcion){
@@ -137,7 +137,7 @@ public class GestorProductos implements IGestorProductos {
     /**
      * Devuelve los productos con la categoría especifiacada.
      * @param categoria La categoría del producto.
-     * @return Un ArrayList de productos.
+     * @return Un List de productos.
      */
     @Override
     public List<Producto> verProductosPorCategoria(Categoria categoria){
@@ -185,7 +185,16 @@ public class GestorProductos implements IGestorProductos {
         return EXITO_BORRAR;
     }
     
-    //Métodos para hacer los distintos controles
+    /**
+     * Realiza los controles necesarios para validar o no los datos recibidos
+     * @param codigo
+     * @param descripcion
+     * @param categoria
+     * @param estado
+     * @param precio
+     * @param productoAExcluir
+     * @return Resultado de la validacion
+     */
     private String validarDatos(int codigo, String descripcion, Categoria categoria, Estado estado, float precio, Producto productoAExcluir){
         if(codigo<1)
             return ERROR_CODIGO;
@@ -222,7 +231,7 @@ public class GestorProductos implements IGestorProductos {
      */
     private void escribirArchivo(){
         try(BufferedWriter bw =new BufferedWriter (new FileWriter(archivo))){ //Apertura con buffer y cierre automático.
-            for(Producto pro : productos){ //Recorre uno por uno cada objeto Producto que está guardado en el ArrayList productos.
+            for(Producto pro : productos){ //Recorre uno por uno cada objeto Producto que está guardado en el List productos.
                 bw.write(pro.verCodigo() + SEPARADOR + pro.verDescripcion() + SEPARADOR + pro.verCategoria() + SEPARADOR + pro.verEstado() + SEPARADOR + pro.verPrecio());
                 //Concatena los 5 atributos del producto separados por ";" (SEPARADOR), formando una cadena de texto.
                 bw.newLine(); //Salto de linea.
@@ -266,7 +275,12 @@ public class GestorProductos implements IGestorProductos {
             }
     }
     
-    private Categoria convertirCategoria(String texto){ //Método auxiliar para convertir un String a enum de tipo Categoria.
+    /**
+     * Método auxiliar para convertir un String a enum de tipo Categoria.
+     * @param texto
+     * @return El texto convertido en el valor adecuado de Categoría
+     */
+    private Categoria convertirCategoria(String texto){
         switch(texto.trim()){
             case "Entrada":
             case "ENTRADA":
@@ -281,7 +295,13 @@ public class GestorProductos implements IGestorProductos {
                 return null;
         }         
     }
-    private Estado convertirEstado(String texto){ //Método auxiliar para convertir un String a enum de tipo Estado.
+    
+    /**
+     * Método auxiliar para convertir un String a enum de tipo Estado.
+     * @param texto
+     * @return El texto convertido en el valor adecuado de Estado
+     */
+    private Estado convertirEstado(String texto){
         switch (texto.trim()){
             case "Disponible":
             case "DISPONIBLE":

@@ -43,6 +43,11 @@ public class ControladorAMUsuario implements IControladorAMUsuario {
         this.ventana.setLocationRelativeTo(null);
         this.ventana.setVisible(true);
     }
+    
+    /**
+     * Lee los datos ingresados y crea o modifica el usuario. 
+     * @param evt 
+     */
     public void btnAceptarClic (ActionEvent evt){
         String correo = this.ventana.verCorreo();
         String apellido = this.ventana.verApellido();
@@ -70,10 +75,16 @@ public class ControladorAMUsuario implements IControladorAMUsuario {
             JOptionPane.showMessageDialog(this.ventana, resultado,titulo,JOptionPane.ERROR_MESSAGE);
     }
     
+    /**
+     * Cierra la ventana descartando los datos ingresados
+     * @param evt 
+     */
+    @Override
     public void btnCancelarClic (java.awt.event.ActionEvent evt){
         this.ventana.dispose();
     }
     
+    @Override
     public void comboPerfilesSeleccion (ActionEvent evt){
         if(!this.esModificar && this.ventana.verPerfil()!=null)
             this.ventana.setTitle(TITULO_NUEVO+":"+this.ventana.verPerfil());

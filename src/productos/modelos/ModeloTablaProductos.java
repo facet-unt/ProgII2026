@@ -23,15 +23,23 @@ public class ModeloTablaProductos extends AbstractTableModel{
         productos = gp.menu();
     }
     
-    public void refrescar (){
-        fireTableDataChanged();
-    }
-    
+    /**
+     * Actualiza la tabla para mostrar los productos contenidos en el
+     * List recibido
+     * @param productosBuscados 
+     */
     public void ProductosBuscados(List<Producto> productosBuscados){
         this.productos = productosBuscados;
         fireTableDataChanged();
     }
     
+    
+    /**
+     * Recibe la posicion de una fila y devuelve el producto
+     * ubicado en esa fila
+     * @param fila
+     * @return Producto en la fila especificada
+     */
     public Producto verProductoPorFila (int fila){
         int codigo = (Integer)this.getValueAt(fila, 0);
         Producto producto = gp.obtenerProducto(codigo);

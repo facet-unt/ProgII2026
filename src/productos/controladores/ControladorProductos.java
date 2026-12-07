@@ -33,7 +33,12 @@ public class ControladorProductos implements IControladorProductos{
         ventana.setVisible(true);
     }
     
-    public void mostrarProductosBuscados(){ 
+    /**
+     * Consigue el texto en la barra de busqueda y actualiza la tabla 
+     * para mostrar los productos con descripcion coincidente
+     * Cuando la barra esta vacía, refresca la tabla para mostrar modificaciones
+     */
+    private void mostrarProductosBuscados(){ 
         String texto = ventana.verTextoDescripcion();
         String filtro = (texto !=null)? texto.trim() : "";
         List <Producto> productos = gp.buscarProductos(filtro);
@@ -41,17 +46,28 @@ public class ControladorProductos implements IControladorProductos{
     }
 
     @Override
+     /**
+     * Consigue el texto en la barra de busqueda y actualiza la tabla 
+     * para mostrar los productos con descripcion coincidente
+     * Cuando la barra esta vacía, refresca la tabla para mostrar modificaciones
+     */
     public void btnBuscarClic(ActionEvent evt) {
         this.mostrarProductosBuscados();
     }
 
     @Override
+    /**
+     * Abre una ventana para crear un producto
+     */
     public void btnNuevoClic(ActionEvent evt) {
         IControladorAMProducto controladorAM = new ControladorAMProducto(this.ventana, null);
         this.mostrarProductosBuscados();
     }
 
     @Override
+    /**
+     * Abre una ventana para modificar el producto seleccionado
+     */
     public void btnModificarClic(ActionEvent evt) {
         int fila = ventana.verFilaSeleccionada();  
         if (fila<0){
@@ -64,6 +80,9 @@ public class ControladorProductos implements IControladorProductos{
     }
 
     @Override
+    /**
+     * Elimina el producto seleccionado
+     */
     public void btnBorrarClic(ActionEvent evt) {
         int fila = ventana.verFilaSeleccionada();  
          if (fila<0){
@@ -84,11 +103,20 @@ public class ControladorProductos implements IControladorProductos{
     }
 
     @Override
+    /**
+     * Cierra la ventana
+     */
     public void btnVolverClic(ActionEvent evt) {
         ventana.dispose();
     }
 
     @Override
+     /**
+     * Si se presiona la tecla enter,
+     * Consigue el texto en la barra de busqueda y actualiza la tabla 
+     * para mostrar los productos con descripcion coincidente
+     * Cuando la barra esta vacía, refresca la tabla para mostrar modificaciones
+     */
     public void txtDescripcionPresionarEnter(KeyEvent evt) {
         if(evt.getKeyCode() == KeyEvent.VK_ENTER)
         this.mostrarProductosBuscados();

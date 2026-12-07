@@ -19,10 +19,6 @@ public enum Categoria {
         this.descripcion = descripcion;
     }
 
-    public String verDescripcion() {
-        return descripcion;
-    }
-
     @Override
     public String toString() {
         return descripcion;

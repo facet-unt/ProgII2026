@@ -33,6 +33,11 @@ public class ControladorUsuarios implements IControladorUsuarios {
         ventana.setVisible(true);
     }
     
+    /**
+     * Consigue el texto en la barra de busqueda y actualiza la tabla 
+     * para mostrar los usuarios con apellido coincidente
+     * Cuando la barra esta vacía, refresca la tabla para mostrar modificaciones
+     */
     public void mostrarUsuariosBuscados(){
         String texto = ventana.verTextoDescripcion();
         String filtro = (texto != null)? texto.trim() : "";
@@ -41,17 +46,28 @@ public class ControladorUsuarios implements IControladorUsuarios {
     }
 
     @Override
+    /**
+     * Consigue el texto en la barra de busqueda y actualiza la tabla 
+     * para mostrar los productos con descripcion coincidente
+     * Cuando la barra esta vacía, refresca la tabla para mostrar modificaciones
+     */
     public void btnBuscarClic(ActionEvent evt) {
         this.mostrarUsuariosBuscados();
     }
 
     @Override
+    /**
+     * Abre una ventana para crear un usuario
+     */
     public void btnNuevoClic(ActionEvent evt) {
-        IControladorAMUsuario controladorAM = new ControladorAMUsuario(this.ventana,null);
+        IControladorAMUsuario controladorAM = new ControladorAMUsuario(this.ventana, null);
         this.mostrarUsuariosBuscados();
     }
 
     @Override
+    /**
+     * Abre una ventana para modificar el usuario seleccionado
+     */
     public void btnModificarClic(ActionEvent evt) {
         int fila = ventana.verFilaSeleccionada();  
         if(fila<0){
@@ -64,6 +80,9 @@ public class ControladorUsuarios implements IControladorUsuarios {
     }
 
     @Override
+    /**
+     * Elimina el usuario seleccionado
+     */
     public void btnBorrarClic(ActionEvent evt) {
         int fila = ventana.verFilaSeleccionada();
         if(fila<0){
@@ -82,11 +101,19 @@ public class ControladorUsuarios implements IControladorUsuarios {
     }
 
     @Override
+    /**
+     * Cierra la ventana
+     */
     public void btnVolverClic(ActionEvent evt) {
         ventana.dispose();
     }
 
     @Override
+    /**
+     * Consigue el texto en la barra de busqueda y actualiza la tabla 
+     * para mostrar los productos con descripcion coincidente
+     * Cuando la barra esta vacía, refresca la tabla para mostrar modificaciones
+     */
     public void txtApellidoPresionarEnter(KeyEvent evt) {
         if(evt.getKeyCode()==KeyEvent.VK_ENTER)
             this.mostrarUsuariosBuscados();

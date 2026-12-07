@@ -22,7 +22,7 @@ import pedidos.modelos.GestorPedidos;
  * @author LUCRECIA
  */
 public class GestorUsuarios implements IGestorUsuarios {
-    private ArrayList<Usuario> usuarios = new ArrayList<>();
+    private List<Usuario> usuarios = new ArrayList<>();
     private static GestorUsuarios gestor;
     
     private static final String NOMBRE_ARCHIVO = "Usuarios.txt";
@@ -56,6 +56,9 @@ public class GestorUsuarios implements IGestorUsuarios {
      */
     
     @Override
+    /**
+     * Crea un usuario utilizando los datos recibidos
+     */
     public String crearUsuario(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida){
          
         if(esCorreoRepetido(correo))
@@ -73,6 +76,15 @@ public class GestorUsuarios implements IGestorUsuarios {
         return EXITO;
     }
     
+    /**
+     * Crea una instancia de una subclase de Usuario
+     * @param perfil
+     * @param correo
+     * @param clave
+     * @param apellido
+     * @param nombre
+     * @return 
+     */
     private Usuario crearUsuarioPorPerfil(Perfil perfil, String correo, String clave, String apellido, String nombre){
         if(perfil == null)
             return null;
@@ -92,7 +104,7 @@ public class GestorUsuarios implements IGestorUsuarios {
      * @return 
      */
     @Override
-    public ArrayList<Usuario> verUsuarios(){
+    public List<Usuario> verUsuarios(){
         Collections.sort(usuarios);
         return usuarios;
     }
@@ -104,7 +116,7 @@ public class GestorUsuarios implements IGestorUsuarios {
      */
     @Override
     public List<Usuario> buscarUsuarios(String apellido){
-        ArrayList<Usuario> usuariosCoincidentes= new ArrayList<>();
+        List<Usuario> usuariosCoincidentes= new ArrayList<>();
         String filtro = (apellido != null)? apellido.trim().toLowerCase() : "";
         for(Usuario u: usuarios){
             if(u.verApellido() != null && u.verApellido().toLowerCase().contains(filtro)){
@@ -162,7 +174,16 @@ public class GestorUsuarios implements IGestorUsuarios {
         return EXITO;
     }
     
-    //Métodos para hacer los distintos controles
+    /**
+     *  Realiza los controles necesarios para validar o no los datos recibidos
+     * @param correo
+     * @param apellido
+     * @param nombre
+     * @param perfil
+     * @param clave
+     * @param claveRepetida
+     * @return El resultado de la validacion
+     */
     private String validarDatos(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida){
         if(correo == null ||!correo.contains("@") )
             return ERROR_CORREO;
@@ -183,7 +204,13 @@ public class GestorUsuarios implements IGestorUsuarios {
             return ERROR_PERFIL;
         
         return VALIDACION_EXITO;
-    }    
+    }  
+    
+    /**
+     * Verifica si existe otro usuario con el mismo correo
+     * @param correo
+     * @return true si el correo es repetido y false si no lo es
+     */
       private boolean esCorreoRepetido(String correo){
         if(correo == null || usuarios.isEmpty())
             return false;
@@ -194,6 +221,10 @@ public class GestorUsuarios implements IGestorUsuarios {
         return false;
     }
       
+      /**
+       * Método que pasa todo lo que hay en la lista usuarios (memoria RAM) hacia el archivo Usuarios.txt(disco),
+       * pisando el contenido anterior para que ambos queden sincronizados.
+       */
       private void escribirArchivo(){
         try(BufferedWriter bw =new BufferedWriter (new FileWriter(archivo))){ 
             String perfil;
@@ -211,6 +242,10 @@ public class GestorUsuarios implements IGestorUsuarios {
             }
     }
       
+      /**
+       * Método que lee los renglones de Usuarios.txt, reconstruye cada objeto Usuario y los carga en la lista
+       * usuarios.
+       */
       private void leerArchivo(){
         if(!archivo.exists()){ 
             try{
@@ -240,6 +275,12 @@ public class GestorUsuarios implements IGestorUsuarios {
                 System.out.println(ex.getMessage()); 
             }
     }
+      
+      /**
+       * Método auxiliar para convertir un String a enum de tipo Perfil.
+       * @param texto
+       * @return El texto convertido en el valor adecuado de Perfil
+       */
       private Perfil convertirPerfil(String texto){ 
         if(texto == null)
             return null;
@@ -259,6 +300,10 @@ public class GestorUsuarios implements IGestorUsuarios {
     }
 
     @Override
+    /**
+     * Verifica si los datos son validos y, si lo son, actualiza la lista de usuarios 
+     * para modificar el usuario con estos datos
+     */
     public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida) {
         if(usuario == null || !usuarios.contains(usuario)){
             return USUARIO_INEXISTENTE;

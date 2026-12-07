@@ -26,6 +26,9 @@ public class Empleado extends Usuario {
     }
 
     @Override
+    /**
+     * Muestra por pantalla los datos del usuario
+     */
     public void mostrar(){
         System.out.println("\tEmpleado: "+verApellido() +", " +verNombre() );
         System.out.println("\tclave: "+verClave() +" | correo: " +verCorreo()+"\n");

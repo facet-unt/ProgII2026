@@ -45,11 +45,17 @@ public class ControladorAMProducto implements IControladorAMProducto {
     }
     
     @Override
+    /**
+     * Cancela la creacion del producto y cierra la ventana
+     */
     public void btnCancelarClic (java.awt.event.ActionEvent evt){
         this.ventana.dispose();
     }
 
     @Override
+    /**
+     * Guarda el producto creado o modificado y lo añade a la lista de productos
+     */
     public void btnAceptarClic(ActionEvent evt) {
         String titulo = this.esModificar ? TITULO_MODIFICAR : TITULO_NUEVO;
         try{
