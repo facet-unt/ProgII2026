@@ -4,6 +4,7 @@
  */
 package productos.controladores;
 
+import interfaces.IControladorAMProducto;
 import interfaces.IControladorProductos;
 import interfaces.IGestorProductos;
 import java.awt.event.ActionEvent;
@@ -12,7 +13,6 @@ import javax.swing.JOptionPane;
 import principal.vistas.VentanaPrincipal;
 import productos.modelos.GestorProductos;
 import productos.modelos.Producto;
-import productos.vistas.VentanaAMProducto;
 import productos.vistas.VentanaProductos;
 
 /**
@@ -21,39 +21,72 @@ import productos.vistas.VentanaProductos;
  */
 public class ControladorProductos implements IControladorProductos {
     private VentanaProductos ventana;
-    private ProductosTabla pt = new ProductosTabla();
+    private ProductosTabla ModeloTabla = new ProductosTabla();
     private final IGestorProductos gestor = GestorProductos.instanciar();
 
     public ControladorProductos(VentanaPrincipal ventanaPadre) {
         this.ventana = new VentanaProductos(ventanaPadre, this);
-        this.pt = pt;
-        this.ventana.asignarModelo(this.pt);
-        this.pt.verProductos(gestor.menu());
+        this.ventana.asignarModelo(this.ModeloTabla);
+        this.ModeloTabla.verProductos(gestor.menu());
         this.ventana.setLocationRelativeTo(null);
         this.ventana.setVisible(true);
     }
     
+    @Override
     public void btnBuscarClic(ActionEvent evt){
+        actualizarTabla();
     }
     
+    @Override
     public void btnNuevoClic(ActionEvent evt){
-        new VentanaAMProducto(this.ventana, null);
-        pt.verProductos(gestor.menu());
+        IControladorAMProducto ControlDeAlta = new ControladorAMProducto(this.ventana, null);
+        actualizarTabla();
     }
     
+    @Override
     public void btnModificarClic(ActionEvent evt){
-        
+        Producto seleccionado = ventana.ObtenerProductos();
+        if (seleccionado == null){
+            JOptionPane.showMessageDialog(null,
+            gestor.PRODUCTO_INEXISTENTE,
+            "ERROR",
+            JOptionPane.ERROR_MESSAGE);
+        }
+        new ControladorAMProducto(this.ventana, seleccionado);
     }
     
+    @Override
     public void btnBorrarClic(ActionEvent evt){
-        
+        Producto seleccionado = ventana.ObtenerProductos();
+        if (seleccionado == null){
+            JOptionPane.showMessageDialog(null,
+            gestor.PRODUCTO_INEXISTENTE,
+            "ERROR",
+            JOptionPane.ERROR_MESSAGE);
+        }
+        int opcion = JOptionPane.showOptionDialog(null,
+        MENSAJE_CONFIRMACION,
+        TITULO_VENTANA, JOptionPane.YES_NO_OPTION,
+        JOptionPane.QUESTION_MESSAGE, null,
+        new Object[] {"Sí", "No"}, "No");
+        gestor.borrarProducto(seleccionado);
+        actualizarTabla();
     }
     
+    @Override
     public void btnVolverClic(ActionEvent evt){
         ventana.dispose();
     }
     
+    @Override
     public void txtDescripcionPresionarEnter(KeyEvent evt){
-        this.gestor.buscarProductos(MENSAJE_CONFIRMACION);
+        if(evt.getKeyCode() == KeyEvent.VK_ENTER){
+            actualizarTabla();
+        }
+    }
+    
+    private void actualizarTabla(){
+        String filtro = ventana.verDescripcionBuscada();
+        ModeloTabla.verProductos(gestor.buscarProductos(filtro));
     }
 }
