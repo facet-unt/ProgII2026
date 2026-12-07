@@ -10,6 +10,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import principal.vistas.VentanaPrincipal;
 import productos.modelos.GestorProductos;
+import productos.modelos.Producto;
 import productos.vistas.VentanaProducto;
 
 /**
@@ -19,7 +20,7 @@ import productos.vistas.VentanaProducto;
 public class ControladorProducto implements IControladorProductos {
 
     private IGestorProductos gestor;
-    private VentanaProducto vista;
+    private final VentanaProducto vista;
     
     public ControladorProducto(VentanaPrincipal ventana) {
         this.gestor = GestorProductos.instanciar();
@@ -27,32 +28,49 @@ public class ControladorProducto implements IControladorProductos {
     }
 
     public void mostrar(){
+        vista.cargarTabla(gestor.menu());
         vista.setVisible(true);
     }
     
     @Override
     public void btnBuscarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        String descripcion = vista.obtenerDescripcion();
+        if(descripcion.isEmpty() || descripcion.isBlank()){
+            vista.cargarTabla(gestor.menu());            
+        }
+        else vista.cargarTabla(gestor.buscarProductos(descripcion));
     }
 
     @Override
     public void btnNuevoClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        ControladorAMProducto controlAMProd = new ControladorAMProducto(vista);
+        controlAMProd.mostrar();
+        vista.cargarTabla(gestor.menu());
     }
 
     @Override
     public void btnModificarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        ControladorAMProducto controlAMProd = new ControladorAMProducto(vista);
+        Producto p = vista.obtenerProductoSeleccionado();
+        if (p == null) vista.mostrarMensaje("Seleccionar un producto");
+        controlAMProd.mostrarMod(gestor.obtenerProducto(p.verCodigo()));
+        vista.cargarTabla(gestor.menu());
+        
     }
 
     @Override
     public void btnBorrarClic(ActionEvent evt) {
-        this.vista.dispose();
+        Producto p = vista.obtenerProductoSeleccionado();
+        if (vista.confirmar("Eliminar el producto " + p.verCodigo() + " ?")){
+            gestor.borrarProducto(gestor.obtenerProducto(p.verCodigo()));
+            vista.cargarTabla(gestor.menu());
+        }    
+        else vista.cargarTabla(gestor.menu());
     }
 
     @Override
     public void btnVolverClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        this.vista.dispose();
     }
 
     @Override

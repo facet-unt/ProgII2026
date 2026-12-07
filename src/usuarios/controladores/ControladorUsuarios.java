@@ -52,7 +52,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
 
     @Override
     public void btnVolverClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        vista.dispose();
     }
 
     @Override

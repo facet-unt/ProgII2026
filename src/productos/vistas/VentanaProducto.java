@@ -5,8 +5,12 @@
 package productos.vistas;
 
 import interfaces.IControladorProductos;
+import java.util.List;
 import javax.swing.JDialog;
+import javax.swing.JOptionPane;
 import principal.vistas.VentanaPrincipal;
+import productos.modelos.ModeloTablaProductos;
+import productos.modelos.Producto;
 
 /**
  *
@@ -15,15 +19,45 @@ import principal.vistas.VentanaPrincipal;
 public class VentanaProducto extends JDialog{
     
     private final IControladorProductos controlador;
-    
+    private final ModeloTablaProductos modeloTabla = new ModeloTablaProductos();
     
     public VentanaProducto(VentanaPrincipal ventana, IControladorProductos controlador) {
         super(ventana, "Productos", true);
         this.controlador = controlador;
+        this.setLocationRelativeTo(null);
         initComponents();
-        
+        tablaProductos.setModel(modeloTabla);
+
     }
 
+    public void cargarTabla(List<Producto> productos) {
+        ModeloTablaProductos modelo = (ModeloTablaProductos) tablaProductos.getModel();
+        modelo.setProductos(productos);
+    }
+    
+    public boolean confirmar(String texto) {
+    String[] botones = {"Aceptar", "Cancelar"};
+    int opcion = JOptionPane.showOptionDialog(this, texto, "Confirmar",
+            JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE,
+            null, botones, botones[1]);
+    return opcion == 0;
+    }
+    
+    
+    public void mostrarMensaje(String texto) {
+    JOptionPane.showMessageDialog(this, texto, "Aviso", JOptionPane.INFORMATION_MESSAGE);
+    }
+    
+    
+    public Producto obtenerProductoSeleccionado() {
+    int fila = tablaProductos.getSelectedRow();
+    ModeloTablaProductos modelo = (ModeloTablaProductos) tablaProductos.getModel();
+    return modelo.getProducto(fila);
+    }
+    
+    public String obtenerDescripcion() {
+    return txtDescripcion.getText();
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -35,9 +69,9 @@ public class VentanaProducto extends JDialog{
 
         jLabel1 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
-        jTextField1 = new javax.swing.JTextField();
+        JScrollPane1 = new javax.swing.JScrollPane();
+        tablaProductos = new javax.swing.JTable();
+        txtDescripcion = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
@@ -50,18 +84,9 @@ public class VentanaProducto extends JDialog{
 
         jPanel1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
-            },
-            new String [] {
-                "Codigo", "Descripcion", "Categoria", "Estado", "Precio"
-            }
-        ));
-        jScrollPane1.setViewportView(jTable1);
+        tablaProductos.setModel(new productos.modelos.ModeloTablaProductos());
+        JScrollPane1.setViewportView(tablaProductos);
+        tablaProductos.setColumnModel(tablaProductos.getColumnModel());
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -69,31 +94,33 @@ public class VentanaProducto extends JDialog{
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 436, Short.MAX_VALUE)
+                .addComponent(JScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 436, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 291, Short.MAX_VALUE)
+                .addComponent(JScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 291, Short.MAX_VALUE)
                 .addContainerGap())
         );
-
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
 
         jLabel2.setText("Menu");
 
         jButton1.setText("Buscar");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        jButton1.addActionListener(this::btnBuscarClic);
 
         jButton2.setText("Nuevo");
+        jButton2.addActionListener(this::btnNuevoClic);
 
         jButton3.setText("Borrar");
+        jButton3.addActionListener(this::btnBorrarClic);
 
         jButton4.setText("Modificar");
+        jButton4.addActionListener(this::btnModificarClic);
 
         jButton5.setText("Volver");
+        jButton5.addActionListener(this::btnVolverClic);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -108,7 +135,7 @@ public class VentanaProducto extends JDialog{
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 337, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(txtDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 337, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -127,7 +154,7 @@ public class VentanaProducto extends JDialog{
                 .addGap(9, 9, 9)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton1))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel2)
@@ -148,18 +175,31 @@ public class VentanaProducto extends JDialog{
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    private void btnBuscarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarClic
+        controlador.btnBuscarClic(evt);
+    }//GEN-LAST:event_btnBuscarClic
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    private void btnNuevoClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoClic
+        controlador.btnNuevoClic(evt);
+    }//GEN-LAST:event_btnNuevoClic
+
+    private void btnBorrarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBorrarClic
+        controlador.btnBorrarClic(evt);
+    }//GEN-LAST:event_btnBorrarClic
+
+    private void btnModificarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarClic
+        controlador.btnModificarClic(evt);
+    }//GEN-LAST:event_btnModificarClic
+
+    private void btnVolverClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverClic
+        controlador.btnVolverClic(evt);
+    }//GEN-LAST:event_btnVolverClic
 
     /**
      * @param args the command line arguments
      */
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JScrollPane JScrollPane1;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
@@ -168,8 +208,8 @@ public class VentanaProducto extends JDialog{
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTable tablaProductos;
+    private javax.swing.JTextField txtDescripcion;
     // End of variables declaration//GEN-END:variables
+
 }

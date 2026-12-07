@@ -25,6 +25,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     public VentanaPrincipal(IControladorPrincipal controlador) {
         this.controlador = controlador;
         initComponents();
+        this.setLocationRelativeTo(null);
         registrarEventos();
     }
     

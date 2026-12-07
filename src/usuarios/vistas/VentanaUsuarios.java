@@ -18,10 +18,10 @@ public class VentanaUsuarios extends JDialog{
     
     
     public VentanaUsuarios(VentanaPrincipal ventana, IControladorUsuarios controlador) {
-        super(ventana, "Productos", true);
+        super(ventana, "Usuarios", true);
         this.controlador = controlador;
-        initComponents();
-        
+        this.setLocationRelativeTo(null);
+        initComponents(); 
     }
 
     /**
@@ -60,8 +60,22 @@ public class VentanaUsuarios extends JDialog{
             new String [] {
                 "Perfil", "Apellido", "Nombre", "Correo"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane1.setViewportView(jTable1);
+        if (jTable1.getColumnModel().getColumnCount() > 0) {
+            jTable1.getColumnModel().getColumn(0).setResizable(false);
+            jTable1.getColumnModel().getColumn(1).setResizable(false);
+            jTable1.getColumnModel().getColumn(2).setResizable(false);
+            jTable1.getColumnModel().getColumn(3).setResizable(false);
+        }
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);

@@ -30,7 +30,8 @@ public class ControladorPedidos implements IControladorPedidos {
     }
     @Override
     public void btnNuevoClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        ControladorAMPedido contAMPedido = new ControladorAMPedido(vista);
+        contAMPedido.mostrar();
     }
 
     @Override
@@ -45,7 +46,7 @@ public class ControladorPedidos implements IControladorPedidos {
 
     @Override
     public void btnVolverClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        vista.dispose();
     }
     
 }

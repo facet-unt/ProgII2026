@@ -5,22 +5,54 @@
 package productos.controladores;
 
 import interfaces.IControladorAMProducto;
+import interfaces.IGestorProductos;
 import java.awt.event.ActionEvent;
+import productos.modelos.Categoria;
+import productos.modelos.Estado;
+import productos.modelos.GestorProductos;
+import productos.modelos.Producto;
+import productos.vistas.VentanaAMProducto;
+import productos.vistas.VentanaProducto;
 
 /**
  *
  * @author Home
  */
 public class ControladorAMProducto implements IControladorAMProducto {
+    private IGestorProductos gestor;
+    private VentanaAMProducto vista;
+    
+    public ControladorAMProducto(VentanaProducto ventana ) {
+        this.gestor = GestorProductos.instanciar();
+        this.vista = new VentanaAMProducto(ventana, this);
 
+    }
+
+    public void mostrar(){
+        vista.setVisible(true);
+    }
+
+    public void mostrarMod(Producto p){
+        vista.modificarProd(p);
+        vista.setVisible(true);
+    }    
+    
     @Override
     public void btnAceptarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        int codigo = Integer.parseInt(vista.obtenerCodigo());
+        String descripcion = vista.obtenerDescripcion();
+        float precio = Float.parseFloat(vista.obtenerPrecio());
+        Categoria categoria = vista.obtenerCategoria();
+        Estado estado = vista.obtenerEstado();
+        
+        if (gestor.crearProducto(codigo, descripcion, precio, categoria, estado).equals(gestor.PRODUCTOS_DUPLICADOS)){
+            gestor.modificarProducto(gestor.obtenerProducto(codigo), codigo, descripcion, precio, categoria, estado);
+        }
     }
 
     @Override
     public void btnCancelarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        this.vista.dispose();
     }
     
 }
