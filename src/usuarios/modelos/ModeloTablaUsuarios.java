@@ -14,8 +14,8 @@ import javax.swing.table.AbstractTableModel;
  * @author LUCRECIA
  */
 public class ModeloTablaUsuarios extends AbstractTableModel{
-    IGestorUsuarios gu;
-    List<Usuario> usuarios =new ArrayList<>();
+    private IGestorUsuarios gu;
+    private List<Usuario> usuarios =new ArrayList<>();
 
     public ModeloTablaUsuarios(IGestorUsuarios gu) {
         this.gu = gu;
@@ -23,15 +23,18 @@ public class ModeloTablaUsuarios extends AbstractTableModel{
     }
     
     public void refrescar (){
+        this.usuarios=gu.verUsuarios();
         fireTableDataChanged();
     }
     
-    public void ProductosBuscados(List<Usuario> usuariosBuscados){
+    public void usuariosBuscados(List<Usuario> usuariosBuscados){
         this.usuarios = usuariosBuscados;
         fireTableDataChanged();
     }
     
     public Usuario verUsuarioPorFila (int fila){
+        if(fila<0 || fila>=usuarios.size())
+            return null;
         String correo = (String)this.getValueAt(fila, 2);
         return gu.obtenerUsuario(correo);
     }

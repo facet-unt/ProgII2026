@@ -4,6 +4,7 @@
  */
 package usuarios.controladores;
 
+import interfaces.IControladorAMUsuario;
 import interfaces.IControladorUsuarios;
 import interfaces.IGestorUsuarios;
 import java.awt.event.ActionEvent;
@@ -21,9 +22,9 @@ import usuarios.vistas.VentanaUsuarios;
  * @author LUCRECIA
  */
 public class ControladorUsuarios implements IControladorUsuarios {
-    IGestorUsuarios gu = GestorUsuarios.instanciar();
-    VentanaUsuarios ventana;
-    ModeloTablaUsuarios tabla = new ModeloTablaUsuarios(gu);
+    private IGestorUsuarios gu = GestorUsuarios.instanciar();
+    private VentanaUsuarios ventana;
+    private ModeloTablaUsuarios tabla = new ModeloTablaUsuarios(gu);
 
     public ControladorUsuarios(VentanaPrincipal ventanaPadre) {
         ventana = new VentanaUsuarios(ventanaPadre, this);
@@ -32,40 +33,52 @@ public class ControladorUsuarios implements IControladorUsuarios {
         ventana.setVisible(true);
     }
     
-    public void mostrarProductosBuscados(){
-        List<Usuario> usuarios;
+    public void mostrarUsuariosBuscados(){
         String texto = ventana.verTextoDescripcion();
-        usuarios = gu.buscarUsuarios(texto.trim());
-        tabla.ProductosBuscados(usuarios);
+        String filtro = (texto != null)? texto.trim() : "";
+        List<Usuario> usuarios = gu.buscarUsuarios(filtro);
+        tabla.usuariosBuscados(usuarios);
     }
 
     @Override
     public void btnBuscarClic(ActionEvent evt) {
-        this.mostrarProductosBuscados();
+        this.mostrarUsuariosBuscados();
     }
 
     @Override
     public void btnNuevoClic(ActionEvent evt) {
-        new ControladorAMUsuario(this.ventana, null);
-        this.tabla.refrescar();
+        IControladorAMUsuario controladorAM = new ControladorAMUsuario(this.ventana,null);
+        this.mostrarUsuariosBuscados();
     }
 
     @Override
     public void btnModificarClic(ActionEvent evt) {
-        int fila = ventana.verFilaSeleccionada();  //fila puede ser null!!! agregar ventana de error
-        new ControladorAMUsuario(this.ventana, tabla.verUsuarioPorFila(fila));
-        tabla.refrescar();
+        int fila = ventana.verFilaSeleccionada();  
+        if(fila<0){
+            JOptionPane.showMessageDialog(this.ventana, "Debe seleccionar un usuario para modificar.", "Modificar usuario", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        Usuario usuarioSeleccionado = tabla.verUsuarioPorFila(fila);
+        IControladorAMUsuario controladorAM = new ControladorAMUsuario(this.ventana, usuarioSeleccionado);
+        this.mostrarUsuariosBuscados();
     }
 
     @Override
     public void btnBorrarClic(ActionEvent evt) {
         int fila = ventana.verFilaSeleccionada();
-        String resultado = gu.borrarUsuario(tabla.verUsuarioPorFila(fila));
-        if(!resultado.equals(IGestorUsuarios.EXITO)){
+        if(fila<0){
+            JOptionPane.showMessageDialog(this.ventana, "Debe seleccionar un usuario para borrar.", "Borrar usuario", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        int opcion =JOptionPane.showConfirmDialog(this.ventana, "¿Desea borrar el usuario seleccionado?", "Confirmar borrado", JOptionPane.YES_NO_OPTION);
+        if(opcion == JOptionPane.YES_OPTION){
+            Usuario usuarioSeleccionado = tabla.verUsuarioPorFila(fila);
+            String resultado = gu.borrarUsuario(usuarioSeleccionado);
+            if(resultado.equals(IGestorUsuarios.EXITO))
+                this.mostrarUsuariosBuscados();
+            else
                 JOptionPane.showMessageDialog(this.ventana, resultado, TITULO_VENTANA, JOptionPane.ERROR_MESSAGE);
-            }
-            
-        tabla.refrescar();
+        }
     }
 
     @Override
@@ -75,7 +88,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
 
     @Override
     public void txtApellidoPresionarEnter(KeyEvent evt) {
-        this.mostrarProductosBuscados();
-    
+        if(evt.getKeyCode()==KeyEvent.VK_ENTER)
+            this.mostrarUsuariosBuscados();
     }
 }

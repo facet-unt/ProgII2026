@@ -4,11 +4,11 @@
  */
 package usuarios.controladores;
 
-import static interfaces.IControladorAMProducto.TITULO_NUEVO;
+import interfaces.IControladorAMUsuario;
 import interfaces.IGestorUsuarios;
+import java.awt.event.ActionEvent;
 import javax.swing.JOptionPane;
 import usuarios.modelos.Cliente;
-import usuarios.modelos.Empleado;
 import usuarios.modelos.Encargado;
 import usuarios.modelos.GestorUsuarios;
 import usuarios.modelos.ModeloComboPerfiles;
@@ -21,10 +21,11 @@ import usuarios.vistas.VentanaUsuarios;
  *
  * @author LUCRECIA
  */
-public class ControladorAMUsuario {
-    VentanaAMUsuario ventana;
-    boolean esModificar;
-    Usuario usuarioAModificar;
+public class ControladorAMUsuario implements IControladorAMUsuario {
+    private IGestorUsuarios gu = GestorUsuarios.instanciar();
+    private VentanaAMUsuario ventana;
+    private boolean esModificar;
+    private Usuario usuarioAModificar;
 
     public ControladorAMUsuario(VentanaUsuarios ventanaPadre, Usuario usuarioAModificar) {
         this.ventana = new VentanaAMUsuario(ventanaPadre, this);
@@ -32,43 +33,57 @@ public class ControladorAMUsuario {
         
         if (usuarioAModificar != null) {
             this.ventana.llenarVentanaModificar(usuarioAModificar);
+            this.ventana.setTitle(TITULO_MODIFICAR);
             esModificar = true;
             this.usuarioAModificar = usuarioAModificar;
-        }else esModificar = false;
-        
+        }else{ 
+            esModificar = false;
+            this.ventana.setTitle(TITULO_NUEVO+ ":"+ this.ventana.verPerfil());
+        }
         this.ventana.setLocationRelativeTo(null);
         this.ventana.setVisible(true);
     }
-    public void btnGuardarClic (java.awt.event.ActionEvent evt){
+    public void btnAceptarClic (ActionEvent evt){
         String correo = this.ventana.verCorreo();
         String apellido = this.ventana.verApellido();
         String nombre = this.ventana.verNombre();
-        char[] clave  = this.ventana.verClave();
-        char[] claveRepetida  = this.ventana.verClaveRepetida();
+        char[] claveChars  = this.ventana.verClave();
+        char[] claveRepetidaChars  = this.ventana.verClaveRepetida();
+        String clave = (claveChars != null)? new String (claveChars) : "";
+        String claveRepetida = (claveRepetidaChars != null)? new String (claveRepetidaChars) : "";
         Perfil perfil = this.ventana.verPerfil();
-        String resultado;
         
-        if (esModificar== false) {  
-            resultado = GestorUsuarios.instanciar().crearUsuario(correo, apellido, nombre, perfil, new String(clave), new String(claveRepetida));
-            } else { //no funciona modificar usuarios jeejjejejeje
-            System.out.println(usuarioAModificar);
-            resultado = GestorUsuarios.instanciar().modificarUsuario(usuarioAModificar, correo, apellido, nombre, new String(clave), new String(claveRepetida));
-            System.out.println(usuarioAModificar);
+        String resultado;
+        String titulo;
+        
+        if(!this.esModificar){
+            titulo = TITULO_NUEVO;
+            resultado = this.gu.crearUsuario(correo, apellido, nombre, perfil, clave, claveRepetida);
+        } else {
+            titulo = TITULO_MODIFICAR;
+            resultado = this.gu.modificarUsuario(usuarioAModificar, correo, apellido, nombre, clave, claveRepetida);
         }
-            if (resultado.equals(IGestorUsuarios.EXITO)) {
-                this.ventana.dispose();
-            } else {
-                JOptionPane.showMessageDialog(this.ventana, resultado, TITULO_NUEVO, JOptionPane.ERROR_MESSAGE);
-            }
+        
+        if(resultado.equals(IGestorUsuarios.EXITO))
+            this.ventana.dispose();
+        else
+            JOptionPane.showMessageDialog(this.ventana, resultado,titulo,JOptionPane.ERROR_MESSAGE);
     }
     
-    public void btnBorrarClic (java.awt.event.ActionEvent evt){
+    public void btnCancelarClic (java.awt.event.ActionEvent evt){
         this.ventana.dispose();
     }
     
+    public void comboPerfilesSeleccion (ActionEvent evt){
+        if(!this.esModificar && this.ventana.verPerfil()!=null)
+            this.ventana.setTitle(TITULO_NUEVO+":"+this.ventana.verPerfil());
+    }
+    
     public Perfil obtenerPerfil (Usuario usuario){
-        if(usuario instanceof Cliente) return Perfil.CLIENTE;
-        if(usuario instanceof Encargado) return Perfil.ENCARGADO;
-        else return Perfil.ENCARGADO;
+        if(usuario instanceof Cliente) 
+            return Perfil.CLIENTE;
+        if(usuario instanceof Encargado) 
+            return Perfil.ENCARGADO;
+        return Perfil.ENCARGADO;
     }
 }

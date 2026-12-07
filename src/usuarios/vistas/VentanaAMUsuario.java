@@ -4,8 +4,11 @@
  */
 package usuarios.vistas;
 
+import interfaces.IControladorAMUsuario;
 import java.awt.Color;
 import usuarios.controladores.ControladorAMUsuario;
+import usuarios.modelos.Cliente;
+import usuarios.modelos.Encargado;
 import usuarios.modelos.ModeloComboPerfiles;
 import usuarios.modelos.Perfil;
 import usuarios.modelos.Usuario;
@@ -15,9 +18,8 @@ import usuarios.modelos.Usuario;
  * @author LUCRECIA
  */
 public class VentanaAMUsuario extends javax.swing.JDialog {
-    private ControladorAMUsuario controlador;
-        
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaAMUsuario.class.getName());
+    private IControladorAMUsuario controlador;
+  
 
     /**
      * Creates new form VentanaAMUsuario
@@ -33,15 +35,15 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
     }
     
     public String verCorreo (){
-        return this.txtCorreo.getText();
+        return this.txtCorreo.getText().trim();
     }
     
     public String verApellido (){
-        return this.txtApellido.getText();
+        return this.txtApellido.getText().trim();
     }
     
     public String verNombre (){
-        return this.txtNombre.getText();
+        return this.txtNombre.getText().trim();
     }
     
     public char[] verClave (){
@@ -57,14 +59,24 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
     }
     
     public void llenarVentanaModificar(Usuario usuario){
-        this.txtCorreo.setDisabledTextColor(Color.LIGHT_GRAY);
+        this.txtCorreo.setDisabledTextColor(Color.DARK_GRAY);
         this.txtCorreo.setText(usuario.verCorreo());
         this.txtCorreo.setEnabled(false);
         this.txtApellido.setText(usuario.verApellido());
         this.txtNombre.setText(usuario.verNombre());
-        this.comboPerfiles.setSelectedItem(controlador.obtenerPerfil(usuario));
+        this.comboPerfiles.setSelectedItem(this.obtenerPerfil(usuario));
+        this.comboPerfiles.setEnabled(false);
+        this.passClave.setText(usuario.verClave());
+        this.passRepetirClave.setText(usuario.verClave());
     }
 
+    private Perfil obtenerPerfil (Usuario usuario){
+        if(usuario instanceof Cliente)
+            return Perfil.CLIENTE;
+        if(usuario instanceof Encargado)
+            return Perfil.ENCARGADO;
+        return Perfil.EMPLEADO;
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -74,7 +86,7 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        btnGuardar = new javax.swing.JButton();
+        btnAceptar = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
         jLabel4 = new javax.swing.JLabel();
         txtCorreo = new javax.swing.JTextField();
@@ -91,10 +103,10 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        btnGuardar.setMnemonic('G');
-        btnGuardar.setText("Guardar");
-        btnGuardar.setToolTipText("Guarda ");
-        btnGuardar.addActionListener(this::btnGuardarClic);
+        btnAceptar.setMnemonic('A');
+        btnAceptar.setText("Aceptar");
+        btnAceptar.setToolTipText("");
+        btnAceptar.addActionListener(this::btnAceptarClic);
 
         btnCancelar.setMnemonic('C');
         btnCancelar.setText("Cancelar");
@@ -145,7 +157,7 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(238, Short.MAX_VALUE)
-                .addComponent(btnGuardar)
+                .addComponent(btnAceptar)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnCancelar)
                 .addGap(7, 7, 7))
@@ -179,7 +191,7 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
                     .addComponent(jLabel7))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnGuardar)
+                    .addComponent(btnAceptar)
                     .addComponent(btnCancelar))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -187,17 +199,17 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnGuardarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarClic
-        controlador.btnGuardarClic(evt);
-    }//GEN-LAST:event_btnGuardarClic
+    private void btnAceptarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAceptarClic
+        controlador.btnAceptarClic(evt);
+    }//GEN-LAST:event_btnAceptarClic
 
     private void btnCancelarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarClic
-        controlador.btnBorrarClic(evt);
+        controlador.btnCancelarClic(evt);
     }//GEN-LAST:event_btnCancelarClic
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAceptar;
     private javax.swing.JButton btnCancelar;
-    private javax.swing.JButton btnGuardar;
     private javax.swing.JComboBox<String> comboPerfiles;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
