@@ -65,4 +65,9 @@ public class Cliente extends Usuario {
             pedidos.remove(unPedido);
         }
     }
+    
+    @Override
+    public String toString() {
+        return verApellido() + ", " + verNombre();
+    }
 }

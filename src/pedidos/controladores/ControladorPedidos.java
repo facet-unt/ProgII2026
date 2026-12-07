@@ -5,25 +5,15 @@
 package pedidos.controladores;
 
 import interfaces.IControladorPedidos;
-import static interfaces.IControladorProductos.MENSAJE_CONFIRMACION;
-import static interfaces.IControladorProductos.TITULO_VENTANA;
 import interfaces.IGestorPedidos;
 import java.awt.Frame;
 import java.awt.event.ActionEvent;
-import java.time.LocalDate;
-import java.time.LocalTime;
-import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 import pedidos.modelos.GestorPedidos;
 import pedidos.modelos.Pedido;
-import pedidos.modelos.ProductoDelPedido;
 import pedidos.vistas.ModeloTablaPedidos;
 import pedidos.vistas.VentanaPedidos;
-import productos.modelos.GestorProductos;
-import productos.modelos.Producto;
-import usuarios.modelos.Cliente;
-import usuarios.modelos.GestorUsuarios;
 
 /**
  *
@@ -63,34 +53,45 @@ public class ControladorPedidos implements IControladorPedidos {
         this.ventana.setTitle(TITULO_VENTANA);
         this.ventana.asignarModeloTablaPedidos(modelo);
         this.ventana.setLocationRelativeTo(null);
-        this.ventana.setVisible(true);
+        
         this.ventana.setResizable(false);
+        this.ventana.setVisible(true);
 
     }
 
     @Override
     public void btnNuevoClic(ActionEvent evt) {
+        new ControladorAMPedido(this.ventana);
+        this.modelo.actualizarTabla(this.gestor.verPedidos());
     }
 
     @Override
     public void btnModificarClic(ActionEvent evt) {
+        Pedido seleccionado = this.ventana.obtenerPedidoSeleccionado();
+            if (seleccionado == null) {
+            JOptionPane.showMessageDialog(this.ventana,"Debe seleccionar un pedido para modificar",TITULO_VENTANA,JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        new ControladorAMPedido(this.ventana, seleccionado);
+        this.modelo.actualizarTabla(this.gestor.verPedidos());
     }
 
     @Override
     public void btnCancelarClic(ActionEvent evt) {
         Pedido pedidoSeleccionado = this.ventana.obtenerPedidoSeleccionado();
         List<Pedido> listaPedidos = gestor.verPedidos();
-        if (pedidoSeleccionado == null) {
-            System.out.println("Seleccione un producto a eliminar");
+        if (pedidoSeleccionado == null) {   
+            JOptionPane.showMessageDialog(this.ventana, "Debe seleccionar un pedido para cancelar",TITULO_VENTANA,JOptionPane.WARNING_MESSAGE);  
             return;
         }
-        int opcAceptar = JOptionPane.showConfirmDialog(
-                this.ventana,
-                MENSAJE_CONFIRMACION,
-                TITULO_VENTANA,
-                JOptionPane.YES_NO_OPTION);
+        int opcAceptar = JOptionPane.showConfirmDialog(this.ventana,MENSAJE_CONFIRMACION,TITULO_VENTANA,JOptionPane.YES_NO_OPTION);
+        
         if (opcAceptar == JOptionPane.YES_OPTION) {
-            gestor.cancelarPedido(pedidoSeleccionado);
+            String resultado = gestor.cancelarPedido(pedidoSeleccionado);
+            
+            if (!IGestorPedidos.EXITO.equals(resultado)) {
+                JOptionPane.showMessageDialog(this.ventana,resultado,TITULO_VENTANA,JOptionPane.WARNING_MESSAGE);
+            }
             this.modelo.actualizarTabla(listaPedidos);
         }
     }

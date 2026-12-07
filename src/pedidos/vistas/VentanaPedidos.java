@@ -24,6 +24,8 @@ public class VentanaPedidos extends javax.swing.JDialog {
     public VentanaPedidos(Frame ventanaPadre, boolean esModal) {
         super(ventanaPadre, esModal);
         initComponents();
+        tablaPedidos.getTableHeader().setReorderingAllowed(false);
+
     }
     
     public void asignarControlador(IControladorPedidos controlador){
@@ -51,13 +53,13 @@ public class VentanaPedidos extends javax.swing.JDialog {
 
         tablaPedidos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Numero", "Cliente", "Fecha", "Hora", "Estado"
             }
         ));
         tablaPedidos.setName("tablaPedidos"); // NOI18N
@@ -128,6 +130,9 @@ public class VentanaPedidos extends javax.swing.JDialog {
 
     public Pedido obtenerPedidoSeleccionado(){
         int filaSeleccionada = tablaPedidos.getSelectedRow();
+        if (filaSeleccionada < 0) {
+            return null;
+        }
         ModeloTablaPedidos modelo = (ModeloTablaPedidos)tablaPedidos.getModel();
         return modelo.obtenerPedido(filaSeleccionada);
     }

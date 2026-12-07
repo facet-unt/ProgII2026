@@ -27,6 +27,11 @@ public class ModeloTablaPedidos extends AbstractTableModel{
         columnas.add("Estado");
     }
     
+    @Override 
+    public boolean isCellEditable(int row, int column) { 
+        return false; 
+    }
+    
     @Override
     public int getRowCount() {
         return this.pedidos.size();

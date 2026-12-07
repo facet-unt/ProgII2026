@@ -1,6 +1,7 @@
 C_R555@hotmail.com.ar;Cortez;Rosario;ENCARGADO;8888
 ana@gmail.com;Gomez;Analia;EMPLEADO;1234
 Gommezz1999@yahoo.com;Gomez;Luciano;EMPLEADO;44444
+batman1999@gmail.com;Rodriguez;antonella;EMPLEADO;HOLA
 AbJose2015@hotmail.com;Sanchez Abdo;Jose;ENCARGADO;6789
 Caro@gmail.com;peralta;Caro;CLIENTE;4587
-batman1999@gmail.com;Rodriguez;antonella;EMPLEADO;HOLA
+RosJu14_@hotmail.com;Juarez;Rossana;CLIENTE;123

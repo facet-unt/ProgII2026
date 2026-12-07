@@ -30,6 +30,15 @@ public class ProductoDelPedido {
         return unProducto;
     }
 
+    public void asignarCantidad(int cantidad) {
+        this.cantidad = cantidad;
+    }
+
+    public void asignarProducto(Producto unProducto) {
+        this.unProducto = unProducto;
+    }
+    
+
     @Override
     public int hashCode() {
         int hash = 5;
