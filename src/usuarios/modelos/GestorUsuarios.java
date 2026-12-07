@@ -22,7 +22,8 @@ import pedidos.modelos.GestorPedidos;
  */
 public class GestorUsuarios implements IGestorUsuarios{
     private static final String NOMBRE_ARCHIVO = "usuarios.txt";
-    private static final String SEPARADOR = ";";    
+    private static final String SEPARADOR = ";";   
+    private static final String ESCRITURA_ERROR ="Error al guardar el usuario";
     private static GestorUsuarios gestor;
     
     private List<Usuario> usuarios = new ArrayList<>();
@@ -144,28 +145,32 @@ public class GestorUsuarios implements IGestorUsuarios{
     //              Creador de usuarios
     //================================================
     @Override
-    public String crearUsuario(String correo,String apellido,String nombre,Perfil perfil,String clave,String claveRepetida){
-        String validacion = validarDatos(correo,apellido,nombre,perfil,clave,claveRepetida);
-        if (!validacion.equals(VALIDACION_EXITO)){
+    public String crearUsuario(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida) {
+        String validacion = validarDatos(correo, apellido, nombre, perfil, clave, claveRepetida);
+        if (!validacion.equals(VALIDACION_EXITO)) {
             return validacion;
         }
         Usuario nuevoUsuario = null;
-        switch(perfil){
+        switch (perfil) {
             case CLIENTE:
-            nuevoUsuario = new Cliente(correo,clave,apellido,nombre);
-                break;
+                nuevoUsuario = new Cliente(correo, clave, apellido, nombre);
+            break;
             case EMPLEADO:
-                nuevoUsuario = new Empleado(correo,clave,apellido,nombre);
-                break;
+                nuevoUsuario = new Empleado(correo, clave, apellido, nombre);
+            break;
             case ENCARGADO:
-                nuevoUsuario = new Encargado(correo,clave,apellido,nombre);
-                break;
+                nuevoUsuario = new Encargado(correo, clave, apellido, nombre);
+            break;
         }
-        if(this.usuarios.contains(nuevoUsuario)){
+        if (this.usuarios.contains(nuevoUsuario)) {
             return USUARIOS_DUPLICADOS;
         }
         this.usuarios.add(nuevoUsuario);
-        return EXITO;
+        if (!this.escribirArchivo()) {
+            this.usuarios.remove(nuevoUsuario);
+            return ESCRITURA_ERROR;
+        }
+    return EXITO;
     }
     //======================================================================================
     //              Metodo para modificar usuarios

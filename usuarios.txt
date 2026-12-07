@@ -1,3 +1,5 @@
 cliente1@gmail.com;cliente;1;CLIENTE;cliente1
 empleado1@hotmail.com;empleado;1;EMPLEADO;empleado1
 cliente2@gmail.com;Segundo;Cliente;CLIENTE;cliente
+cliente3@gmail.com;Tercero;Client;CLIENTE;123
+c4@gmail;Cuarto;Client;CLIENTE;123
