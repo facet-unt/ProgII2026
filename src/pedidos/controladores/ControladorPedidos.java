@@ -4,11 +4,14 @@
  */
 package pedidos.controladores;
 
+import interfaces.IControladorAMPedido;
 import interfaces.IControladorPedidos;
 import interfaces.IGestorPedidos;
 import java.awt.event.ActionEvent;
+import javax.swing.JOptionPane;
 import pedidos.modelos.GestorPedidos;
 import pedidos.modelos.ModeloTablaPedidos;
+import pedidos.modelos.Pedido;
 import pedidos.vistas.VentanaPedidos;
 import principal.vistas.VentanaPrincipal;
 
@@ -17,9 +20,9 @@ import principal.vistas.VentanaPrincipal;
  * @author LUCRECIA
  */
 public class ControladorPedidos implements IControladorPedidos{
-    IGestorPedidos gp = GestorPedidos.instanciar();
-    VentanaPedidos ventana;
-    ModeloTablaPedidos tabla = new ModeloTablaPedidos(gp);
+    private IGestorPedidos gp = GestorPedidos.instanciar();
+    private VentanaPedidos ventana;
+    private ModeloTablaPedidos tabla = new ModeloTablaPedidos(gp);
 
     public ControladorPedidos(VentanaPrincipal ventanaPadre) {
         ventana = new VentanaPedidos(ventanaPadre, this);
@@ -27,28 +30,46 @@ public class ControladorPedidos implements IControladorPedidos{
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
     }
-
-
+    
     @Override
     public void btnNuevoClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        //IControladorAMPedido controladorAM = new ControladorAMPedido(this.ventana,null);
+        this.tabla.refrescar();
     }
 
     @Override
     public void btnModificarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        int fila=this.ventana.verFilaSeleccionada();
+        if(fila<0){
+            JOptionPane.showMessageDialog(this.ventana, "Debe seleccionar un pedido para modificarlo.", "Modificar pedido", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        Pedido pedidoSeleccionado= this.tabla.verPedidoPorFila(fila);
+        //IControladorAMPedido controladorAM = new ControladorAMPedido (this.ventana, pedidoSeleccionado);
+        this.tabla.refrescar();
     }
 
     @Override
     public void btnCancelarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+       int fila = ventana.verFilaSeleccionada();
+        if(fila<0){
+            JOptionPane.showMessageDialog(this.ventana, "Debe seleccionar un pedido para cancelar.", "Cancelar pedido", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        int opcion =JOptionPane.showConfirmDialog(this.ventana, "¿Desea cancelar el pedido seleccionado?", "Confirmar cancelación", JOptionPane.YES_NO_OPTION);
+        if(opcion == JOptionPane.YES_OPTION){
+            Pedido pedidoSeleccionado = tabla.verPedidoPorFila(fila);
+            String resultado = this.gp.cancelarPedido(pedidoSeleccionado);
+            if(resultado.equals(IGestorPedidos.EXITO))
+                this.tabla.refrescar();
+            else
+                JOptionPane.showMessageDialog(this.ventana, resultado, "Error al cancelar pedido", JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     @Override
     public void btnVolverClic(ActionEvent evt) {
         ventana.dispose();
     }
-    
-    
     
 }

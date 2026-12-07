@@ -14,18 +14,24 @@ import javax.swing.table.AbstractTableModel;
  * @author LUCRECIA
  */
 public class ModeloTablaPedidos extends AbstractTableModel{
-    IGestorPedidos gp;
-    List<Pedido> pedidos =new ArrayList<>();
+    private IGestorPedidos gp;
+    private List<Pedido> pedidos =new ArrayList<>();
 
     public ModeloTablaPedidos(IGestorPedidos gp) {
         this.gp = gp;
         pedidos = gp.verPedidos();
     }
     
-    public void ProductosBuscados(List<Pedido> pedidosBuscados){
-        this.pedidos = pedidosBuscados;
-        fireTableDataChanged();
-    }
+   public void refrescar(){
+       this.pedidos=gp.verPedidos();
+       fireTableDataChanged();
+   }
+   
+   public Pedido verPedidoPorFila (int fila){
+       if(fila < 0 || fila >=pedidos.size())
+           return null;
+       return pedidos.get(fila);
+   }
     
     @Override
     public int getRowCount() {
@@ -52,7 +58,7 @@ public class ModeloTablaPedidos extends AbstractTableModel{
     @Override
     public String getColumnName(int column) {
         switch (column) {
-            case 0: return "Numero";
+            case 0: return "Número";
             case 1: return "Fecha";
             case 2: return "Hora";
             case 3: return "Cliente";
