@@ -52,7 +52,7 @@ public class ModeloTablaUsuarios extends AbstractTableModel{
 
     @Override
     public int getColumnCount() {
-        return 5;
+        return 4;
     }
 
     @Override
@@ -62,7 +62,6 @@ public class ModeloTablaUsuarios extends AbstractTableModel{
             case 0: return u.verApellido();
             case 1: return u.verNombre();
             case 2: return u.verCorreo();
-            case 3: return u.verClave();
             default:
                 if(u instanceof Cliente) return "Cliente";
                 if(u instanceof Encargado) return "Encargado";
@@ -76,7 +75,6 @@ public class ModeloTablaUsuarios extends AbstractTableModel{
             case 0: return "Apellido";
             case 1: return "Nombre";
             case 2: return "Correo";
-            case 3: return "Clave";
             default: return "Tipo";
         }
     }

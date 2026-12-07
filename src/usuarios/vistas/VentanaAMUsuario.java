@@ -6,6 +6,8 @@ package usuarios.vistas;
 
 import interfaces.IControladorAMUsuario;
 import java.awt.Color;
+import javax.swing.JComboBox;
+import javax.swing.JTextField;
 import usuarios.controladores.ControladorAMUsuario;
 import usuarios.modelos.Cliente;
 import usuarios.modelos.Encargado;
@@ -56,6 +58,32 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
     
     public Perfil verPerfil (){
         return ((ModeloComboPerfiles)this.comboPerfiles.getModel()).obtenerEstado();
+    }
+    
+    //metodos que devuelven un JtextField para modificarlos mediante el controlador
+    
+    public JTextField verTxtCorreo(){
+        return this.txtCorreo;
+    }
+    
+    public JTextField verTxtApellido(){
+        return this.txtApellido;
+    }
+    
+    public JTextField verTxtNombre(){
+        return this.txtNombre;
+    }
+    
+    public JTextField verTxtClave(){
+        return this.passClave;
+    }
+    
+    public JTextField verTxtRepetirClave(){
+        return this.passRepetirClave;
+    }
+    
+    public JComboBox verComboPerfiles(){
+        return this.comboPerfiles;
     }
     
     public void llenarVentanaModificar(Usuario usuario){
@@ -128,6 +156,7 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
         txtNombre.setToolTipText("Nombres");
 
         comboPerfiles.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        comboPerfiles.addActionListener(this::comboPerfilesSeleccion);
 
         jLabel7.setText("Repetir Clave:");
 
@@ -206,6 +235,10 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
     private void btnCancelarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarClic
         controlador.btnCancelarClic(evt);
     }//GEN-LAST:event_btnCancelarClic
+
+    private void comboPerfilesSeleccion(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboPerfilesSeleccion
+        controlador.comboPerfilesSeleccion(evt);
+    }//GEN-LAST:event_comboPerfilesSeleccion
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAceptar;

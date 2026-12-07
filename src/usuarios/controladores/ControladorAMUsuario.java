@@ -6,6 +6,7 @@ package usuarios.controladores;
 
 import interfaces.IControladorAMUsuario;
 import interfaces.IGestorUsuarios;
+import java.awt.Color;
 import java.awt.event.ActionEvent;
 import javax.swing.JOptionPane;
 import usuarios.modelos.Cliente;
@@ -37,6 +38,15 @@ public class ControladorAMUsuario implements IControladorAMUsuario {
             esModificar = true;
             this.usuarioAModificar = usuarioAModificar;
         }else{ 
+            this.ventana.verTxtCorreo().setText(usuarioAModificar.verCorreo());
+            this.ventana.verTxtCorreo().setEditable(false);
+            this.ventana.verTxtApellido().setText(usuarioAModificar.verApellido());
+            this.ventana.verTxtNombre().setText(usuarioAModificar.verNombre());
+            this.ventana.verComboPerfiles().setSelectedItem(this.obtenerPerfil(usuarioAModificar));
+            this.ventana.verComboPerfiles().setEnabled(false);
+            this.ventana.verTxtClave().setText(usuarioAModificar.verClave());
+            this.ventana.verTxtRepetirClave().setText(usuarioAModificar.verClave());
+            
             esModificar = false;
             this.ventana.setTitle(TITULO_NUEVO+ ":"+ this.ventana.verPerfil());
         }
