@@ -20,7 +20,7 @@ import usuarios.vistas.VentanaUsuarios;
  * @author LUCRECIA
  */
 public class ControladorAMUsuario implements IControladorAMUsuario {
-    private IGestorUsuarios gu = GestorUsuarios.instanciar();
+    private IGestorUsuarios gestorUsuarios = GestorUsuarios.instanciar();
     private VentanaAMUsuario ventana;
     private boolean esModificar;
     private Usuario usuarioAModificar;
@@ -65,10 +65,10 @@ public class ControladorAMUsuario implements IControladorAMUsuario {
         
         if(!this.esModificar){
             titulo = TITULO_NUEVO;
-            resultado = this.gu.crearUsuario(correo, apellido, nombre, perfil, clave, claveRepetida);
+            resultado = this.gestorUsuarios.crearUsuario(correo, apellido, nombre, perfil, clave, claveRepetida);
         } else {
             titulo = TITULO_MODIFICAR;
-            resultado = this.gu.modificarUsuario(usuarioAModificar, correo, apellido, nombre, clave, claveRepetida);
+            resultado = this.gestorUsuarios.modificarUsuario(usuarioAModificar, correo, apellido, nombre, clave, claveRepetida);
         }
         
         if(resultado.equals(IGestorUsuarios.EXITO))

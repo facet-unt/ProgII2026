@@ -94,6 +94,8 @@ public class VentanaUsuarios extends javax.swing.JDialog {
         btnBorrar.setText("Borrar");
         btnBorrar.addActionListener(this::btnBorrarClic);
 
+        tablaUsuarios.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
         TablaUsuarios.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},

@@ -68,6 +68,7 @@ public class VentanaPedidos extends javax.swing.JDialog {
                 "Numero", "Fecha", "Hora", "Cliente", "Estado"
             }
         ));
+        tablaPedidos.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jScrollPane1.setViewportView(tablaPedidos);
 
         btnNuevo.setMnemonic('N');

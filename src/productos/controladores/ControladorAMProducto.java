@@ -23,7 +23,7 @@ import productos.vistas.VentanaProductos;
  * @author LUCRECIA
  */
 public class ControladorAMProducto implements IControladorAMProducto {
-    private IGestorProductos gp = GestorProductos.instanciar();
+    private IGestorProductos gestorProductos = GestorProductos.instanciar();
     private VentanaAMProducto ventana;
     private boolean esModificar;
     private Producto productoAModificar = null;
@@ -67,9 +67,9 @@ public class ControladorAMProducto implements IControladorAMProducto {
             
             String resultado;
             if(!this.esModificar){
-                resultado = this.gp.crearProducto(codigo, descripcion, precio, categoria, estado);
+                resultado = this.gestorProductos.crearProducto(codigo, descripcion, precio, categoria, estado);
             } else {
-                resultado = this.gp.modificarProducto(this.productoAModificar, descripcion, precio, categoria, estado);
+                resultado = this.gestorProductos.modificarProducto(this.productoAModificar, descripcion, precio, categoria, estado);
             }
             
             if(resultado.equals(IGestorProductos.EXITO)){

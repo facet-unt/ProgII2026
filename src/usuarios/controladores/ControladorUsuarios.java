@@ -22,9 +22,9 @@ import usuarios.vistas.VentanaUsuarios;
  * @author LUCRECIA
  */
 public class ControladorUsuarios implements IControladorUsuarios {
-    private IGestorUsuarios gu = GestorUsuarios.instanciar();
+    private IGestorUsuarios gestorUsuarios = GestorUsuarios.instanciar();
     private VentanaUsuarios ventana;
-    private ModeloTablaUsuarios tabla = new ModeloTablaUsuarios(gu);
+    private ModeloTablaUsuarios tabla = new ModeloTablaUsuarios(gestorUsuarios);
 
     /**
      * Crea una nueva instancia del controlador de usuarios, inicializando
@@ -46,7 +46,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
     public void mostrarUsuariosBuscados(){
         String texto = ventana.verTextoDescripcion();
         String filtro = (texto != null)? texto.trim() : "";
-        List<Usuario> usuarios = gu.buscarUsuarios(filtro);
+        List<Usuario> usuarios = gestorUsuarios.buscarUsuarios(filtro);
         tabla.usuariosBuscados(usuarios);
     }
 
@@ -83,7 +83,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
         int opcion =JOptionPane.showConfirmDialog(this.ventana, "¿Desea borrar el usuario seleccionado?", "Confirmar borrado", JOptionPane.YES_NO_OPTION);
         if(opcion == JOptionPane.YES_OPTION){
             Usuario usuarioSeleccionado = tabla.verUsuarioPorFila(fila);
-            String resultado = gu.borrarUsuario(usuarioSeleccionado);
+            String resultado = gestorUsuarios.borrarUsuario(usuarioSeleccionado);
             if(resultado.equals(IGestorUsuarios.EXITO))
                 this.mostrarUsuariosBuscados();
             else

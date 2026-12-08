@@ -20,9 +20,9 @@ import principal.vistas.VentanaPrincipal;
  * @author LUCRECIA
  */
 public class ControladorPedidos implements IControladorPedidos{
-    private IGestorPedidos gp = GestorPedidos.instanciar();
+    private IGestorPedidos gestorPedidos = GestorPedidos.instanciar();
     private VentanaPedidos ventana;
-    private ModeloTablaPedidos tabla = new ModeloTablaPedidos(gp);
+    private ModeloTablaPedidos tabla = new ModeloTablaPedidos(gestorPedidos);
 
     /**
      * Crea una nueva instancia del controlador para la gestión de pedidos,
@@ -65,7 +65,7 @@ public class ControladorPedidos implements IControladorPedidos{
         int opcion =JOptionPane.showConfirmDialog(this.ventana, "¿Desea cancelar el pedido seleccionado?", "Confirmar cancelación", JOptionPane.YES_NO_OPTION);
         if(opcion == JOptionPane.YES_OPTION){
             Pedido pedidoSeleccionado = tabla.verPedidoPorFila(fila);
-            String resultado = this.gp.cancelarPedido(pedidoSeleccionado);
+            String resultado = this.gestorPedidos.cancelarPedido(pedidoSeleccionado);
             if(IGestorPedidos.EXITO.equals(resultado))
                 this.tabla.refrescar();
             else

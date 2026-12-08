@@ -14,17 +14,17 @@ import javax.swing.table.AbstractTableModel;
  * @author LUCRECIA
  */
 public class ModeloTablaUsuarios extends AbstractTableModel{
-    private IGestorUsuarios gu;
+    private IGestorUsuarios gestorUsuarios;
     private List<Usuario> usuarios =new ArrayList<>();
 
     /**
      * Crea una nueva instancia del modelo de tabla cargando todos los usuarios
      * registrados desde el gestor.
-     * @param gu el gestor de usuarios del cual se obtienen los datos.
+     * @param gestorUsuarios el gestor de usuarios del cual se obtienen los datos.
      */
-    public ModeloTablaUsuarios(IGestorUsuarios gu) {
-        this.gu = gu;
-        usuarios = gu.verUsuarios();
+    public ModeloTablaUsuarios(IGestorUsuarios gestorUsuarios) {
+        this.gestorUsuarios = gestorUsuarios;
+        usuarios = gestorUsuarios.verUsuarios();
     }
     
     /**
@@ -47,7 +47,7 @@ public class ModeloTablaUsuarios extends AbstractTableModel{
         if(fila<0 || fila>=usuarios.size())
             return null;
         String correo = (String)this.getValueAt(fila, 2);
-        return gu.obtenerUsuario(correo);
+        return gestorUsuarios.obtenerUsuario(correo);
     }
     
     @Override

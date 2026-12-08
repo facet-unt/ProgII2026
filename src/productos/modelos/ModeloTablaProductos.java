@@ -15,17 +15,17 @@ import javax.swing.table.AbstractTableModel;
  * @author LUCRECIA
  */
 public class ModeloTablaProductos extends AbstractTableModel{
-    private IGestorProductos gp;
+    private IGestorProductos gestorProductos;
     private List<Producto> productos =new ArrayList<>();
 
     /**
      * Crea una nueva instancia del modelo de tabla cargando el menú completo
      * de productos desde el gestor.
-     * @param gp el gestor de productos del cual se obtienen los datos.
+     * @param gestorProductos el gestor de productos del cual se obtienen los datos.
      */
-    public ModeloTablaProductos(IGestorProductos gp) {
-        this.gp = gp;
-        productos = gp.menu();
+    public ModeloTablaProductos(IGestorProductos gestorProductos) {
+        this.gestorProductos = gestorProductos;
+        productos = gestorProductos.menu();
     }
     
    /**
@@ -46,7 +46,7 @@ public class ModeloTablaProductos extends AbstractTableModel{
      */
     public Producto verProductoPorFila (int fila){
         int codigo = (Integer)this.getValueAt(fila, 0);
-        Producto producto = gp.obtenerProducto(codigo);
+        Producto producto = gestorProductos.obtenerProducto(codigo);
         return producto;
     }
     

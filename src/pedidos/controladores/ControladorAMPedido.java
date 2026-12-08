@@ -28,7 +28,7 @@ import usuarios.modelos.Cliente;
  * @author MARYPAZ
  */
 public class ControladorAMPedido implements IControladorAMPedido {
-    private IGestorPedidos gp = GestorPedidos.instanciar();
+    private IGestorPedidos gestorPedidos = GestorPedidos.instanciar();
     private VentanaAMPedido ventana;
     private boolean esModificar;
     private Pedido pedidoAModificar;
@@ -110,10 +110,10 @@ public class ControladorAMPedido implements IControladorAMPedido {
         
         if(!this.esModificar){
             titulo=TITULO_NUEVO;
-            resultado=this.gp.crearPedido(LocalDate.now(), LocalTime.now(), this.productosDelPedido, cliente);
+            resultado=this.gestorPedidos.crearPedido(LocalDate.now(), LocalTime.now(), this.productosDelPedido, cliente);
         }else{
             titulo=TITULO_MODIFICAR;
-            resultado=this.gp.modificarPedido(this.pedidoAModificar, this.productosDelPedido, estado);
+            resultado=this.gestorPedidos.modificarPedido(this.pedidoAModificar, this.productosDelPedido, estado);
         }
         
         if(resultado.equals(IGestorPedidos.EXITO)){

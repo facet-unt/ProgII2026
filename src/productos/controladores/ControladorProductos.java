@@ -22,9 +22,9 @@ import productos.vistas.VentanaProductos;
  * @author LUCRECIA
  */
 public class ControladorProductos implements IControladorProductos{
-    private IGestorProductos gp = GestorProductos.instanciar();
+    private IGestorProductos gestorProductos = GestorProductos.instanciar();
     private VentanaProductos ventana;
-    private ModeloTablaProductos tabla = new ModeloTablaProductos(gp);
+    private ModeloTablaProductos tabla = new ModeloTablaProductos(gestorProductos);
 
     /**
      * Crea una nueva instancia del controlador de productos, inicializando
@@ -46,7 +46,7 @@ public class ControladorProductos implements IControladorProductos{
     private void mostrarProductosBuscados(){ 
         String texto = ventana.verTextoDescripcion();
         String filtro = (texto !=null)? texto.trim() : "";
-        List <Producto> productos = gp.buscarProductos(filtro);
+        List <Producto> productos = gestorProductos.buscarProductos(filtro);
         tabla.ProductosBuscados(productos);
     }
 
@@ -84,7 +84,7 @@ public class ControladorProductos implements IControladorProductos{
         
         if(opcion==JOptionPane.YES_OPTION) {
             Producto productoSeleccionado = tabla.verProductoPorFila(fila);
-            String resultado= gp.borrarProducto(productoSeleccionado);
+            String resultado= gestorProductos.borrarProducto(productoSeleccionado);
             if(resultado.equals(IGestorProductos.EXITO_BORRAR)){
                 this.mostrarProductosBuscados();
             }else {

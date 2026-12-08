@@ -15,16 +15,16 @@ import javax.swing.table.AbstractTableModel;
  * @author LUCRECIA
  */
 public class ModeloTablaPedidos extends AbstractTableModel{
-    private IGestorPedidos gp;
+    private IGestorPedidos gestorPedidos;
     private List<Pedido> pedidos =new ArrayList<>();
 
     /**
      * Crea una instancia del modelo de tabla cargando los pedidos registrados en el gestor.
-     * @param gp el gestor de pedidos del cual se obtienen los datos.
+     * @param gestorPedidos el gestor de pedidos del cual se obtienen los datos.
      */
-    public ModeloTablaPedidos(IGestorPedidos gp) {
-        this.gp = gp;
-        pedidos = gp.verPedidos();
+    public ModeloTablaPedidos(IGestorPedidos gestorPedidos) {
+        this.gestorPedidos = gestorPedidos;
+        pedidos = gestorPedidos.verPedidos();
     }
     
    /**
@@ -32,7 +32,7 @@ public class ModeloTablaPedidos extends AbstractTableModel{
     * refrescar el contenido de la tabla.
     */
    public void refrescar(){
-       this.pedidos=gp.verPedidos();
+       this.pedidos=gestorPedidos.verPedidos();
        fireTableDataChanged();
    }
    

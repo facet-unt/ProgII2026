@@ -94,7 +94,7 @@ public class Producto implements Comparable<Producto> {
     
     @Override
     public String toString(){
-        return "[" + codigo + "] " + descripcion + "\t $" + precio;
+        return descripcion;
     }  
     
     @Override

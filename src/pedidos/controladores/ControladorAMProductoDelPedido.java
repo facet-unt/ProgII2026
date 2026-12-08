@@ -12,6 +12,7 @@ import pedidos.modelos.ModeloComboProductos;
 import pedidos.modelos.ProductoDelPedido;
 import pedidos.vistas.VentanaAMPedido;
 import pedidos.vistas.VentanaAMProductoDelPedido;
+import productos.modelos.Estado;
 import productos.modelos.Producto;
 
 /**
@@ -54,6 +55,10 @@ public class ControladorAMProductoDelPedido implements IControladorAMProductoDel
         Producto producto = this.ventana.verProducto();
         if(producto==null){
             JOptionPane.showMessageDialog(this.ventana, "Debe seleccionar un producto.",TITULO_VENTANA,JOptionPane.ERROR_MESSAGE);
+        }
+        if(producto.verEstado()==Estado.NO_DISPONIBLE){
+            JOptionPane.showMessageDialog(this.ventana, "El producto seleccionado no está disponible",TITULO_VENTANA,JOptionPane.ERROR_MESSAGE);
+            return;
         }
         int cantidad;
         try{

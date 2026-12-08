@@ -179,6 +179,7 @@ public class VentanaAMPedido extends javax.swing.JDialog {
                 "Producto", "Cantidad"
             }
         ));
+        tablaProductos.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jScrollPane1.setViewportView(tablaProductos);
 
         jLabel1.setText("Número:");
