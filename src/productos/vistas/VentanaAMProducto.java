@@ -6,13 +6,9 @@
 package productos.vistas;
 
 import interfaces.IControladorAMProducto;
-import interfaces.IControladorAMUsuario;
 import java.awt.Dialog;
-import java.util.ArrayList;
 import javax.swing.JDialog;
 import productos.modelos.Categoria;
-import static productos.modelos.Categoria.PLATO_PRINCIPAL;
-import static productos.modelos.Categoria.POSTRE;
 import productos.modelos.Estado;
 import productos.modelos.ModeloComboCategorias;
 import productos.modelos.ModeloComboEstados;

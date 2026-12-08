@@ -5,7 +5,6 @@
 package usuarios.modelos;
 
 import java.util.Objects;
-import java.util.ArrayList;
 import java.util.List;
 import pedidos.modelos.Pedido;
 /**

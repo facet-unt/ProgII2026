@@ -5,7 +5,6 @@
 package usuarios.vistas;
 
 import interfaces.IControladorAMUsuario;
-import java.awt.event.ActionEvent;
 import usuarios.modelos.Empleado;
 import usuarios.modelos.Encargado;
 import usuarios.modelos.ModeloComboPerfiles;

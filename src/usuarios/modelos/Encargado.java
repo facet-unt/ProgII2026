@@ -4,7 +4,6 @@
 // */
 package usuarios.modelos;
 
-import java.util.ArrayList;
 import java.util.List;
 import pedidos.modelos.GestorPedidos;
 import pedidos.modelos.Pedido;
