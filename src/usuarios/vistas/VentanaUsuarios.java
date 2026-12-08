@@ -6,6 +6,7 @@ package usuarios.vistas;
 
 import interfaces.IControladorUsuarios;
 import usuarios.controladores.UsuariosTabla;
+import usuarios.modelos.Usuario;
 
 /**
  *
@@ -25,6 +26,23 @@ public class VentanaUsuarios extends javax.swing.JDialog {
         this.setTitle(IControladorUsuarios.TITULO_VENTANA);
         initComponents();
     }
+    
+    public void asignarModelo(UsuariosTabla modelo) {
+        tablaUsuario.setModel(modelo);
+    }
+    
+    public String verApellidoBuscado() {
+        return txtApellidoPresionarEnter.getText().trim();
+    }
+    
+    public Usuario ObtenerUsuarios(){
+        int fila = tablaUsuario.getSelectedRow();
+        if (fila == -1){
+            return null;
+        }
+        UsuariosTabla modelo = (UsuariosTabla) tablaUsuario.getModel();
+        return modelo.asignarUsuario(fila);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -43,7 +61,7 @@ public class VentanaUsuarios extends javax.swing.JDialog {
         btnBorrar = new javax.swing.JButton();
         btnVolver = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tablaUsuario = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -71,7 +89,7 @@ public class VentanaUsuarios extends javax.swing.JDialog {
         btnVolver.setText("Volver");
         btnVolver.addActionListener(this::btnVolverActionPerformed);
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tablaUsuario.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -82,7 +100,7 @@ public class VentanaUsuarios extends javax.swing.JDialog {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tablaUsuario);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -111,10 +129,11 @@ public class VentanaUsuarios extends javax.swing.JDialog {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtApellido)
-                    .addComponent(btnBuscar)
-                    .addComponent(txtApellidoPresionarEnter))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtApellidoPresionarEnter, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(txtApellido)
+                        .addComponent(btnBuscar)))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(48, 48, 48)
@@ -172,7 +191,7 @@ public class VentanaUsuarios extends javax.swing.JDialog {
     private javax.swing.JButton btnNuevo;
     private javax.swing.JButton btnVolver;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tablaUsuario;
     private javax.swing.JLabel txtApellido;
     private javax.swing.JTextField txtApellidoPresionarEnter;
     // End of variables declaration//GEN-END:variables

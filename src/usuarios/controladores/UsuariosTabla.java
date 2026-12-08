@@ -15,7 +15,7 @@ import usuarios.modelos.Usuario;
  */
 public class UsuariosTabla extends AbstractTableModel{
     
-    private final String [] columnas = {"Codigo", "Categoria", "Descripcion", "Precio", "Estado"};
+    private final String [] columnas = {"Correo", "Apellido", "Nombre", "Perfil"};
     private final List<Usuario> usuarios = new ArrayList<>(); 
     
     public void verUsuarios(List<Usuario> nuevosUsuario) {

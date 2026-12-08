@@ -19,7 +19,7 @@ public abstract class Usuario {
     private String clave;
     private String apellido;
     private String nombre;
-
+    
     public String verCorreo() {
         return correo;
     }
@@ -51,6 +51,8 @@ public abstract class Usuario {
     public void asignarNombre(String nombre) {
         this.nombre = nombre;
     }
+
+    public abstract Perfil verPerfil();
     
     public abstract List<Pedido> verPedidos();
 
@@ -75,7 +77,6 @@ public abstract class Usuario {
         final Usuario other = (Usuario) obj;
         return Objects.equals(this.correo, other.correo);
     }
-    
     
     
     public void mostrar(){

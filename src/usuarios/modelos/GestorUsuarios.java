@@ -5,8 +5,15 @@
 package usuarios.modelos;
 
 import interfaces.IGestorUsuarios;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import pedidos.modelos.GestorPedidos;
 
 /**
  *
@@ -14,9 +21,15 @@ import java.util.List;
  */
 public class GestorUsuarios implements IGestorUsuarios 
 {
+    private static final String NOMBRE_ARCHIVO = "usuarios.txt";
+    private static final String SEPARADOR = ";";
+    
     List<Usuario> usuarios = new ArrayList<>();
     private static GestorUsuarios gestorU;
+    
+    
     private GestorUsuarios(){   
+        leerArchivo();
     }
     
     public static GestorUsuarios instanciar()
@@ -28,20 +41,16 @@ public class GestorUsuarios implements IGestorUsuarios
         return gestorU;
     }
     
-    private String verificarDatosUsuarios(String correo, String apellido,String nombre,Perfil perfil ,String clave, String claveRepetida){
-        if (correo == null || !correo.contains("@")) 
-        {
-            return ERROR_CORREO;
-        }
-        if (apellido == null || apellido.isEmpty()) 
+    private String verificarDatosGeneral(String apellido,String nombre, String clave, String claveRepetida){
+        if (apellido == null || apellido.trim().isEmpty()) 
         {
             return ERROR_APELLIDO;   
         }
-        if (nombre == null || nombre.isEmpty()) 
+        if (nombre == null || nombre.trim().isEmpty()) 
         {
             return ERROR_NOMBRE;   
         }
-        if (clave == null || clave.isEmpty()) 
+        if (clave == null || clave.trim().isEmpty()) 
         {
             return ERROR_CLAVES;   
         }
@@ -49,16 +58,30 @@ public class GestorUsuarios implements IGestorUsuarios
         {
             return ERROR_CLAVES;
         }
-        if (perfil == null) 
-        {
+        return VALIDACION_EXITO;
+    }
+    
+    private String verificarDatosUsuario(String correo, String apellido,String nombre,Perfil perfil, String clave, String claveRepetida){
+        if (correo == null || correo.trim().isEmpty() || !correo.contains("@")) {
+            return ERROR_CORREO;
+        }
+        if (perfil == null){
             return ERROR_PERFIL;
         }
-        return VALIDACION_EXITO;
+        return verificarDatosGeneral(apellido, nombre, clave, claveRepetida);
+    }
+    
+    private Usuario instanciarUsuario(String correo, String apellido, String nombre, Perfil perfil, String clave) {
+        return switch (perfil) {
+            case CLIENTE -> new Cliente(correo, clave, apellido, nombre);
+            case EMPLEADO -> new Empleado(correo, clave, apellido, nombre);
+            case ENCARGADO -> new Encargado(correo, clave, apellido, nombre);
+        };
     }
     
     public String crearUsuario(String correo, String apellido,String nombre, Perfil perfil, String clave, String claveRepetida)
     {
-        String verificacion = verificarDatosUsuarios(correo, apellido, nombre, perfil ,clave, claveRepetida);
+        String verificacion = verificarDatosUsuario (correo, apellido, nombre, perfil ,clave, claveRepetida);
         if(verificacion.equals(VALIDACION_EXITO))
         {
             Usuario u = null;
@@ -101,11 +124,13 @@ public class GestorUsuarios implements IGestorUsuarios
     
     public List<Usuario> buscarUsuarios(String apellido)
     {
-        List <Usuario> encontrados = new ArrayList<>();
-        for(Usuario u: usuarios)
-        {
-            if (u.verApellido().contains(apellido))
-            {
+         if (apellido == null || apellido.trim().isEmpty()) {
+            return verUsuarios();
+        }
+        String filtro = apellido.trim().toLowerCase();
+        List<Usuario> encontrados = new ArrayList<>();
+        for (Usuario u : usuarios) {
+            if (u.verApellido().toLowerCase().contains(filtro)) {
                 encontrados.add(u);
             }
         }
@@ -118,6 +143,9 @@ public class GestorUsuarios implements IGestorUsuarios
     }
     
     public Usuario obtenerUsuario(String correo){
+        if(correo == null){
+            return null;
+        }
         for (Usuario u : usuarios) 
         {
             if (u.verCorreo().equals(correo)){
@@ -129,23 +157,76 @@ public class GestorUsuarios implements IGestorUsuarios
     
     public String borrarUsuario(Usuario usuario)
     {
-        if (usuarios.contains(usuario)) 
-        {
-            for(Usuario u : usuarios)
-            {
-                if (u.equals(usuario) && u.verPedidos().isEmpty()) 
-                {
-                    usuarios.remove(usuario);
-                    return EXITO;
-                }
-            }
+        if (usuario == null || !usuarios.contains(usuario)) {
+            return USUARIO_INEXISTENTE;
         }
-        
-        return ERROR_PERMISOS;
+//        if (usuario instanceof Cliente && GestorPedidos.hayPedidosConEsteCliente((Cliente) usuario)) {
+//            return PEDIDO_CON_CLIENTE;
+//        }
+
+        usuarios.remove(usuario);
+        guardarArchivo();
+        return EXITO;
     }
     
     public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida){
-        return null;
-    }
+        if (usuario == null || !usuarios.contains(usuario)){
+            return USUARIO_INEXISTENTE;
+        }
+        String verificacion = verificarDatosGeneral(apellido, nombre, clave, claveRepetida);
+        if (!verificacion.equals(VALIDACION_EXITO)){
+            return verificacion;
+        }
+        usuario.asignarApellido(apellido.trim());
+        usuario.asignarNombre(nombre.trim());
+        usuario.asignarClave(clave);
+        guardarArchivo();
+        return EXITO;  
+        }
     
+    private void leerArchivo() {
+        File archivo = new File(NOMBRE_ARCHIVO);
+        if (!archivo.exists()) {
+            return;
+        }
+        try (BufferedReader br = new BufferedReader(new FileReader(archivo))) {
+            String linea;
+            while ((linea = br.readLine()) != null) {
+                if (linea.isBlank()) {
+                    continue;
+                }
+                String[] datos = linea.split(SEPARADOR);
+                if (datos.length == 5) {
+                    Usuario u = instanciarUsuario(
+                            datos[0],
+                            datos[1],
+                            datos[2],
+                            Perfil.valueOf(datos[3]),
+                            datos[4]);
+                    if (!usuarios.contains(u)) {
+                        usuarios.add(u);
+                    }
+                }
+            }
+        } catch (IOException | IllegalArgumentException e) {
+            System.err.println("Error al leer el archivo de usuarios: " + e.getMessage());
+        }
+    }
+
+    private void guardarArchivo() {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(NOMBRE_ARCHIVO))) {
+            for (Usuario u : usuarios) {
+                String linea = String.join(SEPARADOR,
+                        u.verCorreo(),
+                        u.verApellido(),
+                        u.verNombre(),
+                        u.verPerfil().name(),
+                        u.verClave());
+                bw.write(linea);
+                bw.newLine();
+            }
+        } catch (IOException e) {
+            System.err.println("Error al guardar el archivo de usuarios: " + e.getMessage());
+        }
+    }
 }
