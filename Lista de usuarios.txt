@@ -1,2 +1,4 @@
-yo@gmail.com;kkk;popo;EMPLEADO;123
+yo@gmail.com;11;11;CLIENTE;1
 ya@gmail.com;ppp;catorce;CLIENTE;456
+gfj@fgmail.com;trjgf;yo;ENCARGADO;123
+a@;12;5;CLIENTE;1

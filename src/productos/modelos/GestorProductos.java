@@ -270,4 +270,20 @@ public class GestorProductos implements IGestorProductos {
         }
         return VALIDACION_EXITO;
     }
+    
+    /*
+    *Busca en todo el ArrayList de productos, productos en estado 'DISPONIBLE'
+    *y regresa una lista con ellos.
+    */
+    public List<Producto> verProductosDisponibles() {
+        List<Producto> disponibles = new ArrayList<>();
+
+        for (Producto p : lista) {
+            if (p.verEstado() == Estado.DISPONIBLE) {
+                disponibles.add(p);
+            }
+        }
+
+        return disponibles;
+    }
 }

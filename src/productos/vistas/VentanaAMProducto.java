@@ -145,18 +145,8 @@ public class VentanaAMProducto extends JDialog {
         btnAceptar.setMnemonic('A');
         btnCancelar.setMnemonic('C');
 
-        btnAceptar.addActionListener(new java.awt.event.ActionListener() {
-            @Override
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                controlador.btnAceptarClic(evt);
-            }
-        });
-        btnCancelar.addActionListener(new java.awt.event.ActionListener() {
-            @Override
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                controlador.btnCancelarClic(evt);
-            }
-        });
+        btnAceptar.addActionListener(evt -> controlador.btnAceptarClic(evt));
+        btnCancelar.addActionListener(evt -> controlador.btnCancelarClic(evt));
 
         if (productoAModificar == null) {
             this.setTitle(IControladorAMProducto.TITULO_NUEVO);

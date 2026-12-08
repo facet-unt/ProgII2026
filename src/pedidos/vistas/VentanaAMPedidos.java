@@ -53,13 +53,13 @@ public class VentanaAMPedidos extends javax.swing.JDialog {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTextPane1 = new javax.swing.JTextPane();
+        txtNumero = new javax.swing.JTextPane();
         jLabel3 = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        jTextPane2 = new javax.swing.JTextPane();
+        txtFecha = new javax.swing.JTextPane();
         jLabel4 = new javax.swing.JLabel();
         jScrollPane3 = new javax.swing.JScrollPane();
-        jTextPane3 = new javax.swing.JTextPane();
+        txtHora = new javax.swing.JTextPane();
         comboEstado = new javax.swing.JComboBox<>();
         jLabel5 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
@@ -79,15 +79,15 @@ public class VentanaAMPedidos extends javax.swing.JDialog {
 
         jLabel2.setText("Cliente:");
 
-        jScrollPane1.setViewportView(jTextPane1);
+        jScrollPane1.setViewportView(txtNumero);
 
         jLabel3.setText("Fecha:");
 
-        jScrollPane2.setViewportView(jTextPane2);
+        jScrollPane2.setViewportView(txtFecha);
 
         jLabel4.setText("Hora:");
 
-        jScrollPane3.setViewportView(jTextPane3);
+        jScrollPane3.setViewportView(txtHora);
 
         comboEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
@@ -112,7 +112,7 @@ public class VentanaAMPedidos extends javax.swing.JDialog {
 
         btnQuitar.setText("Quitar");
 
-        btnAgregar.setText("Agragar");
+        btnAgregar.setText("Agregar");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -237,6 +237,7 @@ public class VentanaAMPedidos extends javax.swing.JDialog {
         ((JComboBox) comboCliente).setModel(new ModeloComboClientes(gu.verUsuarios()));
         ((JComboBox) comboEstado).setModel(new ModeloComboEstadosPedido());
 
+        //Capaz se pueda cambiar cambiando el tipo de valor que admite el comboBox a usuario
         comboCliente.setRenderer(new DefaultListCellRenderer() {
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
@@ -257,40 +258,15 @@ public class VentanaAMPedidos extends javax.swing.JDialog {
         btnAceptar.setMnemonic('A');
         btnCancelar.setMnemonic('C');
 
-        btnAgregar.addActionListener(new java.awt.event.ActionListener() {
-            @Override
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                controlador.btnAgregarClic(evt);
-            }
-        });
-        btnModificar.addActionListener(new java.awt.event.ActionListener() {
-            @Override
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                controlador.btnModificarClic(evt);
-            }
-        });
-        btnQuitar.addActionListener(new java.awt.event.ActionListener() {
-            @Override
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                controlador.btnQuitarClic(evt);
-            }
-        });
-        btnAceptar.addActionListener(new java.awt.event.ActionListener() {
-            @Override
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                controlador.btnAceptarClic(evt);
-            }
-        });
-        btnCancelar.addActionListener(new java.awt.event.ActionListener() {
-            @Override
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                controlador.btnCancelarClic(evt);
-            }
-        });
+        btnAgregar.addActionListener(evt->controlador.btnAgregarClic(evt));
+        btnModificar.addActionListener(evt->controlador.btnModificarClic(evt));
+        btnQuitar.addActionListener(evt->controlador.btnQuitarClic(evt));
+        btnAceptar.addActionListener(evt->controlador.btnAceptarClic(evt));
+        btnCancelar.addActionListener(evt->controlador.btnCancelarClic(evt));
 
-        jTextPane1.setEditable(false);
-        jTextPane2.setEditable(false);
-        jTextPane3.setEditable(false);
+        txtNumero.setEditable(false);
+        txtFecha.setEditable(false);
+        txtHora.setEditable(false);
 
         if (pedidoAModificar == null) {
             this.setTitle(IControladorAMPedido.TITULO_NUEVO);
@@ -308,9 +284,9 @@ public class VentanaAMPedidos extends javax.swing.JDialog {
 
     public void mostrarDatosPedido(Pedido p) {
         if (p != null) {
-            jTextPane1.setText(String.valueOf(p.verNumero()));
-            jTextPane2.setText(p.convertirFecha());
-            jTextPane3.setText(p.convertirHora());
+            txtNumero.setText(String.valueOf(p.verNumero()));
+            txtFecha.setText(p.convertirFecha());
+            txtHora.setText(p.convertirHora());
         }
     }
 
@@ -354,8 +330,8 @@ public class VentanaAMPedidos extends javax.swing.JDialog {
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
-    private javax.swing.JTextPane jTextPane1;
-    private javax.swing.JTextPane jTextPane2;
-    private javax.swing.JTextPane jTextPane3;
+    private javax.swing.JTextPane txtFecha;
+    private javax.swing.JTextPane txtHora;
+    private javax.swing.JTextPane txtNumero;
     // End of variables declaration//GEN-END:variables
 }
