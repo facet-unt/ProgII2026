@@ -56,7 +56,7 @@ public class ControladorProductos implements IControladorProductos{
         ModeloTablaProductos modelo = (ModeloTablaProductos) this.ventana.verTablaProductos().getModel();
         Producto productoSeleccionado = modelo.verProducto(fila);
         IControladorAMProducto controladorAM = new ControladorAMProducto(this.ventana, productoSeleccionado);
-        this.ventana.cargarTabla(this.gestorProductos.buscarProductos(productoSeleccionado.verDescripcion()));
+        this.ventana.cargarTabla(this.gestorProductos.menu());
     }
 
     @Override
