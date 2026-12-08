@@ -13,30 +13,34 @@ import javax.swing.table.AbstractTableModel;
  * @author ramir
  */
 public class ModeloTablaPedidos extends AbstractTableModel {
-    private static final String[] COLUMNAS = {"Numero", "Fecha", "Hora", "Cliente", "Estado"};
-    private List<Pedido> pedido = new ArrayList<>();
+    private static final String[] COLUMNAS = {"Número", "Fecha", "Hora", "Cliente", "Estado"};
+    private List<Pedido> pedidos = new ArrayList<>();
 
-    public ModeloTablaPedidos(List<Pedido> pedido) {
-        if (pedido != null) {
-            this.pedido = pedido;
+    public ModeloTablaPedidos(List<Pedido> listaPedidos) {
+        if (listaPedidos != null) {
+            this.pedidos = listaPedidos;
         }
     }
 
-    public void actualizar(List<Pedido> usuarios) {
-        this.pedido = (pedido != null) ? pedido : new ArrayList<>();
+    public void actualizar(List<Pedido> listaPedidos) {
+        if (listaPedidos != null) {
+            this.pedidos = listaPedidos;
+        } else {
+            this.pedidos = new ArrayList<>();
+        }
         fireTableDataChanged();
     }
 
-    public Pedido verProducto(int fila) {
-        if (fila >= 0 && fila < pedido.size()) {
-            return pedido.get(fila);
+    public Pedido verPedido(int fila) {
+        if (fila >= 0 && fila < pedidos.size()) {
+            return pedidos.get(fila);
         }
         return null;
     }
 
     @Override
     public int getRowCount() {
-        return pedido.size();
+        return pedidos.size();
     }
 
     @Override
@@ -51,16 +55,19 @@ public class ModeloTablaPedidos extends AbstractTableModel {
 
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
-        Pedido p = pedido.get(rowIndex);
+        Pedido p = pedidos.get(rowIndex);
         switch (columnIndex) {
             case 0:
                 return p.verNumero();
             case 1:
-                return p.verFecha();
+                return p.convertirFecha();
             case 2:
-                return p.verHora();
+                return p.convertirHora();
             case 3:
-                return p.verCliente();
+                if (p.verCliente() != null) {
+                    return p.verCliente().verApellido() + ", " + p.verCliente().verNombre();
+                }
+                return "";
             case 4:
                 return p.verEstado();
             default:
@@ -68,4 +75,3 @@ public class ModeloTablaPedidos extends AbstractTableModel {
         }
     }
 }
-
