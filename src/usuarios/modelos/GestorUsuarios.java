@@ -123,24 +123,24 @@ public class GestorUsuarios implements IGestorUsuarios{
     //========================================================
     //                Validador de datos
     //========================================================        
-    private String validarDatos(String correo,String apellido,String nombre,Perfil perfil,String clave,String claveRepetida){
-        if(correo == null || !correo.contains("@")){
-            return ERROR_CORREO;
-        }
-        if(apellido == null || apellido.trim().isEmpty()){
-            return ERROR_APELLIDO;
-        }
-        if(nombre == null || nombre.trim().isEmpty()){
-            return ERROR_NOMBRE;
-        }
-        if(perfil == null){
-            return ERROR_PERFIL;
-        }
-        if(clave == null || clave.trim().isEmpty() || claveRepetida == null || claveRepetida.trim().isEmpty() || !clave.equals(claveRepetida)){
-            return ERROR_CLAVES;
-        }
-        return VALIDACION_EXITO;
+    private String validarDatos(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida) {
+    if (correo == null || correo.trim().isEmpty() || !correo.contains("@") || correo.contains(SEPARADOR)) {
+        return ERROR_CORREO;
     }
+    if (apellido == null || apellido.trim().isEmpty() || apellido.contains(SEPARADOR)) {
+        return ERROR_APELLIDO;
+    }
+    if (nombre == null || nombre.trim().isEmpty() || nombre.contains(SEPARADOR)) {
+        return ERROR_NOMBRE;
+    }
+    if (perfil == null) {
+        return ERROR_PERFIL;
+    }
+    if (clave == null || clave.trim().isEmpty() || claveRepetida == null || claveRepetida.trim().isEmpty() || !clave.equals(claveRepetida) || clave.contains(SEPARADOR)) {
+        return ERROR_CLAVES;
+    }
+    return VALIDACION_EXITO;
+}
     //================================================
     //              Creador de usuarios
     //================================================
