@@ -11,6 +11,7 @@ package interfaces;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
+import pedidos.modelos.Estado;
 import pedidos.modelos.Pedido;
 import pedidos.modelos.ProductoDelPedido;
 import productos.modelos.Producto;
@@ -36,6 +37,7 @@ public interface IGestorPedidos {
     public String cancelarPedido(Pedido pedido);
     public boolean existeEstePedido(Pedido pedido);
     public Pedido obtenerPedido(Integer numero);
+    public String modificarPedido(Pedido pedidoAModificar, Cliente cliente, List<ProductoDelPedido> listaPdP , Estado estado);
 
     public int getContadorPedidos();
 }

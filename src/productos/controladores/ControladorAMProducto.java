@@ -21,6 +21,7 @@ import productos.vistas.VentanaProducto;
 public class ControladorAMProducto implements IControladorAMProducto {
     private IGestorProductos gestor;
     private VentanaAMProducto vista;
+    private Producto pEditado;
     
     public ControladorAMProducto(VentanaProducto ventana ) {
         this.gestor = GestorProductos.instanciar();
@@ -29,11 +30,13 @@ public class ControladorAMProducto implements IControladorAMProducto {
     }
 
     public void mostrar(){
+        pEditado = null;
         vista.setVisible(true);
     }
 
     public void mostrarMod(Producto p){
         vista.modificarProd(p);
+        pEditado = p;
         vista.setVisible(true);
     }    
     
@@ -44,12 +47,15 @@ public class ControladorAMProducto implements IControladorAMProducto {
         float precio = Float.parseFloat(vista.obtenerPrecio());
         Categoria categoria = vista.obtenerCategoria();
         Estado estado = vista.obtenerEstado();
-        String salida = gestor.crearProducto(codigo, descripcion, precio, categoria, estado);
-        if (salida.equals(IGestorProductos.PRODUCTOS_DUPLICADOS)){ // Primero se intenta crear, si no se puede, significa que el producto ya existe, entonces se lo modifica
-            salida = gestor.modificarProducto(gestor.obtenerProducto(codigo), codigo, descripcion, precio, categoria, estado);
+        String salida;
+        if (pEditado == null){
+            salida = gestor.crearProducto(codigo, descripcion, precio, categoria, estado);
+            if (salida.equals(IGestorProductos.EXITO)) this.vista.dispose();
+        } else{
+            salida = gestor.modificarProducto(pEditado, codigo, descripcion, precio, categoria, estado);
+            if (salida.equals(IGestorProductos.EXITO)) this.vista.dispose();
         }
         vista.mostrarMensaje(salida);
-        if (salida.equals(IGestorProductos.EXITO)) this.vista.dispose();
     }
 
     @Override

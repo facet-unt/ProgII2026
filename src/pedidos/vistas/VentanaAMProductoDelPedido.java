@@ -42,7 +42,7 @@ public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
     public void modificarProductoDelPedido(ProductoDelPedido p){
         txtCant.setText(String.valueOf(p.verCantidad()));
         comboProductos.setSelectedItem(p.verProducto());
-        comboProductos.setEditable(false);
+        comboProductos.setEnabled(false);
     }
     
     /**

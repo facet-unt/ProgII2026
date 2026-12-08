@@ -32,7 +32,7 @@ public class ProductoDelPedido {
             return false;
         }
         final ProductoDelPedido other = (ProductoDelPedido) obj;
-        return Objects.equals(this.producto, other.producto);
+        return this.producto.equals(other.producto);
     }
     private int cantidad;
     private Producto producto;

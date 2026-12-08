@@ -39,7 +39,7 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         this.txtNumero.setEditable(false);
         this.comboEstados.setModel(mce);
         this.comboEstados.setSelectedItem(Estado.CREADO);
-        this.comboEstados.setEditable(false);
+        this.comboEstados.setEnabled(false);
         this.comboClientes.setModel(modeloClientes);
         this.txtFecha.setText(LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
         this.txtHora.setText(LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm")));
@@ -57,7 +57,7 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         txtFecha.setEditable(false);
         txtHora.setText( p.verFechaHora().toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm")));
         txtHora.setEditable(false);
-        comboEstados.setEditable(true);
+        comboEstados.setEnabled(true);
         comboClientes.setSelectedItem(p.verCliente());
         comboEstados.setSelectedItem(p.verEstado());
     }
@@ -157,7 +157,7 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         btnPDPAgregar.addActionListener(this::btnAgregarClic);
 
         btnPDPModificar.setText("Modificar");
-        btnPDPModificar.addActionListener(this::btnPDPModificarActionPerformed);
+        btnPDPModificar.addActionListener(this::btnPDPModificarClic);
 
         btnPDPEliminar.setText("Quitar");
         btnPDPEliminar.addActionListener(this::btnQuitarClic);
@@ -268,9 +268,9 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnPDPModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPDPModificarActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnPDPModificarActionPerformed
+    private void btnPDPModificarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPDPModificarClic
+        controlador.btnModificarClic(evt);
+    }//GEN-LAST:event_btnPDPModificarClic
 
     private void comboClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboClientesActionPerformed
             // TODO add your handling code here:

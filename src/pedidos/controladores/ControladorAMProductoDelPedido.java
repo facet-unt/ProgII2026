@@ -21,9 +21,9 @@ import pedidos.vistas.VentanaAMProductoDelPedido;
 public class ControladorAMProductoDelPedido implements IControladorAMProductoDelPedido {
    
     
-    private IGestorPedidos gestor;
-    private VentanaAMProductoDelPedido vista;
-    private List<ProductoDelPedido> pdpLista = new ArrayList<>(); 
+    private final IGestorPedidos gestor;
+    private final VentanaAMProductoDelPedido vista;
+    private final List<ProductoDelPedido> pdpLista; 
 
     
     public ControladorAMProductoDelPedido(VentanaAMPedido ventana, List<ProductoDelPedido> pdp) {
@@ -49,7 +49,7 @@ public class ControladorAMProductoDelPedido implements IControladorAMProductoDel
         }
         ProductoDelPedido pdp = new ProductoDelPedido(vista.obtenerProducto(), cantidad); 
         for (ProductoDelPedido p : pdpLista)
-            if (p.equals(pdp)) p.asignarCantidad(pdp.verCantidad());
+            if (p.equals(pdp)) p.asignarCantidad(pdp.verCantidad());        
         if(!pdpLista.contains(pdp)) pdpLista.add(pdp);
         vista.dispose();
     }

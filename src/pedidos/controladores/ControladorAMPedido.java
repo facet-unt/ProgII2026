@@ -14,6 +14,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
+import pedidos.modelos.Estado;
 import pedidos.modelos.GestorPedidos;
 import pedidos.modelos.Pedido;
 import pedidos.modelos.ProductoDelPedido;
@@ -32,6 +33,8 @@ public class ControladorAMPedido implements IControladorAMPedido {
     private IGestorUsuarios gu;
     private VentanaAMPedido vista;
     private List<ProductoDelPedido> pdp = new ArrayList<>(); 
+    private Pedido pedidoEditado;
+    
     
     public ControladorAMPedido(VentanaPedidos ventana) {
         this.gestor = GestorPedidos.instanciar();
@@ -40,14 +43,21 @@ public class ControladorAMPedido implements IControladorAMPedido {
     }
 
     public void mostrar(){
+        pedidoEditado = null;
+        pdp.clear();
         vista.cargarClientes(gu.verClientes());
         vista.setVisible(true);
     }
     
     public void mostrarMod(Pedido p){
+        pedidoEditado = p;
+        pdp.clear();
+        for (ProductoDelPedido l : p.verPedido()) {
+            pdp.add(new ProductoDelPedido(l.verProducto(), l.verCantidad()));
+            }   
+        vista.cargarTabla(pdp);                       
+        vista.setVisible(true); 
         vista.modificarPedido(p);
-        vista.cargarClientes(gu.verClientes());
-        vista.setVisible(true);
     } 
     
     @Override
@@ -82,10 +92,21 @@ public class ControladorAMPedido implements IControladorAMPedido {
             LocalDate fecha = LocalDate.parse(vista.obtenerFecha(), FORMATO_FECHA);
             LocalTime hora = LocalTime.parse(vista.obtenerHora(), FORMATO_HORA);
             Cliente c = vista.obtenerCliente();
-            gestor.crearPedido(fecha, hora, pdp, c);
+            Estado e = vista.obtenerEstado();
+            String salida;
+            if (pedidoEditado == null) {
+                salida = gestor.crearPedido(fecha, hora, pdp, c);
+            } else {
+                salida = gestor.modificarPedido(pedidoEditado, c, pdp , e);
+            }
+            vista.mostrarMensaje(salida);
+            if (salida.equals(IGestorPedidos.EXITO)) {    // la constante que uses
+                vista.dispose();
+            }
         } catch (DateTimeParseException e) {
             vista.mostrarMensaje("Fecha (dd/MM/aaaa) u hora (HH:mm) inválida");
-            return;
+        } finally {
+            vista.dispose();
         }
     }
 

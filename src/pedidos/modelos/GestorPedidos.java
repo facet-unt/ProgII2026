@@ -71,6 +71,21 @@ public class GestorPedidos implements IGestorPedidos{
         return EXITO;
     }
 @Override
+    public String modificarPedido(Pedido pedidoAModificar, Cliente cliente, List<ProductoDelPedido> listaPdP , Estado estado) {
+        if (pedidoAModificar == null || !existeEstePedido(pedidoAModificar)) {
+            return PEDIDO_INEXISTENTE;
+        }
+        String validacion = validarDatos(pedidoAModificar.verFechaHora().toLocalDate(), pedidoAModificar.verFechaHora().toLocalTime(), listaPdP, cliente);
+        if (!validacion.equals(VALIDACION_EXITO)) {
+            return validacion;
+        }
+        pedidoAModificar.asignarCliente(cliente);
+        pedidoAModificar.asignarProductos(listaPdP);
+        pedidoAModificar.asignarEstado(estado);
+        return EXITO;
+    }
+    
+@Override
     public String cambiarEstado(Pedido pedidoAModificar) {
         if (pedidoAModificar == null || !existeEstePedido(pedidoAModificar)) {
             return PEDIDO_INEXISTENTE;

@@ -65,6 +65,15 @@ public class Pedido implements Comparable<Pedido> {
         return estado;
     }
 
+    public List<ProductoDelPedido> verProductos() {
+        return productos;
+    }
+
+    public void asignarProductos(List<ProductoDelPedido> productos) {
+        this.productos = productos;
+    }
+
+    
     /**
      * @param estado the Estado to asignar
      */

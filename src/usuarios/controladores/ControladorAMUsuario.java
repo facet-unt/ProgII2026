@@ -21,6 +21,7 @@ public class ControladorAMUsuario implements IControladorAMUsuario {
 
     private IGestorUsuarios gestor;
     private VentanaAMUsuario vista;
+    private Usuario uEditado;
     
     public ControladorAMUsuario(VentanaUsuarios ventana) {
         this.gestor = GestorUsuarios.instanciar();
@@ -28,10 +29,12 @@ public class ControladorAMUsuario implements IControladorAMUsuario {
     }
 
     public void mostrar(){
+        uEditado = null;
         vista.setVisible(true);
     }
     
     public void mostrarMod(Usuario u){
+        uEditado = u;
         vista.modificarUsuario(u);
         vista.setVisible(true);
     }
@@ -44,12 +47,15 @@ public class ControladorAMUsuario implements IControladorAMUsuario {
        String clave = vista.obtenerClave();
        String claveRep = vista.obtenerClaveRep();
        Perfil perfil = vista.obtenerPerfil();
-       String salida = gestor.crearUsuario(correo, apellido, nombre, perfil, clave, claveRep);
-       if (salida.equals(IGestorUsuarios.USUARIOS_DUPLICADOS)) {
-           salida = gestor.modificarUsuario(gestor.obtenerUsuario(correo), correo, apellido, nombre, clave, claveRep);
-       }
-       vista.mostrarMensaje(salida);
-       if (salida.equals(IGestorUsuarios.EXITO)) this.vista.dispose();
+       String salida;
+       if (uEditado == null){
+            salida = gestor.crearUsuario(correo, apellido, nombre, perfil, clave, claveRep);
+            if (salida.equals(IGestorUsuarios.EXITO)) this.vista.dispose();
+        } else{
+            salida = gestor.modificarUsuario(uEditado, correo, apellido, nombre, clave, claveRep);
+            if (salida.equals(IGestorUsuarios.EXITO)) this.vista.dispose();
+        }
+        vista.mostrarMensaje(salida);
     }
 
     @Override

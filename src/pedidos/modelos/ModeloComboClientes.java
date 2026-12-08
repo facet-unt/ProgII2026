@@ -19,7 +19,7 @@ public class ModeloComboClientes extends DefaultComboBoxModel {
     
     public ModeloComboClientes() {
         for (Usuario u : gestor.verClientes())
-            this.addElement(u.toString());
+            this.addElement(u);
     }
     
     
