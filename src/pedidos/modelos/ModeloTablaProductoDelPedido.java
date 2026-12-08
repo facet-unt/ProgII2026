@@ -13,16 +13,30 @@ import javax.swing.table.AbstractTableModel;
  * @author MARYPAZ
  */
 public class ModeloTablaProductoDelPedido extends AbstractTableModel {
-    private List<ProductoDelPedido> productosDelPedido=new ArrayList();
+    private List<ProductoDelPedido> productosDelPedido=new ArrayList<>();
 
+    /**
+     * Crea una nueva instancia del modelo de tabla a partir de la lista de ítems del pedido.
+     * @param productosDelPedido la lista a mostrar en la tabla.
+     */
     public ModeloTablaProductoDelPedido(List<ProductoDelPedido> productosDelPedido) {
-        this.productosDelPedido = productosDelPedido;
+        if(productosDelPedido!=null){
+            this.productosDelPedido = productosDelPedido;
+        }
     }
     
+    /**
+     * Notifica a la vista que los datos en la lista cambiaron para refrescar el contenido de la tabla.
+     */
     public void refrescar(){
         fireTableDataChanged();
     }
     
+    /**
+     * Devuelve el ítem del pedido ubicado en la fila especificada en la tabla.
+     * @param fila el índice de la fila seleccionada.
+     * @return el producto del pedido correspondiente a la fila o null si el índice está fuera de rango.
+     */
     public ProductoDelPedido verProductoDelPedidoPorFila (int fila){
         if(fila < 0 || fila >=productosDelPedido.size())
            return null;

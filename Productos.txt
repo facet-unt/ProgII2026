@@ -1,3 +1,0 @@
-1;Hamburguesa;Plato principal;No disponible;14000.0
-4;Milanesa de carne;Plato principal;Disponible;16000.5
-3;Chocotorta;Postre;Disponible;9000.0

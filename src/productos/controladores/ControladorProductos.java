@@ -26,6 +26,11 @@ public class ControladorProductos implements IControladorProductos{
     private VentanaProductos ventana;
     private ModeloTablaProductos tabla = new ModeloTablaProductos(gp);
 
+    /**
+     * Crea una nueva instancia del controlador de productos, inicializando
+     * la ventana modal, asignando el modelo de tabla y haciéndola visible.
+     * @param ventanaPadre la ventana principal de la aplicación que actúa como ventana padre.
+     */
     public ControladorProductos(VentanaPrincipal ventanaPadre) {
         ventana = new VentanaProductos(ventanaPadre, this);
         ventana.asignarModeloTabla(tabla);
@@ -34,9 +39,9 @@ public class ControladorProductos implements IControladorProductos{
     }
     
     /**
-     * Consigue el texto en la barra de busqueda y actualiza la tabla 
-     * para mostrar los productos con descripcion coincidente
-     * Cuando la barra esta vacía, refresca la tabla para mostrar modificaciones
+     * Obtiene el texto ingresado en la barra de búsqueda y actualiza la tabla
+     * con los productos cuya descripción coincide. Si el campo está vacío,
+     * refresca la tabla mostrando todos los productos disponibles.
      */
     private void mostrarProductosBuscados(){ 
         String texto = ventana.verTextoDescripcion();
@@ -46,28 +51,17 @@ public class ControladorProductos implements IControladorProductos{
     }
 
     @Override
-     /**
-     * Consigue el texto en la barra de busqueda y actualiza la tabla 
-     * para mostrar los productos con descripcion coincidente
-     * Cuando la barra esta vacía, refresca la tabla para mostrar modificaciones
-     */
     public void btnBuscarClic(ActionEvent evt) {
         this.mostrarProductosBuscados();
     }
 
     @Override
-    /**
-     * Abre una ventana para crear un producto
-     */
     public void btnNuevoClic(ActionEvent evt) {
         IControladorAMProducto controladorAM = new ControladorAMProducto(this.ventana, null);
         this.mostrarProductosBuscados();
     }
 
     @Override
-    /**
-     * Abre una ventana para modificar el producto seleccionado
-     */
     public void btnModificarClic(ActionEvent evt) {
         int fila = ventana.verFilaSeleccionada();  
         if (fila<0){
@@ -80,9 +74,6 @@ public class ControladorProductos implements IControladorProductos{
     }
 
     @Override
-    /**
-     * Elimina el producto seleccionado
-     */
     public void btnBorrarClic(ActionEvent evt) {
         int fila = ventana.verFilaSeleccionada();  
          if (fila<0){
@@ -103,25 +94,14 @@ public class ControladorProductos implements IControladorProductos{
     }
 
     @Override
-    /**
-     * Cierra la ventana
-     */
     public void btnVolverClic(ActionEvent evt) {
         ventana.dispose();
     }
 
     @Override
-     /**
-     * Si se presiona la tecla enter,
-     * Consigue el texto en la barra de busqueda y actualiza la tabla 
-     * para mostrar los productos con descripcion coincidente
-     * Cuando la barra esta vacía, refresca la tabla para mostrar modificaciones
-     */
     public void txtDescripcionPresionarEnter(KeyEvent evt) {
         if(evt.getKeyCode() == KeyEvent.VK_ENTER)
         this.mostrarProductosBuscados();
     }
-    
-    
     
 }

@@ -24,6 +24,12 @@ public class ControladorPedidos implements IControladorPedidos{
     private VentanaPedidos ventana;
     private ModeloTablaPedidos tabla = new ModeloTablaPedidos(gp);
 
+    /**
+     * Crea una nueva instancia del controlador para la gestión de pedidos,
+     * inicializando la ventana modal, asignando el modelo de tabla correspondiente
+     * y haciéndola visible en el centro de la pantalla.
+     * @param ventanaPadre la ventana principal de la aplicación que actúa como ventana padre.
+     */
     public ControladorPedidos(VentanaPrincipal ventanaPadre) {
         ventana = new VentanaPedidos(ventanaPadre, this);
         ventana.asignarModeloTabla(tabla);
@@ -33,7 +39,7 @@ public class ControladorPedidos implements IControladorPedidos{
     
     @Override
     public void btnNuevoClic(ActionEvent evt) {
-        //IControladorAMPedido controladorAM = new ControladorAMPedido(this.ventana,null);
+        IControladorAMPedido controladorAM = new ControladorAMPedido(this.ventana,null);
         this.tabla.refrescar();
     }
 
@@ -45,7 +51,7 @@ public class ControladorPedidos implements IControladorPedidos{
             return;
         }
         Pedido pedidoSeleccionado= this.tabla.verPedidoPorFila(fila);
-        //IControladorAMPedido controladorAM = new ControladorAMPedido (this.ventana, pedidoSeleccionado);
+        IControladorAMPedido controladorAM = new ControladorAMPedido (this.ventana, pedidoSeleccionado);
         this.tabla.refrescar();
     }
 
@@ -60,7 +66,7 @@ public class ControladorPedidos implements IControladorPedidos{
         if(opcion == JOptionPane.YES_OPTION){
             Pedido pedidoSeleccionado = tabla.verPedidoPorFila(fila);
             String resultado = this.gp.cancelarPedido(pedidoSeleccionado);
-            if(resultado.equals(IGestorPedidos.EXITO))
+            if(IGestorPedidos.EXITO.equals(resultado))
                 this.tabla.refrescar();
             else
                 JOptionPane.showMessageDialog(this.ventana, resultado, "Error al cancelar pedido", JOptionPane.ERROR_MESSAGE);

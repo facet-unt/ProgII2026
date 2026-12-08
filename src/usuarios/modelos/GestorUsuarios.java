@@ -60,19 +60,21 @@ public class GestorUsuarios implements IGestorUsuarios {
      * Crea un usuario utilizando los datos recibidos
      */
     public String crearUsuario(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida){
-         
         if(esCorreoRepetido(correo))
             return USUARIOS_DUPLICADOS;
         String resultadoValidacion = validarDatos(correo, apellido, nombre, perfil, clave, claveRepetida );
         if (!resultadoValidacion.equals(VALIDACION_EXITO)) {
             return resultadoValidacion;
         }
-        Usuario usuario = crearUsuarioPorPerfil(perfil, correo, clave, apellido, nombre); 
+        Usuario usuario = crearUsuarioPorPerfil(perfil, correo.trim(), clave, apellido.trim(), nombre.trim()); 
         if(usuario == null){
             return ERROR_PERFIL;
         }
         usuarios.add(usuario);
-        this.escribirArchivo();
+        if(!this.escribirArchivo()){
+            usuarios.remove(usuario);
+            return "Error al guardar el usuario en el archivo.";
+        }
         return EXITO;
     }
     
@@ -106,7 +108,7 @@ public class GestorUsuarios implements IGestorUsuarios {
     @Override
     public List<Usuario> verUsuarios(){
         Collections.sort(usuarios);
-        return usuarios;
+        return new ArrayList<>(usuarios);
     }
     
     /**
@@ -161,16 +163,20 @@ public class GestorUsuarios implements IGestorUsuarios {
     @Override
     public String borrarUsuario(Usuario usuario){
         if (usuario == null || !usuarios.contains(usuario)) {
-        return USUARIO_INEXISTENTE; 
+            return USUARIO_INEXISTENTE; 
         }
         if (usuario instanceof Cliente) {
-        IGestorPedidos gp = GestorPedidos.instanciar();
-        if (gp.hayPedidosConEsteCliente((Cliente) usuario)) {
-            return PEDIDO_CON_CLIENTE; 
+            IGestorPedidos gp = GestorPedidos.instanciar();
+            if (gp.hayPedidosConEsteCliente((Cliente) usuario)) {
+                return PEDIDO_CON_CLIENTE; 
+            }
         }
-        }
+        int indice = usuarios.indexOf(usuario);
         usuarios.remove(usuario);
-        this.escribirArchivo();
+        if(!this.escribirArchivo()){
+            usuarios.add(indice,usuario);
+            return "Error al actualizar el archivo de usuarios.";
+        }
         return EXITO;
     }
     
@@ -185,16 +191,16 @@ public class GestorUsuarios implements IGestorUsuarios {
      * @return El resultado de la validacion
      */
     private String validarDatos(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida){
-        if(correo == null ||!correo.contains("@") )
+        if(correo == null ||!correo.contains("@")|| correo.contains(SEPARADOR) )
             return ERROR_CORREO;
         
-        if(apellido == null || apellido.isBlank())
+        if(apellido == null || apellido.isBlank()||apellido.contains(SEPARADOR))
             return ERROR_APELLIDO;
         
-        if(nombre == null||nombre.isBlank())
+        if(nombre == null||nombre.isBlank()||nombre.contains(SEPARADOR))
             return ERROR_NOMBRE;
         
-        if(clave == null || clave.isBlank())
+        if(clave == null || clave.isBlank()||clave.contains(SEPARADOR))
             return ERROR_CLAVES;
         
         if(claveRepetida == null || claveRepetida.isBlank() || !clave.equals(claveRepetida))
@@ -225,7 +231,7 @@ public class GestorUsuarios implements IGestorUsuarios {
        * Método que pasa todo lo que hay en la lista usuarios (memoria RAM) hacia el archivo Usuarios.txt(disco),
        * pisando el contenido anterior para que ambos queden sincronizados.
        */
-      private void escribirArchivo(){
+      private boolean escribirArchivo(){
         try(BufferedWriter bw =new BufferedWriter (new FileWriter(archivo))){ 
             String perfil;
             Collections.sort(usuarios);
@@ -236,9 +242,11 @@ public class GestorUsuarios implements IGestorUsuarios {
                 bw.write(usuario.verApellido() + SEPARADOR + usuario.verNombre()+ SEPARADOR + usuario.verCorreo() + SEPARADOR + usuario.verClave() + SEPARADOR + perfil);
                 bw.newLine(); 
             }
+            return true;
             }
             catch(IOException ex){
                 System.out.println(ex.getMessage()); 
+                return false;
             }
     }
       
@@ -252,6 +260,7 @@ public class GestorUsuarios implements IGestorUsuarios {
                 archivo.createNewFile();
             }catch(IOException ex){
                 System.out.println(ex.getMessage());
+                return;
             }
         }
         usuarios.clear();
@@ -259,8 +268,12 @@ public class GestorUsuarios implements IGestorUsuarios {
             String linea; 
             while((linea = br.readLine()) != null) { 
                 if(linea.isBlank()) continue; 
-                String[] datos=linea.split(SEPARADOR); 
-                String apellido = datos[0].trim();
+                try{
+                    String[] datos=linea.split(SEPARADOR);
+                    if(datos.length<5){
+                        continue;
+                    }
+                    String apellido = datos[0].trim();
                 String nombre = datos[1].trim();
                 String correo = datos[2].trim();
                 String clave = datos [3].trim();
@@ -269,13 +282,14 @@ public class GestorUsuarios implements IGestorUsuarios {
                 Usuario u = this.crearUsuarioPorPerfil(perfil, correo, clave, apellido, nombre);
                 if (u!=null && !esCorreoRepetido(correo))
                     usuarios.add(u);
-            }
-            }
-            catch(IOException | NumberFormatException | ArrayIndexOutOfBoundsException ex) {
+            }catch(Exception ex){
+                    System.out.println("Linea invalidada omitida en Usuarios.txt: "+ ex.getMessage());
+                    }
+        }
+        } catch(IOException | NumberFormatException | ArrayIndexOutOfBoundsException ex) {
                 System.out.println(ex.getMessage()); 
             }
-    }
-      
+      }
       /**
        * Método auxiliar para convertir un String a enum de tipo Perfil.
        * @param texto
@@ -313,13 +327,21 @@ public class GestorUsuarios implements IGestorUsuarios {
         if (!resultadoValidacion.equals(VALIDACION_EXITO)) {
             return resultadoValidacion;
         }
-        Usuario usuarioModificado = this.crearUsuarioPorPerfil(perfilActual, usuario.verCorreo(), clave, apellido, nombre);
-        if(usuarioModificado != null){
-            usuarios.set(usuarios.indexOf(usuario), usuarioModificado);
-            this.escribirArchivo();
-            return EXITO;
+        String apellidoAnterior=usuario.verApellido();
+        String nombreAnterior=usuario.verNombre();
+        String claveAnterior=usuario.verClave();
+        
+        usuario.asignarApellido(apellido.trim());
+        usuario.asignarNombre(nombre.trim());
+        usuario.asignarClave(clave);
+        
+        if(!this.escribirArchivo()){
+            usuario.asignarApellido(apellidoAnterior);
+            usuario.asignarNombre(nombreAnterior);
+            usuario.asignarClave(claveAnterior);
+            return "Error al guardar los cambios en el archivo.";
         }
-        return ERROR_PERFIL;
+        return EXITO;
     } 
     
     private Perfil verPerfil(Usuario usuario){

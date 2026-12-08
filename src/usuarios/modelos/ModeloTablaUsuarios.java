@@ -17,15 +17,20 @@ public class ModeloTablaUsuarios extends AbstractTableModel{
     private IGestorUsuarios gu;
     private List<Usuario> usuarios =new ArrayList<>();
 
+    /**
+     * Crea una nueva instancia del modelo de tabla cargando todos los usuarios
+     * registrados desde el gestor.
+     * @param gu el gestor de usuarios del cual se obtienen los datos.
+     */
     public ModeloTablaUsuarios(IGestorUsuarios gu) {
         this.gu = gu;
         usuarios = gu.verUsuarios();
     }
     
     /**
-     * Actualiza la tabla para mostrar los usuarios contenidos en el
-     * List recibido
-     * @param usuariosBuscados 
+     * Actualiza la tabla para mostrar los usuarios contenidos en la lista recibida
+     * y notifica a la vista para refrescar los datos.
+     * @param usuariosBuscados la lista de usuarios filtrados a mostrar.
      */
     public void usuariosBuscados(List<Usuario> usuariosBuscados){
         this.usuarios = usuariosBuscados;
@@ -33,10 +38,10 @@ public class ModeloTablaUsuarios extends AbstractTableModel{
     }
     
     /**
-     * Recibe la posicion de una fila y devuelve el usuario
-     * ubicado en esa fila
-     * @param fila
-     * @return Usuario en la fila especificada 
+     * Recibe la posición de una fila y devuelve el usuario ubicado en esa fila.
+     * @param fila el índice de la fila seleccionada en la tabla.
+     * @return el usuario ubicado en la fila especificada, o null
+     *         si el índice está fuera de rango.
      */
     public Usuario verUsuarioPorFila (int fila){
         if(fila<0 || fila>=usuarios.size())

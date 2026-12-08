@@ -28,7 +28,12 @@ public class ControladorAMProducto implements IControladorAMProducto {
     private boolean esModificar;
     private Producto productoAModificar = null;
     
-    
+    /**
+     * Crea una nueva instancia del controlador para el alta o modificación de un producto,
+     * inicializando la ventana modal y los modelos de desplegables de categorías y estados.
+     * @param ventanaPadre la ventana de gestión de productos que actúa como ventana padre.
+     * @param productoAModificar el producto a modificar o null si se va a crear uno nuevo.
+     */
     public ControladorAMProducto(VentanaProductos ventanaPadre, Producto productoAModificar) {
         this.ventana = new VentanaAMProducto(ventanaPadre, this);
         this.ventana.asignarComboCategorias(new ModeloComboCategorias());
@@ -40,22 +45,17 @@ public class ControladorAMProducto implements IControladorAMProducto {
             this.productoAModificar = productoAModificar;
         }else esModificar = false;
         
+        this.ventana.setTitle(this.esModificar ? TITULO_MODIFICAR : TITULO_NUEVO);
         this.ventana.setLocationRelativeTo(null);
         this.ventana.setVisible(true);
     }
     
     @Override
-    /**
-     * Cancela la creacion del producto y cierra la ventana
-     */
     public void btnCancelarClic (java.awt.event.ActionEvent evt){
         this.ventana.dispose();
     }
 
     @Override
-    /**
-     * Guarda el producto creado o modificado y lo añade a la lista de productos
-     */
     public void btnAceptarClic(ActionEvent evt) {
         String titulo = this.esModificar ? TITULO_MODIFICAR : TITULO_NUEVO;
         try{

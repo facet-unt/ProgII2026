@@ -13,7 +13,13 @@ import usuarios.modelos.Usuario;
  *
  * @author MARYPAZ
  */
+
 public class ModeloComboClientes extends DefaultComboBoxModel {
+    
+    /**
+     * Crea una nueva instancia del modelo filtrando y cargando únicamente los usuarios con perfil
+     * de cliente desde el gestor de usuarios.
+     */
     public ModeloComboClientes() {
         for(Usuario u : GestorUsuarios.instanciar().verUsuarios()) {
             if(u instanceof Cliente){
@@ -22,6 +28,10 @@ public class ModeloComboClientes extends DefaultComboBoxModel {
         }
     }
     
+    /**
+     * Devuelve el cliente actualmente seleccionado en el desplegable.
+     * @return el cliente seleccionado o null si no hay selección.
+     */
     public Cliente obtenerCliente() {
         return (Cliente)this.getSelectedItem();
     }

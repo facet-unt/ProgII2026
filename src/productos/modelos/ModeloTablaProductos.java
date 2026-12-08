@@ -15,18 +15,23 @@ import javax.swing.table.AbstractTableModel;
  * @author LUCRECIA
  */
 public class ModeloTablaProductos extends AbstractTableModel{
-    IGestorProductos gp;
-    List<Producto> productos =new ArrayList<>();
+    private IGestorProductos gp;
+    private List<Producto> productos =new ArrayList<>();
 
+    /**
+     * Crea una nueva instancia del modelo de tabla cargando el menú completo
+     * de productos desde el gestor.
+     * @param gp el gestor de productos del cual se obtienen los datos.
+     */
     public ModeloTablaProductos(IGestorProductos gp) {
         this.gp = gp;
         productos = gp.menu();
     }
     
-    /**
-     * Actualiza la tabla para mostrar los productos contenidos en el
-     * List recibido
-     * @param productosBuscados 
+   /**
+     * Actualiza la tabla para mostrar los productos contenidos en la lista recibida
+     * y notifica a la vista para refrescar los datos.
+     * @param productosBuscados la lista de productos filtrados a mostrar.
      */
     public void ProductosBuscados(List<Producto> productosBuscados){
         this.productos = productosBuscados;
@@ -35,10 +40,9 @@ public class ModeloTablaProductos extends AbstractTableModel{
     
     
     /**
-     * Recibe la posicion de una fila y devuelve el producto
-     * ubicado en esa fila
-     * @param fila
-     * @return Producto en la fila especificada
+     * Recibe la posición de una fila y devuelve el producto ubicado en esa fila.
+     * @param fila el índice de la fila seleccionada en la tabla.
+     * @return el producto ubicado en la fila especificada, o null si el índice está fuera de rango.
      */
     public Producto verProductoPorFila (int fila){
         int codigo = (Integer)this.getValueAt(fila, 0);

@@ -6,11 +6,8 @@ package usuarios.controladores;
 
 import interfaces.IControladorAMUsuario;
 import interfaces.IGestorUsuarios;
-import java.awt.Color;
 import java.awt.event.ActionEvent;
 import javax.swing.JOptionPane;
-import usuarios.modelos.Cliente;
-import usuarios.modelos.Encargado;
 import usuarios.modelos.GestorUsuarios;
 import usuarios.modelos.ModeloComboPerfiles;
 import usuarios.modelos.Perfil;
@@ -28,6 +25,13 @@ public class ControladorAMUsuario implements IControladorAMUsuario {
     private boolean esModificar;
     private Usuario usuarioAModificar;
 
+    /**
+     * Crea una nueva instancia del controlador para el alta o modificación de un usuario,
+     * inicializando la ventana modal y el desplegable de perfiles según se trate de un
+     * usuario nuevo o existente.
+     * @param ventanaPadre la ventana de gestión de usuarios que actúa como ventana padre.
+     * @param usuarioAModificar el usuario a modificar, o null si se va a crear uno nuevo.
+     */
     public ControladorAMUsuario(VentanaUsuarios ventanaPadre, Usuario usuarioAModificar) {
         this.ventana = new VentanaAMUsuario(ventanaPadre, this);
         this.ventana.asignarComboPerfil(new ModeloComboPerfiles());
@@ -38,15 +42,6 @@ public class ControladorAMUsuario implements IControladorAMUsuario {
             esModificar = true;
             this.usuarioAModificar = usuarioAModificar;
         }else{ 
-            this.ventana.verTxtCorreo().setText(usuarioAModificar.verCorreo());
-            this.ventana.verTxtCorreo().setEditable(false);
-            this.ventana.verTxtApellido().setText(usuarioAModificar.verApellido());
-            this.ventana.verTxtNombre().setText(usuarioAModificar.verNombre());
-            this.ventana.verComboPerfiles().setSelectedItem(this.obtenerPerfil(usuarioAModificar));
-            this.ventana.verComboPerfiles().setEnabled(false);
-            this.ventana.verTxtClave().setText(usuarioAModificar.verClave());
-            this.ventana.verTxtRepetirClave().setText(usuarioAModificar.verClave());
-            
             esModificar = false;
             this.ventana.setTitle(TITULO_NUEVO+ ":"+ this.ventana.verPerfil());
         }
@@ -54,10 +49,7 @@ public class ControladorAMUsuario implements IControladorAMUsuario {
         this.ventana.setVisible(true);
     }
     
-    /**
-     * Lee los datos ingresados y crea o modifica el usuario. 
-     * @param evt 
-     */
+    @Override
     public void btnAceptarClic (ActionEvent evt){
         String correo = this.ventana.verCorreo();
         String apellido = this.ventana.verApellido();
@@ -85,10 +77,6 @@ public class ControladorAMUsuario implements IControladorAMUsuario {
             JOptionPane.showMessageDialog(this.ventana, resultado,titulo,JOptionPane.ERROR_MESSAGE);
     }
     
-    /**
-     * Cierra la ventana descartando los datos ingresados
-     * @param evt 
-     */
     @Override
     public void btnCancelarClic (java.awt.event.ActionEvent evt){
         this.ventana.dispose();
@@ -98,13 +86,5 @@ public class ControladorAMUsuario implements IControladorAMUsuario {
     public void comboPerfilesSeleccion (ActionEvent evt){
         if(!this.esModificar && this.ventana.verPerfil()!=null)
             this.ventana.setTitle(TITULO_NUEVO+":"+this.ventana.verPerfil());
-    }
-    
-    public Perfil obtenerPerfil (Usuario usuario){
-        if(usuario instanceof Cliente) 
-            return Perfil.CLIENTE;
-        if(usuario instanceof Encargado) 
-            return Perfil.ENCARGADO;
-        return Perfil.ENCARGADO;
     }
 }

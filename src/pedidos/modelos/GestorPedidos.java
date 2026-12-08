@@ -18,8 +18,8 @@ import usuarios.modelos.Cliente;
  * @author LUCRECIA
  */
 public class GestorPedidos implements IGestorPedidos {
-    List<Pedido> pedidos = new ArrayList<>();
-    public static GestorPedidos gestor;
+    private List<Pedido> pedidos = new ArrayList<>();
+    private static GestorPedidos gestor;
     private static int numero =0;
  
     private GestorPedidos(){
@@ -55,8 +55,7 @@ public class GestorPedidos implements IGestorPedidos {
         numero++;
         LocalDateTime fechaYHora = LocalDateTime.of(fecha, hora);
         Pedido p = new Pedido(numero, fechaYHora, productosDelPedido, cliente);
-        cliente.agregarPedido(p);
-        pedidos.add(p);
+        this.registrarPedido(p);
         return EXITO;
     }
     
@@ -68,16 +67,17 @@ public class GestorPedidos implements IGestorPedidos {
      */
     @Override
     public String cambiarEstado(Pedido pedidoAModificar){
+        if(pedidoAModificar==null || !pedidos.contains(pedidoAModificar))
+            return PEDIDO_INEXISTENTE;
         switch(pedidoAModificar.verEstado()){
-            case Estado.CREADO:
+            case CREADO:
                 pedidoAModificar.asignarEstado(Estado.PROCESADO);
                 break;
-            case Estado.ENTREGADO:
-                System.out.println("El pedido ya ha sido entregado.");
-                break;
-            case Estado.PROCESADO:
+            case PROCESADO:
                 pedidoAModificar.asignarEstado(Estado.ENTREGADO);
                 break;
+            case ENTREGADO:
+                return ERROR_ESTADO;
             default: return ERROR_ESTADO;
         }
         return EXITO;
@@ -90,7 +90,7 @@ public class GestorPedidos implements IGestorPedidos {
     @Override
     public List<Pedido> verPedidos(){
         Collections.sort(pedidos);
-        return pedidos;
+        return new ArrayList<>(pedidos);
     }
     
     /**
@@ -100,8 +100,11 @@ public class GestorPedidos implements IGestorPedidos {
      */
     @Override
     public boolean hayPedidosConEsteCliente(Cliente cliente){
+        if(cliente == null){
+            return false;
+        }
         for(Pedido p: pedidos){
-            if(p.verUnCliente().equals(cliente))
+            if(p.verUnCliente()!=null && p.verUnCliente().equals(cliente))
                 return true;
         }
         return false;
@@ -143,11 +146,13 @@ public class GestorPedidos implements IGestorPedidos {
      */
     @Override
     public Pedido obtenerPedido(Integer numero){
+        if(numero==null){
+            return null;
+        }
         for(Pedido p: pedidos){
-            if(p.verNumero() == numero)
+            if(numero.equals(p.verNumero()))
                 return p;
         }
-        System.out.println(PEDIDO_INEXISTENTE);
         return null;
     }
     
@@ -192,14 +197,35 @@ public class GestorPedidos implements IGestorPedidos {
             pedidos.add(p);
     }
 
+    /**
+     * Método sobrecargado sin parámetros que define la firma base para la creación de un pedido.
+     * @return devuelve null ya que se utiliza la versión sobrecargada con parámetros.
+     */
     @Override
     public Pedido crearPedido() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return null;
     }
 
+    /**
+     * Modifica la lista de productos y el estado de un pedido existente, validando previamente que le pedido se encuentre
+     * registrado, contenga al menos un producto y tenga un estado válido.
+     * @param pedidoAModificar el pedido que se desea modificar.
+     * @param productosDelPedido la nueva lista de productos del pedido.
+     * @param estado el nuevo estado asignado al pedido.
+     * @return una cadena con el resultado de la operación.
+     */
     @Override
     public String modificarPedido(Pedido pedidoAModificar, List<ProductoDelPedido> productosDelPedido, Estado estado) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        if(pedidoAModificar == null || !pedidos.contains(pedidoAModificar))
+            return PEDIDO_INEXISTENTE;
+        if (productosDelPedido==null || productosDelPedido.isEmpty())
+            return ERROR_PRODUCTOS_DEL_PEDIDO;
+        
+        if(estado==null)
+            return ERROR_ESTADO;
+        pedidoAModificar.asignarProductos(productosDelPedido);
+        pedidoAModificar.asignarEstado(estado);
+        return EXITO;
     }
     
     

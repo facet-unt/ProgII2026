@@ -5,6 +5,7 @@
 package pedidos.modelos;
 
 import interfaces.IGestorPedidos;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
@@ -17,16 +18,29 @@ public class ModeloTablaPedidos extends AbstractTableModel{
     private IGestorPedidos gp;
     private List<Pedido> pedidos =new ArrayList<>();
 
+    /**
+     * Crea una instancia del modelo de tabla cargando los pedidos registrados en el gestor.
+     * @param gp el gestor de pedidos del cual se obtienen los datos.
+     */
     public ModeloTablaPedidos(IGestorPedidos gp) {
         this.gp = gp;
         pedidos = gp.verPedidos();
     }
     
+   /**
+    * Actualiza la lista interna de pedidos consultando al gestor y notifica a la vista para 
+    * refrescar el contenido de la tabla.
+    */
    public void refrescar(){
        this.pedidos=gp.verPedidos();
        fireTableDataChanged();
    }
    
+   /**
+    * Devuelve el pedido ubicado en la fila especificada de la tabla.
+    * @param fila el índice de la fila seleccionada.
+    * @return el pedido correspondiente a la fila o null si el índice está fuera de rango.
+    */
    public Pedido verPedidoPorFila (int fila){
        if(fila < 0 || fila >=pedidos.size())
            return null;
@@ -48,8 +62,8 @@ public class ModeloTablaPedidos extends AbstractTableModel{
         Pedido pedido = pedidos.get(rowIndex);
         switch (columnIndex) {
             case 0: return pedido.verNumero();
-            case 1: return pedido.verFecha();
-            case 2: return pedido.verHora();
+            case 1: return pedido.verFecha().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+            case 2: return pedido.verHora().format(DateTimeFormatter.ofPattern("HH:mm"));
             case 3: return pedido.verUnCliente();
             default: return pedido.verEstado();
         }

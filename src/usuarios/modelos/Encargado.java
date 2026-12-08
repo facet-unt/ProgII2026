@@ -4,6 +4,7 @@
 // */
 package usuarios.modelos;
 
+import interfaces.IGestorPedidos;
 import java.util.List;
 import pedidos.modelos.GestorPedidos;
 import pedidos.modelos.Pedido;
@@ -23,8 +24,8 @@ public class Encargado extends Usuario {
     //El método verPedidos devuelve todos los pedidos gracias a GestorPedidos.
     @Override
     public List<Pedido> verPedidos(){
-        List<Pedido> pedidos = GestorPedidos.gestor.verPedidos();
-        return pedidos;
+        IGestorPedidos gp= GestorPedidos.instanciar();
+        return gp.verPedidos();
     }
 
     @Override
