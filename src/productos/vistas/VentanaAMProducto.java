@@ -19,7 +19,6 @@ import productos.modelos.ModeloComboEstados;
 import productos.modelos.Producto;
 
 public class VentanaAMProducto extends JDialog {
-    private ArrayList<Producto> productos = new ArrayList<>();
     private IControladorAMProducto controlador;
     
     /**
@@ -150,47 +149,62 @@ public class VentanaAMProducto extends JDialog {
         btnAceptar.setMnemonic('A');
         btnCancelar.setMnemonic('C');
 
-        btnAceptar.addActionListener(evt -> controlador.btnAceptarClic(evt));
-        btnCancelar.addActionListener(evt -> controlador.btnCancelarClic(evt));
+        btnAceptar.addActionListener(new java.awt.event.ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                controlador.btnAceptarClic(evt);
+            }
+        });
+        btnCancelar.addActionListener(new java.awt.event.ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                controlador.btnCancelarClic(evt);
+            }
+        });
 
         if (productoAModificar == null) {
             this.setTitle(IControladorAMProducto.TITULO_NUEVO);
             comboCategorias.setSelectedItem(Categoria.ENTRADA);
+            comboEstado.setSelectedItem(Estado.DISPONIBLE);
         } else {
-            this.setTitle(IControladorAMUsuario.TITULO_MODIFICAR);
+            this.setTitle(IControladorAMProducto.TITULO_MODIFICAR);
             txtCodigo.setText(String.valueOf(productoAModificar.verCodigo()));
             txtCodigo.setEditable(false);
             txtCodigo.setEnabled(false);
 
             txtDescripcion.setText(productoAModificar.verDescripcion());
             txtPrecio.setText(Float.toString(productoAModificar.verPrecio()));
-
-            switch (productoAModificar.verCategoria()) {
-                case PLATO_PRINCIPAL -> comboCategorias.setSelectedItem(Categoria.PLATO_PRINCIPAL);
-                case POSTRE -> comboCategorias.setSelectedItem(Categoria.POSTRE);
-                default -> comboCategorias.setSelectedItem(Categoria.ENTRADA);
-            }
+            comboCategorias.setSelectedItem(productoAModificar.verCategoria());
+            comboEstado.setSelectedItem(productoAModificar.verEstado());
         }
     }
     
     public int verCodigo() {
-        return Integer.parseInt(txtCodigo.getText());
+        try {
+            return Integer.parseInt(txtCodigo.getText().trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
-    
-    public String verDescripcion(){
-        return txtDescripcion.getText();
+
+    public String verDescripcion() {
+        return txtDescripcion.getText().trim();
     }
-    
-    public float verPrecio(){
-        return Float.parseFloat(txtPrecio.getText());
+
+    public float verPrecio() {
+        try {
+            return Float.parseFloat(txtPrecio.getText().trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
-    
-    public Categoria verCategoria(){
-        return ((ModeloComboCategorias)comboCategorias.getModel()).obtenerCategoria();
+
+    public Categoria verCategoria() {
+        return ((ModeloComboCategorias) comboCategorias.getModel()).obtenerCategoria();
     }
-    
-    public Estado verEstado(){
-        return ((ModeloComboEstados)comboEstado.getModel()).obtenerEstado();
+
+    public Estado verEstado() {
+        return ((ModeloComboEstados) comboEstado.getModel()).obtenerEstado();
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
