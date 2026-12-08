@@ -29,6 +29,10 @@ public class Encargado extends Usuario{
     //      Constructor de Encargado
     //====================================
     
+    public Perfil verPerfil(){
+        return Perfil.ENCARGADO;
+    }
+       
     public Encargado(String correo, String clave, String apellido, String nombre) {
         super(correo, clave, apellido, nombre);
     }

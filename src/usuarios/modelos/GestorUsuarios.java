@@ -141,6 +141,11 @@ public class GestorUsuarios implements IGestorUsuarios
             }
         }
         
-        return ERROR_USUARIO;
+        return ERROR_PERMISOS;
     }
+    
+    public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida){
+        return null;
+    }
+    
 }

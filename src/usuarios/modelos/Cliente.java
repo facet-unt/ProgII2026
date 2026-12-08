@@ -40,6 +40,9 @@ public class Cliente extends Usuario {
         return pedidos;
     }
     
+    public Perfil verPerfil(){
+        return Perfil.CLIENTE;
+    }
     
     //====================================
     //      Constructor de Cliente

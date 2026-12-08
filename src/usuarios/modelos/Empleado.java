@@ -32,4 +32,7 @@ public class Empleado extends Usuario {
         super(correo, clave, apellido, nombre);
     }
 
+    public Perfil verPerfil(){
+        return Perfil.EMPLEADO;
+    }
 }
