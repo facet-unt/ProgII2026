@@ -15,16 +15,19 @@ import pedidos.modelos.Pedido;
  *
  * @author ramir
  */
-public class VentanaPedidos extends javax.swing.JDialog{
+public class VentanaPedidos extends javax.swing.JDialog {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPedidos.class.getName());
     private IControladorPedidos controlador;
+
     /**
      * Creates new form VentanaPedidos
      */
-    public VentanaPedidos(java.awt.Frame parent) {
+    public VentanaPedidos(java.awt.Frame parent, IControladorPedidos controlador) {
         super(parent, true);
-        this.setTitle(controlador.TITULO_VENTANA);
+        this.controlador = controlador;
+        this.setTitle(IControladorPedidos.TITULO_VENTANA);
         initComponents();
+        configurarComponentes();
     }
 
     /**
@@ -118,7 +121,7 @@ public class VentanaPedidos extends javax.swing.JDialog{
     
    
     
-    public JTable verTablaProductos() {
+    public JTable verTablaPedidos() {
         return jTable2;
     }
     
