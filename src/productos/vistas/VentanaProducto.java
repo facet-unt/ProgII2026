@@ -105,6 +105,8 @@ public class VentanaProducto extends JDialog{
                 .addContainerGap())
         );
 
+        txtDescripcion.addActionListener(this::txtDescripcionEnter);
+
         jLabel2.setText("Menu");
 
         jButton1.setText("Buscar");
@@ -194,6 +196,10 @@ public class VentanaProducto extends JDialog{
     private void btnVolverClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverClic
         controlador.btnVolverClic(evt);
     }//GEN-LAST:event_btnVolverClic
+
+    private void txtDescripcionEnter(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDescripcionEnter
+        controlador.btnBuscarClic(evt);
+    }//GEN-LAST:event_txtDescripcionEnter
 
     /**
      * @param args the command line arguments

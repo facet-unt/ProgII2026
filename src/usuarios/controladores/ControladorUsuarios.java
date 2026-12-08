@@ -60,7 +60,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
     public void btnBorrarClic(ActionEvent evt) {
         Usuario u = vista.obtenerUsuarioSeleccionado();
         if (vista.confirmar("Eliminar el usuario " + u.verApellido() + " ?")){
-            gestor.borrarUsuario(gestor.obtenerUsuario(u.verCorreo()));
+            vista.mostrarMensaje(gestor.borrarUsuario(gestor.obtenerUsuario(u.verCorreo())));
             vista.cargarTabla(gestor.verUsuarios());
         }    
         else vista.cargarTabla(gestor.verUsuarios());

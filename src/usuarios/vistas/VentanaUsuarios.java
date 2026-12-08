@@ -107,7 +107,7 @@ public class VentanaUsuarios extends JDialog{
                 .addContainerGap())
         );
 
-        txtApellido.addActionListener(this::txtApellidoActionPerformed);
+        txtApellido.addActionListener(this::txtApellidoEnter);
 
         jLabel2.setText("Menu");
 
@@ -183,9 +183,9 @@ public class VentanaUsuarios extends JDialog{
         controlador.btnBuscarClic(evt);
     }//GEN-LAST:event_btnBuscarClic
 
-    private void txtApellidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtApellidoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtApellidoActionPerformed
+    private void txtApellidoEnter(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtApellidoEnter
+        controlador.btnBuscarClic(evt);
+    }//GEN-LAST:event_txtApellidoEnter
 
     private void btnNuevoClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoClic
         controlador.btnNuevoClic(evt);
