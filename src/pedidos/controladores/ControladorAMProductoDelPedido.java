@@ -5,22 +5,29 @@
 package pedidos.controladores;
 
 import interfaces.IControladorAMProductoDelPedido;
+import java.awt.Dialog;
 import java.awt.event.ActionEvent;
+import java.util.List;
+import pedidos.modelos.ProductoDelPedido;
 
 /**
  *
  * @author ramir
  */
-public class ControladorAMProductoDelPedido implements IControladorAMProductoDelPedido{
+public class ControladorAMProductoDelPedido implements IControladorAMProductoDelPedido {
+    private List<ProductoDelPedido> productosDelPedido;
+    private ProductoDelPedido productoAModificar;
+
+    public ControladorAMProductoDelPedido(Dialog ventanaPadre, List<ProductoDelPedido> productosDelPedido, ProductoDelPedido productoAModificar) {
+        this.productosDelPedido = productosDelPedido;
+        this.productoAModificar = productoAModificar;
+    }
 
     @Override
     public void btnAceptarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
     @Override
     public void btnCancelarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
-    
 }

@@ -4,20 +4,41 @@
  */
 package pedidos.vistas;
 
+import interfaces.IControladorAMPedido;
+import interfaces.IGestorUsuarios;
+import java.awt.Component;
+import java.awt.Dialog;
+import java.util.List;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.JComboBox;
+import javax.swing.JList;
+import javax.swing.JTable;
+import javax.swing.ListSelectionModel;
+import pedidos.modelos.Estado;
+import pedidos.modelos.ModeloComboClientes;
+import pedidos.modelos.ModeloComboEstadosPedido;
+import pedidos.modelos.ModeloTablaProductosDelPedido;
+import pedidos.modelos.Pedido;
+import pedidos.modelos.ProductoDelPedido;
+import usuarios.modelos.Cliente;
+import usuarios.modelos.GestorUsuarios;
+
 /**
  *
  * @author ramayo
  */
 public class VentanaAMPedidos extends javax.swing.JDialog {
-    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaAMPedidos.class.getName());
+    private IControladorAMPedido controlador;
 
     /**
      * Creates new form VentanaAMPedidos
      */
-    public VentanaAMPedidos(java.awt.Frame parent) {
+    public VentanaAMPedidos(Dialog parent, IControladorAMPedido controlador, Pedido pedidoAModificar) {
         super(parent, true);
+        this.controlador = controlador;
         initComponents();
+        configurarComponentes(pedidoAModificar);
     }
 
     /**
@@ -211,7 +232,107 @@ public class VentanaAMPedidos extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    
+    private void configurarComponentes(Pedido pedidoAModificar) {
+        IGestorUsuarios gu = GestorUsuarios.instanciar();
+        ((JComboBox) comboCliente).setModel(new ModeloComboClientes(gu.verUsuarios()));
+        ((JComboBox) comboEstado).setModel(new ModeloComboEstadosPedido());
+
+        comboCliente.setRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                if (value instanceof Cliente) {
+                    Cliente c = (Cliente) value;
+                    setText(c.verApellido() + ", " + c.verNombre());
+                }
+                return this;
+            }
+        });
+
+        TablaAMPedidos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        btnAgregar.setText("Agregar");
+        btnAgregar.setMnemonic('g');
+        btnModificar.setMnemonic('M');
+        btnQuitar.setMnemonic('Q');
+        btnAceptar.setMnemonic('A');
+        btnCancelar.setMnemonic('C');
+
+        btnAgregar.addActionListener(new java.awt.event.ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                controlador.btnAgregarClic(evt);
+            }
+        });
+        btnModificar.addActionListener(new java.awt.event.ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                controlador.btnModificarClic(evt);
+            }
+        });
+        btnQuitar.addActionListener(new java.awt.event.ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                controlador.btnQuitarClic(evt);
+            }
+        });
+        btnAceptar.addActionListener(new java.awt.event.ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                controlador.btnAceptarClic(evt);
+            }
+        });
+        btnCancelar.addActionListener(new java.awt.event.ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                controlador.btnCancelarClic(evt);
+            }
+        });
+
+        jTextPane1.setEditable(false);
+        jTextPane2.setEditable(false);
+        jTextPane3.setEditable(false);
+
+        if (pedidoAModificar == null) {
+            this.setTitle(IControladorAMPedido.TITULO_NUEVO);
+            comboEstado.setSelectedItem(Estado.CREADO);
+            comboEstado.setEnabled(false);
+        } else {
+            this.setTitle(IControladorAMPedido.TITULO_MODIFICAR);
+            mostrarDatosPedido(pedidoAModificar);
+            comboCliente.setSelectedItem(pedidoAModificar.verCliente());
+            comboCliente.setEnabled(false);
+            comboEstado.setSelectedItem(pedidoAModificar.verEstado());
+            comboEstado.setEnabled(true);
+        }
+    }
+
+    public void mostrarDatosPedido(Pedido p) {
+        if (p != null) {
+            jTextPane1.setText(String.valueOf(p.verNumero()));
+            jTextPane2.setText(p.convertirFecha());
+            jTextPane3.setText(p.convertirHora());
+        }
+    }
+
+    public Cliente verCliente() {
+        return ((ModeloComboClientes) ((JComboBox) comboCliente).getModel()).obtenerCliente();
+    }
+
+    public Estado verEstado() {
+        return ((ModeloComboEstadosPedido) ((JComboBox) comboEstado).getModel()).obtenerEstado();
+    }
+
+    public JTable verTablaProductos() {
+        return TablaAMPedidos;
+    }
+
+    public void cargarTabla(List<ProductoDelPedido> lista) {
+        if (TablaAMPedidos.getModel() instanceof ModeloTablaProductosDelPedido) {
+            ((ModeloTablaProductosDelPedido) TablaAMPedidos.getModel()).actualizar(lista);
+        } else {
+            TablaAMPedidos.setModel(new ModeloTablaProductosDelPedido(lista));
+        }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTable TablaAMPedidos;
