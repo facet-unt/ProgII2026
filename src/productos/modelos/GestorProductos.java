@@ -109,20 +109,23 @@ public class GestorProductos implements IGestorProductos{
     }
     //Metodo para validar datos
     
-    private String validarDatos(int codigo, String descripcion, float precio,Categoria categoria,Estado estado){
-        if(codigo<=0){
-            return ERROR_CODIGO;
+    private String validarDatos(int codigo, String descripcion, float precio, Categoria categoria, Estado estado) {
+        if (codigo <= 0) {
+            return ERROR_CODIGO; 
         }
-        if(descripcion == null || descripcion.trim().isEmpty()){
+        if (descripcion == null || descripcion.trim().isEmpty()) {
             return ERROR_DESCRIPCION;
         }
-        if(precio<=0){
+        if (descripcion.contains(SEPARADOR)) {
+            return ERROR_DESCRIPCION; 
+        }
+        if (precio <= 0) {
             return ERROR_PRECIO;
         }
-        if(categoria == null){
+        if (categoria == null) {
             return ERROR_CATEGORIA;
         }
-        if(estado == null){
+        if (estado == null) {
             return ERROR_ESTADO;
         }
         return EXITO;
@@ -153,12 +156,12 @@ public class GestorProductos implements IGestorProductos{
     @Override
     public String modificarProducto(Producto productoAModificar,String descripcion,float precio,Categoria categoria,Estado estado){
         if (productoAModificar == null || !this.productos.contains(productoAModificar)) {
-        return PRODUCTO_INEXISTENTE;
-    }
+            return PRODUCTO_INEXISTENTE;
+        }
     String validacion = validarDatos(productoAModificar.verCodigo(), descripcion, precio, categoria, estado);
-    if (!validacion.equals(EXITO)) {
-        return validacion;
-    }
+        if (!validacion.equals(EXITO)) {
+            return validacion;
+        }
         
         
         String descAnterior = productoAModificar.verDescripcion();
@@ -168,21 +171,21 @@ public class GestorProductos implements IGestorProductos{
         
         productoAModificar.asignarDescripcion(descripcion.trim());
         productoAModificar.asignarPrecio(precio);
-        productoAModificar.setCategoria(categoria);
+        productoAModificar.asignarCategoria(categoria);
         productoAModificar.asignarEstado(estado);
         
         
         String resultadoEscritura = this.escribirArchivo();
-        if(!resultadoEscritura.equals(ESCRITURA_OK)){       
-        productoAModificar.asignarDescripcion(descAnterior);
-        productoAModificar.asignarPrecio(precioAnterior);
-        productoAModificar.setCategoria(catAnterior);
-        productoAModificar.asignarEstado(estadoAnterior);
-        return resultadoEscritura;
-        }
+            if(!resultadoEscritura.equals(ESCRITURA_OK)){       
+                productoAModificar.asignarDescripcion(descAnterior);
+                productoAModificar.asignarPrecio(precioAnterior);
+                productoAModificar.asignarCategoria(catAnterior);
+                productoAModificar.asignarEstado(estadoAnterior);
+            return resultadoEscritura;
+            }
+            
         return EXITO;
         
-    
     }
          
     //Devolver todos los productos
@@ -253,32 +256,23 @@ public class GestorProductos implements IGestorProductos{
         return null;
     }
     @Override
-public String borrarProducto(Producto producto) {
-    if (producto == null || !this.productos.contains(producto)) {
-        return PRODUCTO_INEXISTENTE;
-    }
-
-    IGestorPedidos gp = GestorPedidos.instanciar();
-    if (gp.hayPedidosConEsteProducto(producto)) {
-        return ERROR_BORRAR_PRODUCTO_EN_PEDIDO;
+    public String borrarProducto(Producto producto) {
+        if (producto == null || !this.productos.contains(producto)) {
+            return PRODUCTO_INEXISTENTE;
+        }
+        IGestorPedidos gp = GestorPedidos.instanciar();
+        if (gp.hayPedidosConEsteProducto(producto)) {
+            return ERROR_BORRAR_PRODUCTO_EN_PEDIDO;
+        }
+        int indice = this.productos.indexOf(producto);
+        this.productos.remove(producto);
+        
+        String resultadoEscritura = this.escribirArchivo();
+        if (!resultadoEscritura.equals(ESCRITURA_OK)) {
+                this.productos.add(indice, producto);
+        return resultadoEscritura;                        
+        }
+        return EXITO;
     }
     
-    int indice = this.productos.indexOf(producto);
-    this.productos.remove(producto);
-
-    String resultadoEscritura = this.escribirArchivo();
-        if (!resultadoEscritura.equals(ESCRITURA_OK)) {
-            this.productos.add(indice, producto);
-            return resultadoEscritura;                        
-        }
-    return EXITO;
-}
-
-    Comparator<Producto> compCategoriaYDescripcion = (p1,p2) -> {
-        int cmpCat = p1.verCategoria().compareTo(p2.verCategoria());
-        if(cmpCat != 0){
-            return cmpCat;
-        }
-        return p1.verDescripcion().compareToIgnoreCase(p2.verDescripcion());
-    };
 }

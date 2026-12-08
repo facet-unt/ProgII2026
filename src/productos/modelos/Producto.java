@@ -56,19 +56,14 @@ public class Producto implements Comparable<Producto>{
         this.descripcion = descripcion;
     }
 
-    public Estado getEstado() {
-        return estado;
-    }
 
     public void asignarEstado(Estado estado) {
         this.estado = estado;
     }
 
-    public Categoria getCategoria() {
-        return categoria;
-    }
+    
 
-    public void setCategoria(Categoria categoria) {
+    public void asignarCategoria(Categoria categoria) {
         this.categoria = categoria;
     }
    
@@ -81,6 +76,9 @@ public class Producto implements Comparable<Producto>{
     //                            Metodo mostrar
     //====================================================================================       
     
+    /**
+     *
+     */
     public void mostrar() {        
         System.out.println("Producto " + codigo + " " + (this.descripcion != null ? this.descripcion : "-"));
         System.out.print("Categoria: " + (this.categoria != null ? this.categoria :"-"));
