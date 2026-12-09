@@ -17,6 +17,7 @@ import productos.modelos.Producto;
 public class ModeloComboProductos extends DefaultComboBoxModel{
     private IGestorProductos gp = GestorProductos.instanciar();
     
+    //Constructor de clase, cargara en el JComboBox de ventanaAMPRoductoDelPedido para cargar productos Disponibles
     public ModeloComboProductos(){
         for(Producto p : gp.menu()){
             if(p.verEstado() == Estado.DISPONIBLE){

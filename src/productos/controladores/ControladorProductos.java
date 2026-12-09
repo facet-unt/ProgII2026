@@ -36,8 +36,13 @@ public class ControladorProductos implements IControladorProductos{
         this.ventana.setVisible(true);
     }
 
+    //<editor-fold defaultstate="collapsed" desc="Buscar Clic">
+    /**
+     * Busca un producto por descripcion luego de hacer clic en buscar
+     * @param evt evento que se dispara al hacer clic
+     */
     @Override
-    public void btnBuscarClic(ActionEvent evt) {       
+    public void btnBuscarClic(ActionEvent evt) {
         String descripcion = this.ventana.obtenerDescripcion();
         List<Producto> productosBuscados = new ArrayList<>();
         
@@ -47,13 +52,25 @@ public class ControladorProductos implements IControladorProductos{
         
         this.ventana.refrescarTablaPorDescripcion(productosBuscados);
     }
-
+//</editor-fold>
+//<editor-fold defaultstate="collapsed" desc="Nuevo Clic">
+    
+    /**
+     * Crea un nuevo Producto haciendo clic en nuevo
+     * @param evt evento que se dispara al hacer clic
+     */
     @Override
     public void btnNuevoClic(ActionEvent evt) {
         IControladorAMProducto cpam = new ControladorAMProductos(this.ventana);
         this.ventana.refrescarTabla();
     }
+//</editor-fold>
 
+    //<editor-fold defaultstate="collapsed" desc="Modificar Clic">
+    /**
+     * Modifica un producto haciendo clic en modificar
+     * @param evt evento que se dispara al hacer clic
+     */
     @Override
     public void btnModificarClic(ActionEvent evt) {
         Producto productoAModificar = this.ventana.obtenerProductoSeleccionado();
@@ -62,11 +79,17 @@ public class ControladorProductos implements IControladorProductos{
             JOptionPane.showMessageDialog(ventana, "Debe seleccionar un producto de la lista.");
             return;
         }
-       
+        
         IControladorAMProducto camp = new ControladorAMProductos(this.ventana, productoAModificar);
         this.ventana.refrescarTabla();
     }
+//</editor-fold>
 
+    //<editor-fold defaultstate="collapsed" desc="Borrar Clic">
+    /**
+     * borra un producto haciendo clic en borrar
+     * @param evt evento que se dispara
+     */
     @Override
     public void btnBorrarClic(ActionEvent evt) {
         Producto productoABorrar = this.ventana.obtenerProductoSeleccionado();
@@ -81,7 +104,7 @@ public class ControladorProductos implements IControladorProductos{
         if(opcion == JOptionPane.YES_OPTION){
             String resultado = gp.borrarProducto(productoABorrar);
             if(resultado.equals(GestorProductos.EXITO_BORRAR)){
-               JOptionPane.showMessageDialog(this.ventana, resultado, "EXITO", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(this.ventana, resultado, "EXITO", JOptionPane.INFORMATION_MESSAGE);
                 this.ventana.refrescarTabla();
             }
             else{
@@ -89,11 +112,18 @@ public class ControladorProductos implements IControladorProductos{
             }
         }
     }
+//</editor-fold>
 
+    //<editor-fold defaultstate="collapsed" desc="Volver Clic">
+    /**
+     * vuelve a la ventana anterior
+     * @param evt evento que se dispara al hacer clic
+     */
     @Override
     public void btnVolverClic(ActionEvent evt) {
         this.ventana.dispose();
     }
+//</editor-fold>
 
     @Override
     public void txtDescripcionPresionarEnter(KeyEvent evt) {

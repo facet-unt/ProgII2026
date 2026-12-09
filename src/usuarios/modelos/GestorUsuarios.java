@@ -48,13 +48,23 @@ public class GestorUsuarios implements IGestorUsuarios{
         return gestor;
     }
     
-    //Metodo que devuelve todos los usuarios creados
+    //<editor-fold defaultstate="collapsed" desc="Ver Usuarios">
+    /**
+     * Metodo que devuelve todos los usuarios creados
+     * @return usuarios guardados
+     */
     public ArrayList<Usuario> verUsuarios(){
         Collections.sort(usuarios);
         return usuarios;
     }
+//</editor-fold>
     
-    //Metodo que busca si existe el usuario creado
+    //<editor-fold defaultstate="collapsed" desc="Existe este Usuario">
+    /**
+     * Metodo que busca si existe el usuario creado
+     * @param usuario usuario a buscar
+     * @return true si existe, false si no existe
+     */
     public boolean existeEsteUsuario(Usuario usuario){
         if(this.usuarios.contains(usuario)){
             return true;
@@ -62,7 +72,14 @@ public class GestorUsuarios implements IGestorUsuarios{
         return false;
     }
     
-    //Devuelve un usuario con el correo especificado, si no existe, devuelve null
+//</editor-fold>
+    
+    //<editor-fold defaultstate="collapsed" desc="Obtener Usuario">
+    /**
+     * Devuelve un usuario con el correo especificado, si no existe, devuelve null
+     * @param correo correo del usuario
+     * @return el usuario a buscar
+     */
     public Usuario obtenerUsuario(String correo){
         for(Usuario u : usuarios){
             if(u.verCorreo().equals(correo))
@@ -71,7 +88,18 @@ public class GestorUsuarios implements IGestorUsuarios{
         
         return null;
     }
+//</editor-fold>
 
+    /**
+     * Crea un usario con correo, apellido, nombre, apellido, perfil y clave
+     * @param correo correo del usuario
+     * @param apellido apellido del usuario
+     * @param nombre nombre del usuario
+     * @param perfil perfil del usuario
+     * @param clave clave del usuario
+     * @param claveRepetida clave del usuario para verificar
+     * @return una cadena con el resultado
+     */
     @Override
     public String crearUsuario(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida) {
         String resultado = this.validarDatos(correo, apellido, nombre, perfil, clave, claveRepetida);
@@ -101,6 +129,12 @@ public class GestorUsuarios implements IGestorUsuarios{
         return USUARIOS_DUPLICADOS;
     }
 
+    //<editor-fold defaultstate="collapsed" desc="Buscar Usuarios">
+    /**
+     * busca un usuario por apellido seleccionado
+     * @param apellido apellido a buscar
+     * @return arrayList con usuarios del mismo apellido
+     */
     @Override
     public ArrayList<Usuario> buscarUsuarios(String apellido) {
         ArrayList<Usuario> buscados = new ArrayList<>();
@@ -115,7 +149,14 @@ public class GestorUsuarios implements IGestorUsuarios{
         Collections.sort(buscados);
         return buscados;
     }
-
+//</editor-fold>
+    
+    //<editor-fold defaultstate="collapsed" desc="Borrar Usuario">
+    /**
+     * borra un usuario seleccionado de la lista si fuera posible
+     * @param usuario usuario a borrar
+     * @return una cadena con el resultado
+     */
     @Override
     public String borrarUsuario(Usuario usuario) {
         if(usuario == null || !usuarios.contains(usuario)){
@@ -134,6 +175,7 @@ public class GestorUsuarios implements IGestorUsuarios{
         
         return ERROR_BORRADO;
     }
+//</editor-fold>
     
     private String validarDatos(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida){
            if(correo == null || correo.isEmpty() || !correo.contains("@"))
@@ -149,6 +191,7 @@ public class GestorUsuarios implements IGestorUsuarios{
            
            return VALIDACION_EXITO;
        }
+    
     
         private String escribirUsuario(Usuario u){
            String linea;
@@ -252,28 +295,40 @@ public class GestorUsuarios implements IGestorUsuarios{
             return LECTURA_OK;
         }
 
-    @Override
-    public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida) {
-        String validacionDatos;
-        
-        if(!this.existeEsteUsuario(usuario)){
-            return USUARIO_INEXISTENTE;
+        //<editor-fold defaultstate="collapsed" desc="Modificar Usuario">
+        /**
+         * modifica un usuario que ya existe en Usuarios
+         * @param usuario usuario a modificar
+         * @param correo correo del usuario
+         * @param apellido apellido del usuario
+         * @param nombre nombre del usuario
+         * @param clave clave del usuario
+         * @param claveRepetida clave repetida del usuario
+         * @return una cadena con el resultado
+         */
+        @Override
+        public String modificarUsuario(Usuario usuario, String correo, String apellido, String nombre, String clave, String claveRepetida) {
+            String validacionDatos;
+            
+            if(!this.existeEsteUsuario(usuario)){
+                return USUARIO_INEXISTENTE;
+            }
+            
+            validacionDatos = this.validarDatos(correo, apellido, nombre, usuario.verPerfil(), clave, claveRepetida);
+            
+            if(!validacionDatos.equals(VALIDACION_EXITO)){
+                return validacionDatos;
+            }
+            
+            Usuario usuarioModificado = usuario;
+            
+            usuarioModificado.asignarApellido(apellido);
+            usuarioModificado.asignarNombre(nombre);
+            usuarioModificado.asignarClave(clave);
+            
+            usuarios.set(usuarios.indexOf(usuario), usuarioModificado);
+            this.modificarArchivo();
+            return EXITO;
         }
-        
-        validacionDatos = this.validarDatos(correo, apellido, nombre, usuario.verPerfil(), clave, claveRepetida);
-        
-        if(!validacionDatos.equals(VALIDACION_EXITO)){
-            return validacionDatos;
-        }
-        
-        Usuario usuarioModificado = usuario;
-        
-        usuarioModificado.asignarApellido(apellido);
-        usuarioModificado.asignarNombre(nombre);
-        usuarioModificado.asignarClave(clave);
-        
-        usuarios.set(usuarios.indexOf(usuario), usuarioModificado);
-        this.modificarArchivo();
-        return EXITO;
-    }
+//</editor-fold>
 }

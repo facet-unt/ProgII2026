@@ -18,6 +18,7 @@ import usuarios.modelos.Usuario;
 public class ModeloComboClientes extends DefaultComboBoxModel{
     private IGestorUsuarios gu = GestorUsuarios.instanciar();
     
+    //Constructo de clase, que cargara los elementos de usuarios dentro del JComboBox en ventanaAMPedidos
     public ModeloComboClientes(){
         for(Usuario u : gu.verUsuarios()){
             if(u instanceof Cliente){

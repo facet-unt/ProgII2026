@@ -33,12 +33,23 @@ public class ControladorPedidos implements IControladorPedidos{
         this.ventana.setVisible(true);
     }
     
+    //<editor-fold defaultstate="collapsed" desc="Nuevo Clic">
+    /**
+     * Crea un nuevo Pedido haciendo clic en Nuevo
+     * @param evt evento que ocurre al hacer Clic en NUevo
+     */
     @Override
     public void btnNuevoClic(ActionEvent evt) {
         IControladorAMPedido campd = new ControladorAMPedido(this.ventana);
         this.ventana.refrescarTabla();
     }
+//</editor-fold>
 
+    //<editor-fold defaultstate="collapsed" desc="Modificar Clic">
+    /**
+     * Modifica un pedido, haciendo clic en MOdificar
+     * @param evt evento que se dispara al hacer clic en Modificar
+     */
     @Override
     public void btnModificarClic(ActionEvent evt) {
         Pedido pedidoAModificar = this.ventana.obtenerPedidoSeleccionado();
@@ -47,11 +58,17 @@ public class ControladorPedidos implements IControladorPedidos{
             JOptionPane.showMessageDialog(ventana, "Debe seleccionar un pedido de la lista.");
             return;
         }
-       
+        
         IControladorAMPedido campdos = new ControladorAMPedido(this.ventana, pedidoAModificar);
         this.ventana.refrescarTabla();
     }
+//</editor-fold>
 
+    //<editor-fold defaultstate="collapsed" desc="comment">
+    /**
+     * Cancela un Pedido haciendo clic en Cancelar
+     * @param evt evento que se dispara al hacer clic en Cancelar
+     */
     @Override
     public void btnCancelarClic(ActionEvent evt) {
         Pedido pedidoACancelar = this.ventana.obtenerPedidoSeleccionado();
@@ -67,13 +84,20 @@ public class ControladorPedidos implements IControladorPedidos{
                 String borrarResultado = gestor.cancelarPedido(pedidoACancelar);
                 JOptionPane.showMessageDialog(this.ventana, borrarResultado, TITULO_VENTANA, JOptionPane.INFORMATION_MESSAGE);
                 this.ventana.refrescarTabla();
-            }   
+            }
         }
     }
+//</editor-fold>
 
+    //<editor-fold defaultstate="collapsed" desc="Volver Clic">
+    /**
+     * vuelve a la ventana anterior al hacer clic en cancelar
+     * @param evt evento que se dispara al hacer clic
+     */
     @Override
     public void btnVolverClic(ActionEvent evt) {
         this.ventana.dispose();
     }
+//</editor-fold>
     
 }
