@@ -1,5 +1,1 @@
-yo@gmail.com;11;11;CLIENTE;1
-a@;12;5;CLIENTE;1
-ya@gmail.com;ppp;catorce;CLIENTE;456
-gfj@fgmail.com;trjgf;yo;ENCARGADO;123
-clienteprueba@gmail.com;prueba;cliente;CLIENTE;123456
+@;yo;67;CLIENTE;1

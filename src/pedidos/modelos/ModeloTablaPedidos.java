@@ -13,7 +13,7 @@ import javax.swing.table.AbstractTableModel;
  * @author ramir
  */
 public class ModeloTablaPedidos extends AbstractTableModel {
-    private static final String[] COLUMNAS = {"Número", "Fecha", "Hora", "Cliente", "Estado"};
+    private static final String[] COLUMNAS = {"Número", "Cliente", "Estado", "Hora", "Fecha"};
     private List<Pedido> pedidos = new ArrayList<>();
 
     public ModeloTablaPedidos(List<Pedido> listaPedidos) {
@@ -60,16 +60,16 @@ public class ModeloTablaPedidos extends AbstractTableModel {
             case 0:
                 return p.verNumero();
             case 1:
-                return p.convertirFecha();
-            case 2:
-                return p.convertirHora();
-            case 3:
                 if (p.verCliente() != null) {
                     return p.verCliente().verApellido() + ", " + p.verCliente().verNombre();
                 }
                 return "";
-            case 4:
+            case 2:
                 return p.verEstado();
+            case 3:
+                return p.convertirFecha();
+            case 4:
+                return p.convertirHora();
             default:
                 return null;
         }

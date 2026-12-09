@@ -65,19 +65,20 @@ public class GestorUsuarios implements IGestorUsuarios {
      * que las claves coincidan y que no exista otro usuario registrado con el mismo correo.
      */
     private String validarUsuario(String correo, String apellido, String nombre, Perfil perfil, String clave, String claveRepetida) {
-        if (correo == null || !(correo.contains("@"))) {
+        if (correo == null || correo.trim().isEmpty()||
+            !(correo.contains("@")) || correo.contains(SEPARADOR)) {
             return ERROR_CORREO;
         }
-        if (apellido == null || apellido.trim().isEmpty()) {
+        if (apellido == null || apellido.trim().isEmpty() || apellido.contains(SEPARADOR)) {
             return ERROR_APELLIDO;
         }
-        if (nombre == null || nombre.trim().isEmpty()) {
+        if (nombre == null || nombre.trim().isEmpty() || nombre.contains(SEPARADOR)) {
             return ERROR_NOMBRE;
         }
         if (perfil != Perfil.CLIENTE && perfil != Perfil.EMPLEADO && perfil != Perfil.ENCARGADO) {
             return ERROR_PERFIL;
         }
-        if (clave == null || clave.trim().isEmpty() || claveRepetida == null || claveRepetida.trim().isEmpty() || !(claveRepetida.equals(clave))) {
+        if (clave == null || clave.trim().isEmpty() || clave.contains(SEPARADOR)|| claveRepetida == null || claveRepetida.trim().isEmpty() ||claveRepetida.contains(SEPARADOR) || !(claveRepetida.equals(clave))) {
             return ERROR_CLAVES;
         }
         for (Usuario u : listaUsuario) {

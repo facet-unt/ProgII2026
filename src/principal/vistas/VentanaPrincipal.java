@@ -5,6 +5,9 @@
 package principal.vistas;
 
 import interfaces.IControladorPrincipal;
+import java.awt.Image;
+import java.net.URL;
+import javax.swing.ImageIcon;
 
 
 /**
@@ -12,7 +15,7 @@ import interfaces.IControladorPrincipal;
  * @author ramir
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
-    private  IControladorPrincipal controladorPrincipal;
+    private  IControladorPrincipal controlador;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
     /**
@@ -20,9 +23,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
      * @param ControladorPrincipal
      */
     public VentanaPrincipal(IControladorPrincipal ControladorPrincipal) {
-        this.controladorPrincipal = ControladorPrincipal;
+        this.controlador = ControladorPrincipal;
         this.setTitle(ControladorPrincipal.TITULO_VENTANA);
         initComponents();
+        ajustarImagen();
+        configurarComponentes();
     }
 
     /**
@@ -36,15 +41,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         panelLateral = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        btnUsuarios = new javax.swing.JButton();
-        bntProductos = new javax.swing.JButton();
-        btnPedidos = new javax.swing.JButton();
         jSeparator1 = new javax.swing.JSeparator();
+        btnUsuarios = new javax.swing.JButton();
+        btnProductos = new javax.swing.JButton();
+        btnPedidos = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
         panelCentral = new javax.swing.JPanel();
+        jLabel_Imagen = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(800, 400));
         setResizable(false);
 
         jLabel1.setFont(new java.awt.Font("Script MT Bold", 3, 18)); // NOI18N
@@ -52,19 +57,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         btnUsuarios.setFont(new java.awt.Font("Segoe Script", 0, 12)); // NOI18N
         btnUsuarios.setText("Usuarios");
-        btnUsuarios.addActionListener(this::btnUsuariosClic);
 
-        bntProductos.setFont(new java.awt.Font("Segoe Script", 0, 12)); // NOI18N
-        bntProductos.setText("Productos");
-        bntProductos.addActionListener(this::btnProductosClic);
+        btnProductos.setFont(new java.awt.Font("Segoe Script", 0, 12)); // NOI18N
+        btnProductos.setText("Productos");
 
         btnPedidos.setFont(new java.awt.Font("Segoe Script", 0, 12)); // NOI18N
         btnPedidos.setText("Pedidos");
-        btnPedidos.addActionListener(this::btnPedidosClic);
 
         btnSalir.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnSalir.setText("Salir");
-        btnSalir.addActionListener(this::btnSalir);
 
         javax.swing.GroupLayout panelLateralLayout = new javax.swing.GroupLayout(panelLateral);
         panelLateral.setLayout(panelLateralLayout);
@@ -75,9 +76,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                     .addGroup(panelLateralLayout.createSequentialGroup()
                         .addGap(21, 21, 21)
                         .addGroup(panelLateralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(bntProductos, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnPedidos, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnUsuarios, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                            .addComponent(btnUsuarios, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnProductos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnPedidos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(panelLateralLayout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(panelLateralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -95,10 +96,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             .addGroup(panelLateralLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(37, 37, 37)
+                .addGap(41, 41, 41)
                 .addComponent(btnUsuarios)
                 .addGap(18, 18, 18)
-                .addComponent(bntProductos)
+                .addComponent(btnProductos)
                 .addGap(18, 18, 18)
                 .addComponent(btnPedidos)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -110,15 +111,23 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         panelCentral.setName(""); // NOI18N
 
+        jLabel_Imagen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/media/Dios trajo vino.jpg"))); // NOI18N
+        jLabel_Imagen.setMaximumSize(new java.awt.Dimension(490, 300));
+        jLabel_Imagen.setMinimumSize(new java.awt.Dimension(490, 300));
+        jLabel_Imagen.setPreferredSize(new java.awt.Dimension(1000, 350));
+
         javax.swing.GroupLayout panelCentralLayout = new javax.swing.GroupLayout(panelCentral);
         panelCentral.setLayout(panelCentralLayout);
         panelCentralLayout.setHorizontalGroup(
             panelCentralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 266, Short.MAX_VALUE)
+            .addGroup(panelCentralLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel_Imagen, javax.swing.GroupLayout.PREFERRED_SIZE, 500, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         panelCentralLayout.setVerticalGroup(
             panelCentralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 280, Short.MAX_VALUE)
+            .addComponent(jLabel_Imagen, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -128,40 +137,69 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(panelLateral, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(panelCentral, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addComponent(panelCentral, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(panelLateral, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(panelCentral, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(panelCentral, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnUsuariosClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUsuariosClic
-        this.controladorPrincipal.btnUsuariosClic(evt);
-    }//GEN-LAST:event_btnUsuariosClic
+    private void configurarComponentes() {
+        btnUsuarios.setMnemonic('U');
+        btnProductos.setMnemonic('P');
+        btnPedidos.setMnemonic('D');
+        btnSalir.setMnemonic('S');
+        
+        btnUsuarios.addActionListener(evt -> controlador.btnUsuariosClic(evt));
+        btnProductos.addActionListener(evt -> controlador.btnProductosClic(evt));
+        btnPedidos.addActionListener(evt -> controlador.btnPedidosClic(evt));
+        btnSalir.addActionListener(evt -> controlador.btnSalirClic(evt));
+       
+    }
+    
+    //Codigo creado con IA, unicamente para decoración.
+    //Función: Ajustar la imagen al ancho de la ventana.
+    private void ajustarImagen() {
+        ImageIcon imagenOriginal = new ImageIcon(
+            getClass().getResource("/media/Dios trajo vino.jpg")
+        );
 
-    private void btnProductosClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProductosClic
-        this.controladorPrincipal.btnProductosClic(evt);
-    }//GEN-LAST:event_btnProductosClic
+        int ancho = jLabel_Imagen.getWidth();
+        int alto = jLabel_Imagen.getHeight();
 
-    private void btnPedidosClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPedidosClic
-        this.controladorPrincipal.btnPedidosClic(evt);
-    }//GEN-LAST:event_btnPedidosClic
+        Image imagen = imagenOriginal.getImage();
 
-    private void btnSalir(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalir
-        this.controladorPrincipal.btnSalirClic(evt);
-    }//GEN-LAST:event_btnSalir
+        double escalaAncho = (double) ancho / imagenOriginal.getIconWidth();
+        double escalaAlto = (double) alto / imagenOriginal.getIconHeight();
 
+        double escala = Math.min(escalaAncho, escalaAlto);
+
+        int nuevoAncho = (int) (imagenOriginal.getIconWidth() * escala);
+        int nuevoAlto = (int) (imagenOriginal.getIconHeight() * escala);
+
+        Image imagenAjustada = imagen.getScaledInstance(
+                nuevoAncho,
+                nuevoAlto,
+                Image.SCALE_SMOOTH
+        );
+
+        jLabel_Imagen.setIcon(new ImageIcon(imagenAjustada));
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton bntProductos;
     private javax.swing.JButton btnPedidos;
+    private javax.swing.JButton btnProductos;
     private javax.swing.JButton btnSalir;
     private javax.swing.JButton btnUsuarios;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel_Imagen;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JPanel panelCentral;
     private javax.swing.JPanel panelLateral;

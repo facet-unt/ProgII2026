@@ -28,9 +28,6 @@ public class ControladorAMProducto implements IControladorAMProducto{
         this.gestorProductos = GestorProductos.instanciar();
         this.productoAModificar = productoAModificar;
         this.ventana = new VentanaAMProducto(ventanaPadre, this, productoAModificar);
-//        if (productoAModificar == null) {
-//            comboPerfilesSeleccion(null);
-//        }
         this.ventana.setLocationRelativeTo(ventanaPadre);
         this.ventana.setVisible(true);
     }
