@@ -5,7 +5,9 @@
 package pedidos.vistas;
 
 import interfaces.IControladorAMProductoDelPedido;
-import pedidos.controladores.ControladorAMProductoDelPedido;
+import pedidos.modelos.ModeloComboProductos;
+import pedidos.modelos.ProductoDelPedido;
+import productos.modelos.Producto;
 
 /**
  *
@@ -22,8 +24,26 @@ public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
         super(ventanaPadre, true);
         this.cop = cop;
         initComponents();
+        this.comboProducto.setModel(new ModeloComboProductos());
     }
 
+    
+    public Producto verProducto(){
+        return ((ModeloComboProductos)comboProducto.getModel()).obtenerProducto();
+    }
+    
+    public String verCantidad(){
+        return txtCantidad.getText().trim();
+    }
+    
+    public void cargarDatos(ProductoDelPedido pdp){
+        comboProducto.setSelectedItem(pdp.verProducto());
+        txtCantidad.setText(String.valueOf(pdp.verCantidad()));
+    }
+    
+    public void deshabilitarProducto() {
+        comboProducto.setEnabled(false);
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
