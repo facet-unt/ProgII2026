@@ -5,7 +5,6 @@
 package pedidos.controladores;
 
 import interfaces.IControladorAMProductoDelPedido;
-import interfaces.IGestorPedidos;
 import java.awt.Dialog;
 import java.awt.event.ActionEvent;
 import java.util.List;
@@ -20,7 +19,6 @@ import productos.modelos.Producto;
  */
 public class ControladorAMProductoDelPedido implements IControladorAMProductoDelPedido {
     private VentanaAMProductoDelPedido ventana;
-    private IGestorPedidos gestorPedidos;
     private List<ProductoDelPedido> productosDelPedido;
     private ProductoDelPedido productoAModificar;
 
@@ -34,28 +32,35 @@ public class ControladorAMProductoDelPedido implements IControladorAMProductoDel
 
     @Override
     public void btnAceptarClic(ActionEvent evt) {
-        Producto producto=this.ventana.verProducto();
-        Integer cantidad=this.ventana.verCantidad();
-        
-        String resultado;
-        if(cantidad<=0) resultado=ERROR_CANTIDAD;
-        //Esto está mal implementado. no está guardando ni haciendo nada
+        Producto producto = this.ventana.verProducto();
+        Integer cantidad = this.ventana.verCantidad();
 
+        if (producto == null) {
+            JOptionPane.showMessageDialog(this.ventana, "Debe seleccionar un producto", this.ventana.getTitle(), JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (cantidad == null || cantidad <= 0) {
+            JOptionPane.showMessageDialog(this.ventana, ERROR_CANTIDAD, this.ventana.getTitle(), JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (this.productoAModificar == null) {
+            ProductoDelPedido nuevo = new ProductoDelPedido(producto, cantidad);
+            if (this.productosDelPedido.contains(nuevo)) {
+                JOptionPane.showMessageDialog(this.ventana, "El producto ya se encuentra en el pedido", this.ventana.getTitle(), JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            this.productosDelPedido.add(nuevo);
+        } else {
+            this.productoAModificar.asignarCantidad(cantidad);
+        }
+
+        this.ventana.dispose();
     }
 
     @Override
     public void btnCancelarClic(ActionEvent evt) {
-        int opcion = JOptionPane.showOptionDialog(
-                this.ventana,
-                IControladorAMProductoDelPedido.MENSAJE_CONFIRMACION,
-                this.ventana.getTitle(),
-                JOptionPane.YES_NO_OPTION,
-                JOptionPane.QUESTION_MESSAGE,
-                null,
-                new Object[]{"Si", "No"},
-                "No");
-        if (opcion == 0) {
-            this.ventana.dispose();
-        }
+        this.ventana.dispose();
     }
 }

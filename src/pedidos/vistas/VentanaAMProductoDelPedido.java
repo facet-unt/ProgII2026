@@ -98,16 +98,29 @@ public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void configurarComponentes(ProductoDelPedido pdpAModificar){
+    private void configurarComponentes(ProductoDelPedido pdpAModificar) {
+        this.setTitle(IControladorAMProductoDelPedido.TITULO_VENTANA);
+        comboProductos.setModel(new ModeloComboProductos());
+
         btnAceptar.setMnemonic('A');
         btnCancelar.setMnemonic('C');
 
-        btnAceptar.addActionListener(evt ->controlador.btnAceptarClic(evt));
-        btnCancelar.addActionListener(evt ->controlador.btnCancelarClic(evt));
+        btnAceptar.addActionListener(evt -> controlador.btnAceptarClic(evt));
+        btnCancelar.addActionListener(evt -> controlador.btnCancelarClic(evt));
+
+        if (pdpAModificar != null) {
+            comboProductos.setSelectedItem(pdpAModificar.verProducto());
+            comboProductos.setEnabled(false);
+            txtCantidad.setText(String.valueOf(pdpAModificar.verCantidad()));
+        }
     }
-    
-    public Integer verCantidad(){
-        return Integer.valueOf(txtCantidad.getText());
+
+    public Integer verCantidad() {
+        try {
+            return Integer.valueOf(txtCantidad.getText().trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
     
     public Producto verProducto(){
