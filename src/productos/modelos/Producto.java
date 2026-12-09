@@ -22,7 +22,7 @@ public class Producto implements Comparable<Producto>{
     
      @Override
      public String toString() {
-        return "[" + this.verCodigo() + "]" + " " + this.verDescripcion() + "\t " + this.verPrecio();
+        return descripcion;
      }
 
      public Producto(int codigo, String descripcion, Categoria categoria, Estado estado, float precio) {

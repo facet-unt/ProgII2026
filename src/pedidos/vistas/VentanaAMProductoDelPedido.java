@@ -71,10 +71,10 @@ public class VentanaAMProductoDelPedido extends JDialog {
                         .addComponent(comboProductoDelPedido, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jLabel2)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCancelar))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btnCancelar)
+                    .addComponent(txtCantidad, javax.swing.GroupLayout.DEFAULT_SIZE, 87, Short.MAX_VALUE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -119,7 +119,7 @@ public class VentanaAMProductoDelPedido extends JDialog {
     
     public void cargarProductoDelPedido(ProductoDelPedido pdp){
         this.txtCantidad.setText(String.valueOf(pdp.verCantidad()));
-        this.comboProductoDelPedido.setSelectedItem(pdp.verProducto().verDescripcion());
+        this.comboProductoDelPedido.setSelectedItem(pdp.verProducto());
         this.comboProductoDelPedido.setEnabled(false);
     }
     

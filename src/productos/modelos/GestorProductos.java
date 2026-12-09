@@ -24,6 +24,16 @@ public class GestorProductos implements IGestorProductos{
        //Declaracion de variables o atributos
        private List<Producto> productos = new ArrayList<>();
        private static GestorProductos gestor;
+       public static final String SEPARADOR = "-";
+       public static final String ERROR_AL_BORRAR = "No se pudo borrar El producto, ya que tiene Pedidos";
+       public static final String NOMBRE_ARCHIVO = "Productos.txt";   
+       public static final String LECTURA_ERROR = "Error al leer los productos";   
+       public static final String CREACION_ERROR = "Error al crear el archivo de productos"; 
+       public static final String LECTURA_OK = "Se pudieron leer los productos";
+       public static final String CREACION_OK = "Se pudo crear el archivo de productos";
+       public static final String ESCRITURA_OK = "Se pudieron guardar los productos";
+       public static final String ESCRITURA_ERROR = "Error al guardar los productos";
+    
 
        //<editor-fold defaultstate="collapsed" desc="Patron Singleton">
 //Constructor privado de la clase
@@ -81,14 +91,14 @@ public class GestorProductos implements IGestorProductos{
         * @return una cadena indicando el resultado de la operacion
         */
        @Override
-       public String modificarProducto(Producto productoAModificar, int codigo, String descripcion, float precio, Categoria categoria, Estado estado){
+       public String modificarProducto(Producto productoAModificar, String descripcion, float precio, Categoria categoria, Estado estado){
            String respuesta;
            
            if(!this.existeEsteProducto(productoAModificar)){
                return PRODUCTO_INEXISTENTE;
            }
            
-           respuesta = this.validarDatos(codigo, descripcion, precio, categoria, estado);
+           respuesta = this.validarDatos(productoAModificar.verCodigo(), descripcion, precio, categoria, estado);
            
            if(!respuesta.equals(VALIDACION_EXITO)){
                return respuesta;
@@ -230,7 +240,7 @@ public class GestorProductos implements IGestorProductos{
            if(!gestor.hayPedidosConEsteProducto(producto)){
                this.productos.remove(producto);
                this.modificarArchivo();
-               return EXITO_AL_BORRAR;
+               return EXITO_BORRAR;
            }
            
            return ERROR_AL_BORRAR;

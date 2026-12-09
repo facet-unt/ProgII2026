@@ -71,7 +71,25 @@ public class ControladorUsuarios implements IControladorUsuarios{
 
     @Override
     public void btnBorrarClic(ActionEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        Usuario usuarioABorrar = this.ventana.obtenerUsuarioSeleccionado();
+        
+        if(usuarioABorrar == null){
+            JOptionPane.showMessageDialog(this.ventana, "Debe seleccionar un usuario para borrar.", "Borrar usuario", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        int opcion =JOptionPane.showConfirmDialog(this.ventana, "¿Desea borrar el usuario seleccionado?", "Confirmar borrado", JOptionPane.YES_NO_OPTION);
+        
+        if(opcion == JOptionPane.YES_OPTION){
+            String resultado = gu.borrarUsuario(usuarioABorrar);
+            if(resultado.equals("Usuario borrado exitosamente")){
+               JOptionPane.showMessageDialog(this.ventana, resultado, "EXITO", JOptionPane.INFORMATION_MESSAGE);
+                this.ventana.refrescarTablaUsuarios();
+            }
+            else{
+                JOptionPane.showMessageDialog(this.ventana, resultado, TITULO_VENTANA, JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }
 
     @Override
@@ -81,6 +99,15 @@ public class ControladorUsuarios implements IControladorUsuarios{
 
     @Override
     public void txtApellidoPresionarEnter(KeyEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        if(evt.getKeyCode()==KeyEvent.VK_ENTER){
+            mostrarUsuariosBuscados();
+        }
+    }
+    
+    public void mostrarUsuariosBuscados(){
+        String texto = this.ventana.obtenerApellido();
+        String filtro = (texto != null)? texto.trim() : "";
+        List<Usuario> usuarios = gu.buscarUsuarios(filtro);
+        this.ventana.refrescarTablaPorApellido(usuarios);
     }
 }

@@ -69,7 +69,25 @@ public class ControladorProductos implements IControladorProductos{
 
     @Override
     public void btnBorrarClic(ActionEvent evt) {
+        Producto productoABorrar = this.ventana.obtenerProductoSeleccionado();
         
+        if(productoABorrar == null){
+            JOptionPane.showMessageDialog(this.ventana, "Debe seleccionar un Producto para borrar.", "Borrar Producto", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        int opcion =JOptionPane.showConfirmDialog(this.ventana, "¿Desea borrar el Producto seleccionado?", "Confirmar borrado", JOptionPane.YES_NO_OPTION);
+        
+        if(opcion == JOptionPane.YES_OPTION){
+            String resultado = gp.borrarProducto(productoABorrar);
+            if(resultado.equals(GestorProductos.EXITO_BORRAR)){
+               JOptionPane.showMessageDialog(this.ventana, resultado, "EXITO", JOptionPane.INFORMATION_MESSAGE);
+                this.ventana.refrescarTabla();
+            }
+            else{
+                JOptionPane.showMessageDialog(this.ventana, resultado, TITULO_VENTANA, JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }
 
     @Override
@@ -79,6 +97,15 @@ public class ControladorProductos implements IControladorProductos{
 
     @Override
     public void txtDescripcionPresionarEnter(KeyEvent evt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        if(evt.getKeyCode() == KeyEvent.VK_ENTER){
+            mostrarProductosBuscados();
+        }
+    }
+    
+    private void mostrarProductosBuscados(){ 
+        String texto = ventana.obtenerDescripcion();
+        String filtro = (texto !=null)? texto.trim() : "";
+        List <Producto> productos = gp.buscarProductos(filtro);
+        this.ventana.refrescarTablaPorDescripcion(productos);
     }
 }

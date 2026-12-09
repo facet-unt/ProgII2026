@@ -20,7 +20,7 @@ public class ModeloComboProductos extends DefaultComboBoxModel{
     public ModeloComboProductos(){
         for(Producto p : gp.menu()){
             if(p.verEstado() == Estado.DISPONIBLE){
-                this.addElement(p.verDescripcion());
+                this.addElement(p);
             }
         }
     }

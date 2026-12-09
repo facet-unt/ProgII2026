@@ -37,7 +37,7 @@ public class ControladorAMPedido implements IControladorAMPedido{
     private Pedido unPedido;
     private List<ProductoDelPedido> listado = new ArrayList<>();
     private final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    private final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("hh:mm");
+    private final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm");
     
     public ControladorAMPedido(Dialog ventanaPadre){
         this(ventanaPadre, null);
@@ -46,7 +46,7 @@ public class ControladorAMPedido implements IControladorAMPedido{
     public ControladorAMPedido(Dialog ventanaPadre, Pedido pedido){
         this.ventana = new VentanaAMPedidos(ventanaPadre, this);
         this.unPedido = pedido;
-        this.ventana.setLocationRelativeTo(null);
+        this.ventana.setLocationRelativeTo(ventanaPadre);
         this.ventana.asignarModeloComboEstado(new ModeloComboEstadoPedidos());
         this.ventana.asignarModeloTablaProductoDelPedido(new ModeloTablaProductoDelPedido());
         this.ventana.asignarModeloComboClientes(new ModeloComboClientes());
@@ -54,12 +54,13 @@ public class ControladorAMPedido implements IControladorAMPedido{
         if(pedido == null){
             this.ventana.setTitle(TITULO_NUEVO);
             Pedido nuevoPedido = gpd.crearPedido();
-            this.ventana.bloquearEstadoPedido();
-            this.ventana.cargarDatosPedido(nuevoPedido);
+            this.ventana.cargarDatosNuevoPedido(nuevoPedido);
         }
         else{
             this.ventana.setTitle(TITULO_MODIFICAR);
             this.ventana.cargarDatosPedido(pedido);
+            this.listado = new ArrayList<>(pedido.verListaPedidos());
+            this.ventana.refrescarTabla(listado);
         }
 
         this.ventana.setVisible(true);
@@ -68,17 +69,24 @@ public class ControladorAMPedido implements IControladorAMPedido{
     @Override
     public void btnAgregarClic(ActionEvent evt) {
         IControladorAMProductoDelPedido campdp = new ControladorAMProductoDelPedido(this.ventana,this.listado, null);
-        this.ventana.refrescarTabla(listado);
+        this.ventana.refrescarTabla(this.listado);
     }
 
     @Override
     public void btnModificarClic(ActionEvent evt) {
-        ProductoDelPedido productoPedido = this.ventana.obtenerProductoPedidoSeleccionado();
-        
-        if(productoPedido != null){
-            IControladorAMProductoDelPedido campdp = new ControladorAMProductoDelPedido(this.ventana, this.listado, productoPedido);     
-            this.ventana.refrescarTabla(listado);
-        }
+//        ProductoDelPedido productoPedido = this.ventana.obtenerProductoPedidoSeleccionado();
+//        
+//        if(productoPedido != null){
+//            IControladorAMProductoDelPedido campdp = new ControladorAMProductoDelPedido(this.ventana, this.listado, productoPedido);     
+//            this.ventana.refrescarTabla(listado);
+//        }
+          ProductoDelPedido productoPedido = this.ventana.obtenerProductoPedidoSeleccionado();
+    if (productoPedido == null) {
+        JOptionPane.showMessageDialog(this.ventana, "Debe seleccionar un producto de la lista", this.ventana.getTitle(), JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+    IControladorAMProductoDelPedido campdp = new ControladorAMProductoDelPedido(this.ventana, this.listado, productoPedido);
+    this.ventana.refrescarTabla(this.listado);  
     }
 
     @Override
@@ -102,36 +110,37 @@ public class ControladorAMPedido implements IControladorAMPedido{
     public void btnAceptarClic(ActionEvent evt) {
         String resultado;
 
-        if (this.unPedido == null) {
-            LocalDate fecha;
-            try {
-                fecha = LocalDate.parse(this.ventana.obtenerFecha(), FORMATO_FECHA);
-            } catch (DateTimeParseException e) {
-                JOptionPane.showMessageDialog(this.ventana, IGestorPedidos.ERROR_FECHA, this.ventana.getTitle(), JOptionPane.ERROR_MESSAGE);
-                return;
+            if (this.unPedido == null) {
+                LocalDate fecha;
+                try {
+                    fecha = LocalDate.parse(this.ventana.obtenerFecha(), FORMATO_FECHA);
+                } catch (DateTimeParseException e) {
+                    JOptionPane.showMessageDialog(this.ventana, IGestorPedidos.ERROR_FECHA, this.ventana.getTitle(), JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+
+                LocalTime hora;
+                try {
+                    hora = LocalTime.parse(this.ventana.obtenerHora(), FORMATO_HORA);
+                } catch (DateTimeParseException e) {
+                    JOptionPane.showMessageDialog(this.ventana, IGestorPedidos.ERROR_HORA, this.ventana.getTitle(), JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+
+                Cliente cliente = (Cliente) this.ventana.obtenerCliente();
+                resultado = gpd.crearPedido(fecha, hora, this.listado, cliente);
+            } 
+            else {
+                EstadoPedido estado = (EstadoPedido) this.ventana.obtenerEstado();
+                resultado = gpd.modificarPedido(this.unPedido, this.listado, estado);
             }
 
-            LocalTime hora;
-            try {
-                hora = LocalTime.parse(this.ventana.obtenerHora(), FORMATO_HORA);
-            } catch (DateTimeParseException e) {
-                JOptionPane.showMessageDialog(this.ventana, IGestorPedidos.ERROR_HORA, this.ventana.getTitle(), JOptionPane.ERROR_MESSAGE);
-                return;
+            if (resultado.equals(IGestorPedidos.EXITO)) {
+                JOptionPane.showMessageDialog(this.ventana, resultado, this.ventana.getTitle(), JOptionPane.INFORMATION_MESSAGE);
+                this.ventana.dispose();
+            } else {
+               JOptionPane.showMessageDialog(this.ventana, resultado, this.ventana.getTitle(), JOptionPane.ERROR_MESSAGE);
             }
-
-            Cliente cliente = (Cliente) this.ventana.obtenerCliente();
-            resultado = gpd.crearPedido(fecha, hora, this.listado, cliente);
-        } else {
-            EstadoPedido estado = (EstadoPedido) this.ventana.obtenerEstado();
-            resultado = gpd.modificarPedido(this.unPedido, this.listado, estado);
-        }
-
-        if (resultado.equals(IGestorPedidos.EXITO)) {
-            JOptionPane.showMessageDialog(this.ventana, resultado, this.ventana.getTitle(), JOptionPane.INFORMATION_MESSAGE);
-            this.ventana.dispose();
-        } else {
-            JOptionPane.showMessageDialog(this.ventana, resultado, this.ventana.getTitle(), JOptionPane.ERROR_MESSAGE);
-        }
     }
 
     @Override

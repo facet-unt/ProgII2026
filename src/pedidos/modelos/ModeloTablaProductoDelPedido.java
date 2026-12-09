@@ -59,8 +59,4 @@ public class ModeloTablaProductoDelPedido extends AbstractTableModel{
         fireTableDataChanged();
     }
     
-    public void actualizarTabla(){
-        
-    }
-    
 }

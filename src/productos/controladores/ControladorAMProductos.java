@@ -63,7 +63,7 @@ public class ControladorAMProductos implements IControladorAMProducto{
                 respuesta = gp.crearProducto(codigo, descripcion, precio, categoria, estado);
             }
             else{
-                respuesta = gp.modificarProducto(unProducto, codigo, descripcion, precio, categoria, estado);
+                respuesta = gp.modificarProducto(unProducto, descripcion, precio, categoria, estado);
             }
             
             if(respuesta.equals(IGestorProductos.EXITO)){

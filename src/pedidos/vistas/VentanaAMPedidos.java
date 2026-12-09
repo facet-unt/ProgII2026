@@ -230,10 +230,6 @@ public class VentanaAMPedidos extends JDialog {
         return this.txtHora.getText().trim();
     }
     
-    public void bloquearEstadoPedido(){
-        this.comboEstados.setEnabled(false);
-    }
-    
     public void asignarModeloComboClientes(DefaultComboBoxModel modelo){
         this.comboClientes.setModel(modelo);
     }
@@ -244,9 +240,24 @@ public class VentanaAMPedidos extends JDialog {
     
     public void cargarDatosPedido(Pedido pd){
         this.txtNumero.setEditable(false);
+        this.txtNumero.setText(String.valueOf(pd.verNumero()));
         this.txtFecha.setEditable(false);
+        this.txtFecha.setText(pd.verFecha().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")));
         this.txtHora.setEditable(false);
+        this.txtHora.setText(pd.verHora().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")));
         this.comboClientes.setEnabled(false);
+        this.comboClientes.setSelectedItem(pd.verCliente());
+        this.comboEstados.setSelectedItem(pd.verEstado());
+        this.comboEstados.setEnabled(true);
+    }
+    
+    public void cargarDatosNuevoPedido(Pedido pd){
+        this.txtNumero.setEditable(false);
+        this.txtNumero.setText(String.valueOf(pd.verNumero()));
+        this.txtFecha.setText(pd.verFecha().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        this.txtHora.setText(pd.verHora().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")));
+        this.comboEstados.setSelectedItem(EstadoPedido.CREADO);
+        this.comboEstados.setEnabled(false);
     }
     
     public ProductoDelPedido obtenerProductoPedidoSeleccionado(){
@@ -264,6 +275,7 @@ public class VentanaAMPedidos extends JDialog {
         ModeloTablaProductoDelPedido mtpdp = (ModeloTablaProductoDelPedido)this.tablaProductoDelPedido.getModel();
         mtpdp.actualizarTabla(productos);
     }
+
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAceptar;

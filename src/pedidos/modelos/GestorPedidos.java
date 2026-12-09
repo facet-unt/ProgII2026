@@ -157,8 +157,7 @@ public class GestorPedidos implements IGestorPedidos{
 
     @Override
     public Pedido crearPedido() {
-        int numeroPedido = contadorPedidos;
-        return new Pedido(numeroPedido, LocalDateTime.now(), new ArrayList<>(), null);
+        return new Pedido(contadorPedidos, LocalDateTime.now(), new ArrayList<>(), null);
     }
 
     @Override

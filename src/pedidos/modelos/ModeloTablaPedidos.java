@@ -36,7 +36,7 @@ public class ModeloTablaPedidos extends AbstractTableModel{
     public Object getValueAt(int i, int j) {
         Pedido pd = this.pedidos.get(i);
         
-        switch(i){
+        switch(j){
             case 0 :
                 return pd.verNumero();
             case 1 :

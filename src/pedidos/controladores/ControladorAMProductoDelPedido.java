@@ -22,17 +22,18 @@ import productos.modelos.Producto;
 public class ControladorAMProductoDelPedido implements IControladorAMProductoDelPedido{
     private VentanaAMProductoDelPedido ventana;
     private ProductoDelPedido productoAModificar;
-    private List<ProductoDelPedido> lista = new ArrayList<>();
+    private List<ProductoDelPedido> lista;
 
     public ControladorAMProductoDelPedido(Dialog ventanaPadre, List<ProductoDelPedido> listado, ProductoDelPedido pdp) {
         this.ventana = new VentanaAMProductoDelPedido(ventanaPadre, this);
-        this.lista = lista;
+        this.lista = (listado != null) ? listado : new ArrayList<>();
         this.productoAModificar = pdp;
+
         this.ventana.setLocationRelativeTo(ventanaPadre);
         this.ventana.asignarModeloComboProductos(new ModeloComboProductos());
-        
-        if(pdp != null){
-            this.ventana.cargarProductoDelPedido(pdp);
+
+        if (this.productoAModificar != null) {
+            this.ventana.cargarProductoDelPedido(this.productoAModificar);
         }
         
         this.ventana.setTitle(TITULO_VENTANA);
@@ -49,6 +50,7 @@ public class ControladorAMProductoDelPedido implements IControladorAMProductoDel
         }
 
         int cantidad;
+        
         try {
             cantidad = this.ventana.obtenerCantidad();
         } catch (NumberFormatException e) {

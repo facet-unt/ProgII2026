@@ -97,5 +97,10 @@ public abstract class Usuario implements Comparable<Usuario> {
         return this.nombre.compareTo(t.verNombre());
     }
 
+    @Override
+    public String toString() {
+        return "" + apellido + ", " + nombre;
+    }
+
     
 }
