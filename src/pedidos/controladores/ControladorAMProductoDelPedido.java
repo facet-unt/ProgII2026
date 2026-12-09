@@ -42,14 +42,17 @@ public class ControladorAMProductoDelPedido implements IControladorAMProductoDel
         int cantidad = 0;
         if (producto == null){
             JOptionPane.showMessageDialog(ventana, "Debe seleccionar un producto", TITULO_VENTANA, JOptionPane.ERROR_MESSAGE);
+            return;
         }
         try{
             cantidad = Integer.parseInt(ventana.verCantidad());
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(ventana, ERROR_CANTIDAD, TITULO_VENTANA, JOptionPane.ERROR_MESSAGE);
+            return;
         }
         if(cantidad <= 0){
             JOptionPane.showMessageDialog(ventana, ERROR_CANTIDAD, TITULO_VENTANA, JOptionPane.ERROR_MESSAGE);
+            return;
         }
         if (pdpAModificar == null){
             ProductoDelPedido nuevo = new ProductoDelPedido(producto, cantidad);

@@ -4,6 +4,15 @@
  */
 package pedidos.vistas;
 
+import interfaces.IControladorAMPedido;
+import java.awt.Dialog;
+import pedidos.modelos.ModeloComboClientes;
+import pedidos.modelos.ProductoDelPedido;
+import pedidos.modelos.ProductoDelPedidoTabla;
+import pedidos.modelos.ModeloComboEstados;
+import usuarios.modelos.Cliente;
+import pedidos.modelos.Estado;
+import pedidos.modelos.Pedido;
 /**
  *
  * @author Usuario
@@ -11,15 +20,65 @@ package pedidos.vistas;
 public class VentanaAMPedidos extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaAMPedidos.class.getName());
-
+    private final IControladorAMPedido cop;
     /**
      * Creates new form VentanaAMPedidos
      */
-    public VentanaAMPedidos(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
+    public VentanaAMPedidos(Dialog ventanaPadre,IControladorAMPedido cop) {
+        super(ventanaPadre,true);
+        this.cop = cop;
         initComponents();
+        this.comboCliente.setModel(new ModeloComboClientes());
+        this.comboEstado.setModel(new ModeloComboEstados());
     }
-
+    
+    public void asignarModelo(ProductoDelPedidoTabla modelo){
+        tablaPedidos.setModel(modelo);
+    }
+    
+    public ProductoDelPedido obtenerProductoDelPedido(){
+        int fila = tablaPedidos.getSelectedRow();
+        if (fila == -1){
+            return null;
+        }
+        ProductoDelPedidoTabla modelo = (ProductoDelPedidoTabla) tablaPedidos.getModel();
+        return modelo.asignarProducto(fila);
+    }
+    
+    public Cliente verCliente(){
+        return ((ModeloComboClientes) comboCliente.getModel()).obtenerCliente();
+    }
+    
+    public Estado verEstado(){
+        return ((ModeloComboEstados) comboEstado.getModel()).obtenerEstado();
+    }
+    
+    public void cargarDatosNuevos(int numero, String fecha, String hora){
+        txtNumero.setText(String.valueOf(numero));
+        txtFecha.setText(fecha);
+        txtHora.setText(hora);
+        comboEstado.setSelectedItem(Estado.CREADO);
+        txtNumero.setEnabled(false);
+        txtFecha.setEnabled(false);
+        txtHora.setEnabled(false);
+        comboEstado.setEnabled(false);
+    }
+    
+    public void cargarDatosAModificar(Pedido p){
+        txtNumero.setText(String.valueOf(p.verNumero()));
+        txtFecha.setText(p.verFecha());
+        txtHora.setText(p.verHora());
+        comboCliente.setSelectedItem(p.verCliente());
+        comboEstado.setSelectedItem(p.verEstado());
+        txtNumero.setEnabled(false);
+        txtFecha.setEnabled(false);
+        txtHora.setEnabled(false);
+        comboCliente.setEnabled(false);
+    }
+    
+    public void habilitarAceptar(boolean habilitar) {
+        btnAceptar.setEnabled(habilitar);
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -177,23 +236,23 @@ public class VentanaAMPedidos extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
+        cop.btnAgregarClic(evt);
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
-        // TODO add your handling code here:
+        cop.btnModificarClic(evt);
     }//GEN-LAST:event_btnModificarActionPerformed
 
     private void btnQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarActionPerformed
-        // TODO add your handling code here:
+        cop.btnQuitarClic(evt);
     }//GEN-LAST:event_btnQuitarActionPerformed
 
     private void btnAceptarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAceptarActionPerformed
-        // TODO add your handling code here:
+        cop.btnAceptarClic(evt);
     }//GEN-LAST:event_btnAceptarActionPerformed
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
-        // TODO add your handling code here:
+        cop.btnCancelarClic(evt);
     }//GEN-LAST:event_btnCancelarActionPerformed
 
     /**

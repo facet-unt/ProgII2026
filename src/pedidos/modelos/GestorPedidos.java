@@ -53,6 +53,11 @@ public class GestorPedidos implements IGestorPedidos
         return VALIDACION_EXITO;
     }
     
+    public int verProximoNumero() {
+        return numero;
+    }
+    
+    @Override
     public String crearPedido(LocalDate fecha, LocalTime hora, List<ProductoDelPedido> pdp, Cliente cliente)
     {
         String verificacion = verificarDatosPedidos(fecha, hora, cliente, pdp);
@@ -75,10 +80,12 @@ public class GestorPedidos implements IGestorPedidos
         return verificacion;
     }
     
+    @Override
     public Pedido crearPedido(){
         return null;
     }
     
+    @Override
     public String cambiarEstado(Pedido pedidoAModificar)
     {
         if (pedidoAModificar == null) 
@@ -94,6 +101,7 @@ public class GestorPedidos implements IGestorPedidos
         return EXITO;
     }
 
+    @Override
     public String modificarPedido(Pedido pedidoAModificar, List<ProductoDelPedido> productosDelPedido, Estado estado)
     {
         if (pedidoAModificar == null || !pedidos.contains(pedidoAModificar)) {
@@ -109,6 +117,7 @@ public class GestorPedidos implements IGestorPedidos
         pedidoAModificar.asignarEstado(estado);
         return EXITO;
     }
+    @Override
     public List<Pedido> verPedidos()
     {
         List<Pedido> orden = new ArrayList<>(pedidos);
@@ -119,6 +128,7 @@ public class GestorPedidos implements IGestorPedidos
         return orden;
     }
     
+    @Override
     public boolean hayPedidosConEsteCliente(Cliente cliente)
     {
         for(Pedido p: pedidos){
