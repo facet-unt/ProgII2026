@@ -71,6 +71,7 @@ public class ControladorProductos implements IControladorProductos {
     public void btnBorrarClic(ActionEvent evt) {
         Producto productoSeleccionado = this.ventana.obtenerProductoSeleccionado();
         List<Producto> listaProductos = gestor.menu();
+        
         if (productoSeleccionado == null) {
             JOptionPane.showMessageDialog(this.ventana,"Debe seleccionar un producto para borrar","Productos",JOptionPane.WARNING_MESSAGE);            
             return;

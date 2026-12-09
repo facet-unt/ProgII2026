@@ -14,23 +14,27 @@ import productos.modelos.Producto;
  * @author Usuario
  */
 public class VentanaProductos extends JDialog {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaProductos.class.getName());
 
     private IControladorProductos controlador;
-    
+
     /**
      * Creates new form VentanaAMProductos
+     *
      * @param ventanaPadre
      * @param esModal
      */
     public VentanaProductos(Frame ventanaPadre, boolean esModal) {
         super(ventanaPadre, esModal);
         initComponents();
+        txtDescripcion.addActionListener(evt -> {
+            controlador.btnBuscarClic(evt);
+        });
         tablaProductos.getTableHeader().setReorderingAllowed(false);
     }
-    
-    public void asignarControlador(IControladorProductos controlador){
+
+    public void asignarControlador(IControladorProductos controlador) {
         this.controlador = controlador;
     }
 
@@ -183,17 +187,20 @@ public class VentanaProductos extends JDialog {
         controlador.btnBorrarClic(evt);
     }//GEN-LAST:event_btnBorrarClic
 
-    public void asignarModeloTablaProducto(ModeloTablaProductos modelo){
+    public void asignarModeloTablaProducto(ModeloTablaProductos modelo) {
         tablaProductos.setModel(modelo);
     }
-    
-    public Producto obtenerProductoSeleccionado(){
+
+    public Producto obtenerProductoSeleccionado() {
         int filaSeleccionada = tablaProductos.getSelectedRow();
-        ModeloTablaProductos modelo = (ModeloTablaProductos)tablaProductos.getModel();
+        if (filaSeleccionada == -1) {
+            return null;
+        }
+        ModeloTablaProductos modelo = (ModeloTablaProductos) tablaProductos.getModel();
         return modelo.obtenerProducto(filaSeleccionada);
     }
-    
-    public String obtenerDescripcion(){
+
+    public String obtenerDescripcion() {
         return txtDescripcion.getText().trim().toLowerCase();
     }
 
