@@ -188,7 +188,7 @@ public class GestorProductos implements IGestorProductos
         {
             return PRODUCTO_INEXISTENTE; //primero verifica que el producto que se busca borrar exista
         }
-        if(GestorPedidos.instanciar().hayPedidosConEsteProducto(producto))
+        if(gdp.hayPedidosConEsteProducto(producto))
         {
             return "No se puede borrar el producto porque esta en un pedido"; //si el producto exite pero esta en un pedido no permite borrarlo
         }

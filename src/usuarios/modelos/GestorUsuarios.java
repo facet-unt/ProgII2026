@@ -4,6 +4,7 @@
  */
 package usuarios.modelos;
 
+import interfaces.IGestorPedidos;
 import interfaces.IGestorUsuarios;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -23,13 +24,17 @@ public class GestorUsuarios implements IGestorUsuarios
 {
     private static final String NOMBRE_ARCHIVO = "usuarios.txt";
     private static final String SEPARADOR = ";";
-    
+    private final IGestorPedidos gp = GestorPedidos.instanciar();
     List<Usuario> usuarios = new ArrayList<>();
     private static GestorUsuarios gestorU;
     
     
     private GestorUsuarios(){   
+         if (new File(NOMBRE_ARCHIVO).exists()) {
         leerArchivo();
+    } else {
+        guardarArchivo();
+    }
     }
     
     public static GestorUsuarios instanciar()
@@ -42,19 +47,19 @@ public class GestorUsuarios implements IGestorUsuarios
     }
     
     private String verificarDatosGeneral(String apellido,String nombre, String clave, String claveRepetida){
-        if (apellido == null || apellido.trim().isEmpty()) 
+        if (apellido == null || apellido.trim().isEmpty() ||  apellido.contains(SEPARADOR)) 
         {
             return ERROR_APELLIDO;   
         }
-        if (nombre == null || nombre.trim().isEmpty()) 
+        if (nombre == null || nombre.trim().isEmpty() || nombre.contains(SEPARADOR)) 
         {
             return ERROR_NOMBRE;   
         }
-        if (clave == null || clave.trim().isEmpty()) 
+        if (clave == null || clave.trim().isEmpty() || clave.contains(SEPARADOR)) 
         {
             return ERROR_CLAVES;   
         }
-        if (claveRepetida == null || !claveRepetida.equals(clave)) 
+        if (claveRepetida == null || !claveRepetida.equals(clave) || claveRepetida.contains(SEPARADOR)) 
         {
             return ERROR_CLAVES;
         }
@@ -62,7 +67,7 @@ public class GestorUsuarios implements IGestorUsuarios
     }
     
     private String verificarDatosUsuario(String correo, String apellido,String nombre,Perfil perfil, String clave, String claveRepetida){
-        if (correo == null || correo.trim().isEmpty() || !correo.contains("@")) {
+        if (correo == null || correo.trim().isEmpty() || !correo.contains("@")|| correo.contains(SEPARADOR)) {
             return ERROR_CORREO;
         }
         if (perfil == null){
@@ -100,6 +105,7 @@ public class GestorUsuarios implements IGestorUsuarios
             }
             else{
                 usuarios.add(u);
+                guardarArchivo();
                 return EXITO;
             }
         }
@@ -124,7 +130,7 @@ public class GestorUsuarios implements IGestorUsuarios
     
     public List<Usuario> buscarUsuarios(String apellido)
     {
-         if (apellido == null || apellido.trim().isEmpty()) {
+        if (apellido == null || apellido.trim().isEmpty()) {
             return verUsuarios();
         }
         String filtro = apellido.trim().toLowerCase();
@@ -160,9 +166,9 @@ public class GestorUsuarios implements IGestorUsuarios
         if (usuario == null || !usuarios.contains(usuario)) {
             return USUARIO_INEXISTENTE;
         }
-//        if (usuario instanceof Cliente && GestorPedidos.hayPedidosConEsteCliente((Cliente) usuario)) {
-//            return PEDIDO_CON_CLIENTE;
-//        }
+        if (usuario instanceof Cliente && gp.hayPedidosConEsteCliente((Cliente) usuario)) {
+            return PEDIDO_CON_CLIENTE;
+        }
 
         usuarios.remove(usuario);
         guardarArchivo();
