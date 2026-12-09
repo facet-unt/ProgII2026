@@ -72,7 +72,7 @@ public class Pedido implements Comparable<Pedido> {
     public void asignarUnCliente(Cliente unCliente) {
         this.unCliente = unCliente;
     }
-    
+
     public List<ProductoDelPedido> verProductosDelPedido() {
         return productosDelPedido;
     }

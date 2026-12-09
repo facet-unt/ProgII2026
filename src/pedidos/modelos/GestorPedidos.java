@@ -71,9 +71,6 @@ public class GestorPedidos implements IGestorPedidos {
 
         Pedido nuevoPedido = new Pedido(fecha, hora, productosDelPedido, cliente);
         nuevoPedido.asignarNumero(numeroSgte);
-        if (numeroSgte == 1) {
-            nuevoPedido.asignarNumero(300);
-        }
         numeroSgte++;
         pedidos.add(nuevoPedido);
         cliente.agregarPedido(nuevoPedido);
@@ -91,7 +88,7 @@ public class GestorPedidos implements IGestorPedidos {
     public String modificarPedido(Pedido pedidoAModificar, List<ProductoDelPedido> productosDelPedido, Estado estado) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
-    
+
     /**
      * Cambia el estado de un pedido: si está en Estado.CREADO lo pasa a
      * Estado.PROCESANDO; si está en Estado.PROCESANDO lo pasa a
@@ -122,6 +119,7 @@ public class GestorPedidos implements IGestorPedidos {
 
     /**
      * Devuelve todos los pedidos
+     *
      * @return
      */
     @Override
@@ -132,6 +130,7 @@ public class GestorPedidos implements IGestorPedidos {
 
     /**
      * Verifica si existen clientes asociados a un pedido.
+     *
      * @param cliente para buscar pedidos registrados
      * @return true si se encuentra pedidos con el Clinte,false en caso
      * contrario
@@ -146,6 +145,7 @@ public class GestorPedidos implements IGestorPedidos {
 
     /**
      * Verifica si existen productos asociados a un pedido.
+     *
      * @param producto que se busca en una lista de pedidos
      * @return true si se encuentra el producto en al menos un pedido,false en
      * caso contrario
@@ -167,7 +167,8 @@ public class GestorPedidos implements IGestorPedidos {
     }
 
     /**
-     *Cancela un pedido, devolviendo el resultado de la operación.
+     * Cancela un pedido, devolviendo el resultado de la operación.
+     *
      * @param pedido que,lueqo de validar que no sea nulo o no este en la
      * lista,se quiere cancelar
      * @return un mensaje de exito de que se pudo cancelar,en caso contrario un
@@ -191,6 +192,7 @@ public class GestorPedidos implements IGestorPedidos {
 
     /**
      * Verifica que un pedido exista
+     *
      * @param pedido a verificar si existe
      * @return true si se encuentra el pedido en la lista,false en caso
      * contrario
@@ -202,6 +204,7 @@ public class GestorPedidos implements IGestorPedidos {
 
     /**
      * Obtiene el pedido con el número especificado.
+     *
      * @param numero del pedido que se desea buscar
      * @return el pedido si se lo encontro,null en caso contrario
      */
@@ -261,5 +264,19 @@ public class GestorPedidos implements IGestorPedidos {
      */
     private boolean productosDelPedidoInvalido(List<ProductoDelPedido> pdp) {
         return pdp == null || pdp.isEmpty();
+    }
+
+    /**
+     * Verifica que el producto se encuentre disponible para agregar al pedido.
+     * @param pdp
+     * @return 
+     */
+    private boolean productosNoDisponibles(List<ProductoDelPedido> pdp) {
+        for (ProductoDelPedido productoDelPedido : pdp) {
+            if (productoDelPedido.verProducto().verEstado() == productos.modelos.Estado.NO_DISPONIBLE) {
+                return true;
+            }
+        }
+        return false;
     }
 }

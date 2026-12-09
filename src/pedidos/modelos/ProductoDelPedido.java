@@ -37,7 +37,6 @@ public class ProductoDelPedido {
     public void asignarProducto(Producto unProducto) {
         this.unProducto = unProducto;
     }
-    
 
     @Override
     public int hashCode() {

@@ -14,10 +14,10 @@ import usuarios.modelos.Usuario;
  * @author Usuario
  */
 public class VentanaUsuarios extends JDialog {
-    
-   private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaUsuarios.class.getName());
 
-   private IControladorUsuarios controlador;
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaUsuarios.class.getName());
+
+    private IControladorUsuarios controlador;
 
     public VentanaUsuarios(Frame ventanaPadre, boolean esModal) {
         super(ventanaPadre, esModal);
@@ -39,15 +39,16 @@ public class VentanaUsuarios extends JDialog {
 
     public Usuario obtenerUsuarioSeleccionado() {
         int filaSeleccionada = tablaUsuarios.getSelectedRow();
-        
+
         if (filaSeleccionada == -1) {
-         return null;
+            return null;
         }
-    
+
         ModeloTablaUsuarios modelo = (ModeloTablaUsuarios) tablaUsuarios.getModel();
-    
+
         return modelo.obtenerUsuario(filaSeleccionada);
-}
+    }
+
     /**
      * Creates new form VentanaUsuarios
      */
@@ -175,11 +176,11 @@ public class VentanaUsuarios extends JDialog {
 
     private void btnNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoActionPerformed
         this.controlador.btnNuevoClic(evt);
-        
+
     }//GEN-LAST:event_btnNuevoActionPerformed
 
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
-         this.controlador.btnModificarClic(evt);
+        this.controlador.btnModificarClic(evt);
 
     }//GEN-LAST:event_btnModificarActionPerformed
 
@@ -196,7 +197,7 @@ public class VentanaUsuarios extends JDialog {
         this.controlador.txtApellidoPresionarEnter(evt);
     }//GEN-LAST:event_txtApellidoKeyPressed
 
- 
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBorrar;
     private javax.swing.JButton btnBuscar;

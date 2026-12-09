@@ -39,9 +39,12 @@ public class ModeloTablaProductoDelPedido extends AbstractTableModel {
     public Object getValueAt(int fila, int columna) {
         ProductoDelPedido pdp = this.productos.get(fila);
         return switch (columna) {
-            case 0 -> pdp.verProducto();
-            case 1 -> pdp.verCantidad();
-            default -> throw new IndexOutOfBoundsException("La columna " + columna + " no existe");
+            case 0 ->
+                pdp.verProducto();
+            case 1 ->
+                pdp.verCantidad();
+            default ->
+                throw new IndexOutOfBoundsException("La columna " + columna + " no existe");
         };
     }
 

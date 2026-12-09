@@ -101,7 +101,7 @@ public class ControladorAMPedido implements IControladorAMPedido {
     public void btnModificarClic(ActionEvent evt) {
         ProductoDelPedido seleccionado = this.ventana.obtenerProductoDelPedidoSeleccionado();
         if (seleccionado == null) {
-            JOptionPane.showMessageDialog( this.ventana,"Debe seleccionar un producto del pedido para modificar",this.ventana.getTitle(),JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this.ventana, "Debe seleccionar un producto del pedido para modificar", this.ventana.getTitle(), JOptionPane.WARNING_MESSAGE);
             return;
         }
         // Abre ventana/controlador AMProductoDelPedido para modificar seleccionado
@@ -113,11 +113,11 @@ public class ControladorAMPedido implements IControladorAMPedido {
     public void btnQuitarClic(ActionEvent evt) {
         ProductoDelPedido seleccionado = this.ventana.obtenerProductoDelPedidoSeleccionado();
         if (seleccionado == null) {
-            JOptionPane.showMessageDialog(this.ventana,"Debe seleccionar un producto del pedido para quitar",this.ventana.getTitle(),JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this.ventana, "Debe seleccionar un producto del pedido para quitar", this.ventana.getTitle(), JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        int opc = JOptionPane.showConfirmDialog(this.ventana,"¿Desea quitar el producto seleccionado del pedido?",this.ventana.getTitle(),JOptionPane.YES_NO_OPTION);
+        int opc = JOptionPane.showConfirmDialog(this.ventana, "¿Desea quitar el producto seleccionado del pedido?", this.ventana.getTitle(), JOptionPane.YES_NO_OPTION);
 
         if (opc == JOptionPane.YES_OPTION) {
             this.productosDelPedido.remove(seleccionado);
@@ -130,13 +130,13 @@ public class ControladorAMPedido implements IControladorAMPedido {
         String resultado;
         if (this.pedidoAModificar == null) {
             Cliente cliente = this.ventana.obtenerClienteSeleccionado();
-            resultado = this.gestor.crearPedido(LocalDate.now(),LocalTime.now(), this.productosDelPedido,cliente);
+            resultado = this.gestor.crearPedido(LocalDate.now(), LocalTime.now(), this.productosDelPedido, cliente);
         } else {
             Estado estado = this.ventana.obtenerEstadoSeleccionado();
-            resultado = this.gestor.modificarPedido(this.pedidoAModificar,this.productosDelPedido, estado);
+            resultado = this.gestor.modificarPedido(this.pedidoAModificar, this.productosDelPedido, estado);
         }
 
-        JOptionPane.showMessageDialog(this.ventana,resultado,this.ventana.getTitle(),JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this.ventana, resultado, this.ventana.getTitle(), JOptionPane.INFORMATION_MESSAGE);
 
         if (IGestorPedidos.EXITO.equals(resultado)) {
             this.ventana.dispose();

@@ -18,7 +18,7 @@ import usuarios.modelos.Usuario;
  * @author Usuario
  */
 public class ModeloTablaUsuarios extends AbstractTableModel {
-   
+
     private List<Usuario> usuarios;
     private final List<String> columnas = new ArrayList<>();
 
@@ -30,7 +30,6 @@ public class ModeloTablaUsuarios extends AbstractTableModel {
         columnas.add("Perfil");
     }
 
-    
     @Override
     public int getRowCount() {
         return this.usuarios.size();
@@ -41,14 +40,16 @@ public class ModeloTablaUsuarios extends AbstractTableModel {
         return this.columnas.size();
     }
 
-    
     @Override
     public Object getValueAt(int fila, int columna) {
         Usuario usuarioObtenido = usuarios.get(fila);
         return switch (columna) {
-            case 0 -> usuarioObtenido.verCorreo();
-            case 1 -> usuarioObtenido.verApellido();
-            case 2 -> usuarioObtenido.verNombre();
+            case 0 ->
+                usuarioObtenido.verCorreo();
+            case 1 ->
+                usuarioObtenido.verApellido();
+            case 2 ->
+                usuarioObtenido.verNombre();
             case 3 -> {
                 if (usuarioObtenido instanceof Empleado) {
                     yield Perfil.EMPLEADO;
@@ -57,14 +58,14 @@ public class ModeloTablaUsuarios extends AbstractTableModel {
                 } else if (usuarioObtenido instanceof Cliente) {
                     yield Perfil.CLIENTE;
                 }
-                
+
                 yield usuarioObtenido.getClass().getSimpleName();
-                }
-            default -> throw new IndexOutOfBoundsException("La columna " + columna + " no existe");
+            }
+            default ->
+                throw new IndexOutOfBoundsException("La columna " + columna + " no existe");
         };
     }
 
-    
     @Override
     public String getColumnName(int columna) {
         return columnas.get(columna);
@@ -79,7 +80,6 @@ public class ModeloTablaUsuarios extends AbstractTableModel {
         return usuarios.get(fila);
     }
 
-    
     @Override
     public boolean isCellEditable(int fila, int columna) {
         return false;

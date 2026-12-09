@@ -13,7 +13,7 @@ import productos.modelos.Producto;
  * @author Usuario
  */
 public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaAMProductoDelPedido.class.getName());
 
     private IControladorAMProductoDelPedido controlador;
@@ -133,7 +133,7 @@ public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
     public void asignarProducto(Producto producto) {
         comboProducto.setSelectedItem(producto);
     }
-    
+
     public void habilitarProducto(boolean habilitar) {
         comboProducto.setEnabled(habilitar);
     }
@@ -145,7 +145,6 @@ public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
     public void asignarCantidad(String cantidad) {
         txtCantidad.setText(cantidad);
     }
- 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAceptar;

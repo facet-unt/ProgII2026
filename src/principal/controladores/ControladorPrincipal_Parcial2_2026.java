@@ -13,16 +13,17 @@ import productos.controladores.ControladorProductos;
 import usuarios.controladores.ControladorUsuarios;
 
 public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal {
+
     private VentanaPrincipal ventana;
-    
-    public ControladorPrincipal_Parcial2_2026() { 
+
+    public ControladorPrincipal_Parcial2_2026() {
         this.ventana = new VentanaPrincipal();
         this.ventana.asignarControlador(this);
         this.ventana.setLocationRelativeTo(null);
         this.ventana.setVisible(true);
         this.ventana.setResizable(false);
         this.ventana.setTitle(TITULO_VENTANA);
-    } 
+    }
 
     @Override
     public void btnSalirClic(ActionEvent evt) {
@@ -31,7 +32,7 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
                 MENSAJE_CONFIRMACION,
                 TITULO_VENTANA,
                 JOptionPane.YES_NO_OPTION);
-        
+
         if (opcSalir == JOptionPane.YES_OPTION) {
             System.exit(0);
         }
@@ -51,16 +52,15 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
     public void btnPedidosClic(ActionEvent evt) {
         IControladorPedidos controlador = new ControladorPedidos(this.ventana);
     }
-    
-    
-    
+
     public static void main(String[] args) {
-        establecerLookAndFeel("Nimbus"); 
+        establecerLookAndFeel("Nimbus");
         IControladorPrincipal controlador = new ControladorPrincipal_Parcial2_2026();
-    }  
-    
+    }
+
     /**
      * Asigna el look and feel especificado a la ventana
+     *
      * @param laf cadena con el nombre del look and feel
      */
     public static void establecerLookAndFeel(String laf) {
@@ -73,8 +73,7 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
         } catch (Exception e) {
             try {
                 UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-            } 
-            catch (Exception e2) {
+            } catch (Exception e2) {
             }
         }
     }

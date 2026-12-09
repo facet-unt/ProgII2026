@@ -57,12 +57,12 @@ public class ControladorProductos implements IControladorProductos {
     @Override
     public void btnModificarClic(ActionEvent evt) {
         Producto productoSeleccionado = this.ventana.obtenerProductoSeleccionado();
-        
+
         if (productoSeleccionado == null) {
-            JOptionPane.showMessageDialog(this.ventana,"Debe seleccionar un producto para modificar","Productos",JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this.ventana, "Debe seleccionar un producto para modificar", "Productos", JOptionPane.WARNING_MESSAGE);
             return;
         }
-        
+
         IControladorAMProducto controlador = new ControladorAMProducto(this.ventana, productoSeleccionado);
         this.modelo.actualizarTabla(gestor.menu());
     }
@@ -71,21 +71,20 @@ public class ControladorProductos implements IControladorProductos {
     public void btnBorrarClic(ActionEvent evt) {
         Producto productoSeleccionado = this.ventana.obtenerProductoSeleccionado();
         List<Producto> listaProductos = gestor.menu();
-        
+
         if (productoSeleccionado == null) {
-            JOptionPane.showMessageDialog(this.ventana,"Debe seleccionar un producto para borrar","Productos",JOptionPane.WARNING_MESSAGE);            
+            JOptionPane.showMessageDialog(this.ventana, "Debe seleccionar un producto para borrar", "Productos", JOptionPane.WARNING_MESSAGE);
             return;
         }
-        int opcAceptar = JOptionPane.showConfirmDialog(this.ventana,MENSAJE_CONFIRMACION,TITULO_VENTANA,JOptionPane.YES_NO_OPTION);
+        int opcAceptar = JOptionPane.showConfirmDialog(this.ventana, MENSAJE_CONFIRMACION, TITULO_VENTANA, JOptionPane.YES_NO_OPTION);
 
         if (opcAceptar == JOptionPane.YES_OPTION) {
             String resultado = gestor.borrarProducto(productoSeleccionado);
             if (!IGestorProductos.EXITO.equals(resultado)) {
-                JOptionPane.showMessageDialog(this.ventana,resultado,"Productos",JOptionPane.WARNING_MESSAGE);
-        }            
+                JOptionPane.showMessageDialog(this.ventana, resultado, "Productos", JOptionPane.WARNING_MESSAGE);
+            }
             this.modelo.actualizarTabla(listaProductos);
-        } 
-
+        }
     }
 
     @Override

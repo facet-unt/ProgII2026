@@ -41,11 +41,16 @@ public class ModeloTablaProductos extends AbstractTableModel {
     public Object getValueAt(int fila, int columna) {
         Producto productoObtenido = productos.get(fila);
         switch (columna) {
-            case 0: return productoObtenido.verCodigo();
-            case 1: return productoObtenido.verDescripcion();
-            case 2: return productoObtenido.verCategoria();
-            case 3: return productoObtenido.verEstado();
-            case 4: return productoObtenido.verPrecio();
+            case 0:
+                return productoObtenido.verCodigo();
+            case 1:
+                return productoObtenido.verDescripcion();
+            case 2:
+                return productoObtenido.verCategoria();
+            case 3:
+                return productoObtenido.verEstado();
+            case 4:
+                return productoObtenido.verPrecio();
             default:
                 throw new IndexOutOfBoundsException("La columna " + columna + " no existe");
         }
@@ -55,19 +60,18 @@ public class ModeloTablaProductos extends AbstractTableModel {
     public String getColumnName(int columna) {
         return columnas.get(columna);
     }
-    
-    public void actualizarTabla(List<Producto> productos){
+
+    public void actualizarTabla(List<Producto> productos) {
         this.productos = productos;
         fireTableDataChanged();
     }
-    
-    public Producto obtenerProducto(int fila){
+
+    public Producto obtenerProducto(int fila) {
         return productos.get(fila);
     }
-    
+
     @Override
-    public boolean isCellEditable(int fila, int columna){
+    public boolean isCellEditable(int fila, int columna) {
         return false;
     }
-
 }

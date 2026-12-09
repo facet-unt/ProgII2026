@@ -13,11 +13,11 @@ import pedidos.modelos.Pedido;
  * @author Usuario
  */
 public class VentanaPedidos extends javax.swing.JDialog {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPedidos.class.getName());
 
     private IControladorPedidos controlador;
-    
+
     /**
      * Creates new form VentanaPedidos
      */
@@ -25,10 +25,9 @@ public class VentanaPedidos extends javax.swing.JDialog {
         super(ventanaPadre, esModal);
         initComponents();
         tablaPedidos.getTableHeader().setReorderingAllowed(false);
-
     }
-    
-    public void asignarControlador(IControladorPedidos controlador){
+
+    public void asignarControlador(IControladorPedidos controlador) {
         this.controlador = controlador;
     }
 
@@ -83,8 +82,8 @@ public class VentanaPedidos extends javax.swing.JDialog {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 375, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 138, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 61, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(btnVolver, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnModificar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -128,16 +127,17 @@ public class VentanaPedidos extends javax.swing.JDialog {
         this.controlador.btnVolverClic(evt);
     }//GEN-LAST:event_btnVolverClic
 
-    public Pedido obtenerPedidoSeleccionado(){
+    public Pedido obtenerPedidoSeleccionado() {
         int filaSeleccionada = tablaPedidos.getSelectedRow();
         if (filaSeleccionada < 0) {
             return null;
         }
-        ModeloTablaPedidos modelo = (ModeloTablaPedidos)tablaPedidos.getModel();
+        ModeloTablaPedidos modelo = (ModeloTablaPedidos) tablaPedidos.getModel();
         return modelo.obtenerPedido(filaSeleccionada);
     }
-    public void asignarModeloTablaPedidos(ModeloTablaPedidos modelo){
-     tablaPedidos.setModel(modelo);
+
+    public void asignarModeloTablaPedidos(ModeloTablaPedidos modelo) {
+        tablaPedidos.setModel(modelo);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

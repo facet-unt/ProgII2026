@@ -348,7 +348,7 @@ public class GestorProductos implements IGestorProductos {
      * caso contrario
      */
     private boolean descripcionInvalida(String descripcion) {
-        if (descripcion == null || descripcion.trim().isEmpty()) {
+        if (descripcion == null || descripcion.trim().isEmpty() || descripcion.length() < 3) {
             return true;
         }
 
@@ -367,7 +367,7 @@ public class GestorProductos implements IGestorProductos {
      * caso contrario
      */
     private boolean precioInvalido(float precio) {
-        return precio <= 0;
+        return (precio <= 0 || precio >= 1000000);
     }
 
     /**

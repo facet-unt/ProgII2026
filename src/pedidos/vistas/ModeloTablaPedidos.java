@@ -14,7 +14,8 @@ import productos.modelos.Producto;
  *
  * @author Usuario
  */
-public class ModeloTablaPedidos extends AbstractTableModel{
+public class ModeloTablaPedidos extends AbstractTableModel {
+
     List<Pedido> pedidos;
     List<String> columnas = new ArrayList<>();
 
@@ -26,12 +27,12 @@ public class ModeloTablaPedidos extends AbstractTableModel{
         columnas.add("Cliente");
         columnas.add("Estado");
     }
-    
-    @Override 
-    public boolean isCellEditable(int row, int column) { 
-        return false; 
+
+    @Override
+    public boolean isCellEditable(int row, int column) {
+        return false;
     }
-    
+
     @Override
     public int getRowCount() {
         return this.pedidos.size();
@@ -51,23 +52,27 @@ public class ModeloTablaPedidos extends AbstractTableModel{
     public Object getValueAt(int fila, int columna) {
         Pedido pedidoObtenido = pedidos.get(fila);
         switch (columna) {
-            case 0: return pedidoObtenido.verNumero();
-            case 1: return pedidoObtenido.verFecha();
-            case 2: return pedidoObtenido.verHora();
-            case 3: return pedidoObtenido.verUnCliente();
-            case 4: return pedidoObtenido.verEstado();
+            case 0:
+                return pedidoObtenido.verNumero();
+            case 1:
+                return pedidoObtenido.verFechaFormateada();
+            case 2:
+                return pedidoObtenido.verHoraFormateada();
+            case 3:
+                return pedidoObtenido.verUnCliente();
+            case 4:
+                return pedidoObtenido.verEstado();
             default:
                 throw new IndexOutOfBoundsException("la columna " + columna + " no existe.");
         }
     }
-    
-    public Pedido obtenerPedido(int fila){
+
+    public Pedido obtenerPedido(int fila) {
         return this.pedidos.get(fila);
     }
-    
-    public void actualizarTabla(List<Pedido> pedidos){
+
+    public void actualizarTabla(List<Pedido> pedidos) {
         this.pedidos = pedidos;
         fireTableDataChanged();
-    } 
-    
+    }
 }

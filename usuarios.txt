@@ -5,3 +5,4 @@ RosJu14_@hotmail.com;Juarez;Rossana;CLIENTE;123
 batman1999@gmail.com;Rodriguez;antonella;EMPLEADO;HOLA
 AbJose2015@hotmail.com;Sanchez Abdo;Jose;ENCARGADO;6789
 Caro@gmail.com;peralta;Caro;CLIENTE;4587
+Sh@gmail.com;aCSAC;CSAC;CLIENTE;1234

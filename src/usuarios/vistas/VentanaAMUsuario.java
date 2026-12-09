@@ -14,9 +14,10 @@ import usuarios.modelos.Perfil;
  * @author Usuario
  */
 public class VentanaAMUsuario extends javax.swing.JDialog {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaAMUsuario.class.getName());
     private IControladorAMUsuario controlador;
+
     /**
      * Creates new form VentanaAMUsuario
      */
@@ -24,15 +25,16 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
         super(ventanaPadre, esModal);
         initComponents();
     }
-    
+
     public VentanaAMUsuario(java.awt.Dialog ventanaPadre, boolean esModal) {
-    super(ventanaPadre, esModal);
-    initComponents();
-}
-    
-    public void asignarControlador(IControladorAMUsuario controlador){
+        super(ventanaPadre, esModal);
+        initComponents();
+    }
+
+    public void asignarControlador(IControladorAMUsuario controlador) {
         this.controlador = controlador;
     }
+
     public String verCorreo() {
         return this.txtCorreo.getText();
     }
@@ -208,7 +210,7 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtClaveActionPerformed
 
-    private void comboPerfilesSeleccion(java.awt.event.ActionEvent evt) {                                        
+    private void comboPerfilesSeleccion(java.awt.event.ActionEvent evt) {
         if (this.controlador != null) {
             this.controlador.comboPerfilesSeleccion(evt);
         }

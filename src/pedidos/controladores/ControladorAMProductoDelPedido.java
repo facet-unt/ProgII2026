@@ -12,16 +12,19 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import pedidos.modelos.ProductoDelPedido;
 import pedidos.vistas.VentanaAMProductoDelPedido;
+import productos.modelos.Estado;
 import productos.modelos.GestorProductos;
 import productos.modelos.Producto;
 
 public class ControladorAMProductoDelPedido implements IControladorAMProductoDelPedido {
 
+    public static final String PRODUCTO_NO_DISPONIBLE = "El producto no se encuentra disponible";
+
     private VentanaAMProductoDelPedido ventana;
     private List<ProductoDelPedido> productosDelPedido;
     private ProductoDelPedido productoAModificar;
 
-    public ControladorAMProductoDelPedido(Dialog ventanaPadre, List<ProductoDelPedido> productosDelPedido,ProductoDelPedido productoAModificar) {
+    public ControladorAMProductoDelPedido(Dialog ventanaPadre, List<ProductoDelPedido> productosDelPedido, ProductoDelPedido productoAModificar) {
         this.productosDelPedido = productosDelPedido;
         this.productoAModificar = productoAModificar;
 
@@ -51,7 +54,7 @@ public class ControladorAMProductoDelPedido implements IControladorAMProductoDel
     public void btnAceptarClic(ActionEvent evt) {
         Producto producto = this.ventana.obtenerProductoSeleccionado();
         if (producto == null) {
-            JOptionPane.showMessageDialog(this.ventana, "Debe seleccionar un producto",TITULO_VENTANA,JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this.ventana, "Debe seleccionar un producto", TITULO_VENTANA, JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -59,11 +62,16 @@ public class ControladorAMProductoDelPedido implements IControladorAMProductoDel
         try {
             cantidad = Integer.parseInt(this.ventana.obtenerCantidad().trim());
             if (cantidad <= 0) {
-                JOptionPane.showMessageDialog(this.ventana,ERROR_CANTIDAD,TITULO_VENTANA,JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this.ventana, ERROR_CANTIDAD, TITULO_VENTANA, JOptionPane.WARNING_MESSAGE);
                 return;
             }
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this.ventana,ERROR_CANTIDAD,TITULO_VENTANA, JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this.ventana, ERROR_CANTIDAD, TITULO_VENTANA, JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (producto.verEstado() == Estado.NO_DISPONIBLE) {
+            JOptionPane.showMessageDialog(this.ventana, PRODUCTO_NO_DISPONIBLE, TITULO_VENTANA, JOptionPane.WARNING_MESSAGE);
             return;
         }
 

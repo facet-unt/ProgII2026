@@ -13,19 +13,19 @@ import javax.swing.JOptionPane;
  * @author estudiante
  */
 public class VentanaPrincipal extends JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
     private IControladorPrincipal controlador;
-    
+
     /**
      * Creates new form VentanaPrincipal
      */
     public VentanaPrincipal() {
         initComponents();
     }
-    
-    public void asignarControlador(IControladorPrincipal controlador){
+
+    public void asignarControlador(IControladorPrincipal controlador) {
         this.controlador = controlador;
     }
 
@@ -106,8 +106,10 @@ public class VentanaPrincipal extends JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     /**
-     * Metodo del botón Salir. Al hacer clic sobre el boton finaliza ejecucion de la aplicacion.
-     * @param evt 
+     * Metodo del botón Salir. Al hacer clic sobre el boton finaliza ejecucion
+     * de la aplicacion.
+     *
+     * @param evt
      */
     private void btnSalirClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirClic
         controlador.btnSalirClic(evt);

@@ -22,7 +22,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
 
     private VentanaUsuarios ventana;
     private IGestorUsuarios gestorUsuarios;
-    private ModeloTablaUsuarios modelo;    
+    private ModeloTablaUsuarios modelo;
 
     public ControladorUsuarios(Frame ventanaPadre) {
         gestorUsuarios = GestorUsuarios.instanciar();
@@ -32,11 +32,8 @@ public class ControladorUsuarios implements IControladorUsuarios {
         this.ventana.setResizable(false);
         this.modelo = new ModeloTablaUsuarios(this.gestorUsuarios.verUsuarios());
         this.ventana.asignarModeloTablaUsuarios(this.modelo);
-      
-        
         this.ventana.setLocationRelativeTo(null);
         this.ventana.setVisible(true);
-       
     }
 
     @Override
@@ -66,7 +63,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
             JOptionPane.showMessageDialog(this.ventana, "Debe seleccionar un usuario para modificar", TITULO_VENTANA, JOptionPane.WARNING_MESSAGE);
             return;
         }
-        
+
         IControladorAMUsuario controlador = new ControladorAMUsuario(this.ventana, elegido);
         btnBuscarClic(null);
     }
@@ -79,7 +76,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
             return;
         }
 
-        int opcion = JOptionPane.showConfirmDialog(this.ventana, MENSAJE_CONFIRMACION,TITULO_VENTANA,JOptionPane.YES_NO_OPTION);
+        int opcion = JOptionPane.showConfirmDialog(this.ventana, MENSAJE_CONFIRMACION, TITULO_VENTANA, JOptionPane.YES_NO_OPTION);
 
         if (opcion == JOptionPane.YES_OPTION) {
             String resultado = this.gestorUsuarios.borrarUsuario(elegido);
