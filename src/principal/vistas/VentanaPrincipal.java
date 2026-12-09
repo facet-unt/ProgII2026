@@ -112,9 +112,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         panelCentral.setName(""); // NOI18N
 
         jLabel_Imagen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/media/Dios trajo vino.jpg"))); // NOI18N
-        jLabel_Imagen.setMaximumSize(new java.awt.Dimension(490, 300));
-        jLabel_Imagen.setMinimumSize(new java.awt.Dimension(490, 300));
-        jLabel_Imagen.setPreferredSize(new java.awt.Dimension(1000, 350));
+        jLabel_Imagen.setMaximumSize(new java.awt.Dimension(490, 440));
+        jLabel_Imagen.setMinimumSize(new java.awt.Dimension(490, 350));
+        jLabel_Imagen.setPreferredSize(new java.awt.Dimension(1000, 500));
 
         javax.swing.GroupLayout panelCentralLayout = new javax.swing.GroupLayout(panelCentral);
         panelCentral.setLayout(panelCentralLayout);
@@ -122,12 +122,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             panelCentralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelCentralLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel_Imagen, javax.swing.GroupLayout.PREFERRED_SIZE, 500, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jLabel_Imagen, javax.swing.GroupLayout.PREFERRED_SIZE, 450, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         panelCentralLayout.setVerticalGroup(
             panelCentralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel_Imagen, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(jLabel_Imagen, javax.swing.GroupLayout.PREFERRED_SIZE, 250, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
