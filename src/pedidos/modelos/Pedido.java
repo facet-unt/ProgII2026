@@ -103,10 +103,13 @@ public class Pedido {
         this.cliente = cliente;
         this.fechaYHora = fechaYHora;
         this.estado = Estado.CREADO;
-        this.ProductoDelPedido = pdp;
+        this.ProductoDelPedido = new ArrayList<>(pdp);
         
     }
     
+    public void asignarProductosDelPedido(List<ProductoDelPedido> pdp) {
+        this.ProductoDelPedido = new ArrayList<>(pdp);
+    }
     
     
 }

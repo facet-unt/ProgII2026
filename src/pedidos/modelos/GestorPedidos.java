@@ -21,7 +21,7 @@ public class GestorPedidos implements IGestorPedidos
 {
     List<Pedido> pedidos = new ArrayList<>();
     private static GestorPedidos gestorP;
-    private static int numero=0;
+    private static int numero = 1;
     
     public static GestorPedidos instanciar()
     {
@@ -85,21 +85,30 @@ public class GestorPedidos implements IGestorPedidos
         {
             return ERROR_ESTADO;
         }
-        if (pedidoAModificar.verEstado().equals(Estado.CREADO)) 
-        {
+        if (pedidoAModificar.verEstado().equals(Estado.CREADO)) {
             pedidoAModificar.asignarEstado(Estado.PROCESANDO);
-        }
-        if(pedidoAModificar.verEstado().equals(Estado.PROCESANDO))
-        {
+        } 
+        else if (pedidoAModificar.verEstado().equals(Estado.PROCESANDO)) {
             pedidoAModificar.asignarEstado(Estado.ENTREGADO);
         }
         return EXITO;
-        
     }
 
-      public String modificarPedido(Pedido pedidoAModificar, List<ProductoDelPedido> productosDelPedido, Estado estado){
-          return null;
-      }
+    public String modificarPedido(Pedido pedidoAModificar, List<ProductoDelPedido> productosDelPedido, Estado estado)
+    {
+        if (pedidoAModificar == null || !pedidos.contains(pedidoAModificar)) {
+            return PEDIDO_INEXISTENTE;
+        }
+        if (productosDelPedido == null || productosDelPedido.isEmpty()) {
+            return ERROR_PRODUCTOS_DEL_PEDIDO;
+        }
+        if (estado == null) {
+            return ERROR_ESTADO;
+        }
+        pedidoAModificar.asignarProductosDelPedido(productosDelPedido);
+        pedidoAModificar.asignarEstado(estado);
+        return EXITO;
+    }
     public List<Pedido> verPedidos()
     {
         List<Pedido> orden = new ArrayList<>(pedidos);
@@ -150,6 +159,9 @@ public class GestorPedidos implements IGestorPedidos
     @Override
     public Pedido obtenerPedido(Integer numero)
     {
+        if(numero == null){
+            return null;
+        }
         for (Pedido p : pedidos) 
         {
             if (p.verNumero() == numero) 
@@ -163,17 +175,14 @@ public class GestorPedidos implements IGestorPedidos
     @Override
     public String cancelarPedido(Pedido pedido)
     {
-        if (pedidos.contains(pedido)) 
-        {
-            for (Pedido p : pedidos) 
-            {
-                if (p.equals(pedido)) 
-                {
-                    p.verCliente().cancelarPedido(pedido);
-                    return EXITO;
-                }
-            }
+        if (pedido == null || !pedidos.contains(pedido)){
+            return PEDIDO_INEXISTENTE;
         }
-        return PEDIDO_INEXISTENTE;
+        if (pedido.verEstado() != Estado.CREADO){
+            return ERROR_CANCELAR;
+        }
+        pedido.verCliente().cancelarPedido(pedido);
+        pedidos.remove(pedido);
+        return EXITO;
     }
 }

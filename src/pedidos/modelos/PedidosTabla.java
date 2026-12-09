@@ -4,11 +4,10 @@
  */
 package pedidos.modelos;
 
-import usuarios.controladores.*;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
-import usuarios.modelos.Usuario;
+
 
 /**
  *
@@ -19,7 +18,7 @@ public class PedidosTabla extends AbstractTableModel{
     private final String [] columnas = {"Número", "Fecha", "Hora", "Cliente", "Estado"};
     private final List<Pedido> pedidos = new ArrayList<>(); 
     
-    public void verUsuarios(List<Pedido> nuevoPedido) {
+    public void verPedidos(List<Pedido> nuevoPedido) {
         this.pedidos.clear();
         if (nuevoPedido != null) {
             this.pedidos.addAll(nuevoPedido);
@@ -27,7 +26,7 @@ public class PedidosTabla extends AbstractTableModel{
         fireTableDataChanged();
     }
 
-    public Pedido asignarUsuario(int rowIndex) {
+    public Pedido asignarPedidos(int rowIndex) {
         if (rowIndex >= 0 && rowIndex < this.pedidos.size()) {
             return this.pedidos.get(rowIndex);
         }
@@ -51,7 +50,7 @@ public class PedidosTabla extends AbstractTableModel{
             case 0 -> p.verNumero();
             case 1 -> p.verFecha();
             case 2 -> p.verHora();
-            case 3 -> p.verCliente();
+            case 3 -> p.verCliente().verApellido() + ", " + p.verCliente().verNombre();
             case 4 -> p.verEstado();
             default -> null;
         };
