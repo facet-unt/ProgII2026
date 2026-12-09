@@ -25,24 +25,6 @@ public class GestorProductos implements IGestorProductos {
     private static GestorProductos instancia;
     private List<Producto> productos;
 
-    public static final String EXITO = "Producto creado/modificado con éxito";
-
-    public static final String ERROR_CODIGO = "El código del producto es incorrecto";
-
-    public static final String ERROR_DESCRIPCION = "La descripción del producto es incorrecta";
-
-    public static final String ERROR_PRECIO = "El precio del producto es incorrecto";
-
-    public static final String ERROR_CATEGORIA = "La categoría del producto es incorrecta";
-
-    public static final String ERROR_ESTADO = "El estado del producto es incorrecto";
-
-    public static final String PRODUCTOS_DUPLICADOS = "Ya existe un producto con ese código";
-
-    public static final String VALIDACION_EXITO = "Los datos del producto son correctos";
-
-    public static final String PRODUCTO_INEXISTENTE = "No existe el producto especificado";
-
     private static final String ARCHIVO_PRODUCTOS = "productos.txt";
 
     private static final String SEPARADOR = ";";
@@ -66,37 +48,43 @@ public class GestorProductos implements IGestorProductos {
         }
     }
 
-    private void cargarProductos() {
-        File archivo = new File(ARCHIVO_PRODUCTOS);
+    
+private void cargarProductos() {
+    File archivo = new File(ARCHIVO_PRODUCTOS);
 
-        try (BufferedReader lector = new BufferedReader(new FileReader(archivo))) {
-            String linea;
+    try (BufferedReader lector = new BufferedReader(new FileReader(archivo))) {
+        String linea;
 
-            while ((linea = lector.readLine()) != null) {
-                String[] datos = linea.split(SEPARADOR);
+        while ((linea = lector.readLine()) != null) {
+
+            try {
+                String[] datos = linea.split(SEPARADOR, -1);
+
                 if (datos.length != 5) {
                     throw new IllegalArgumentException();
                 }
 
                 int codigo = Integer.parseInt(datos[0]);
 
-                if (codigo <= 0) {
+                if (codigo <= 0 || obtenerProducto(codigo) != null) {
                     throw new IllegalArgumentException();
                 }
 
-                if (obtenerProducto(codigo) != null) {
-                    throw new IllegalArgumentException();
-                }
                 String descripcion = datos[1];
-                if (descripcion == null || descripcion.isEmpty()) {
+
+                if (descripcion.isEmpty()) {
                     throw new IllegalArgumentException();
                 }
+
                 Categoria categoria = Categoria.desdeDescripcion(datos[2]);
                 Estado estado = Estado.desdeDescripcion(datos[3]);
+
                 if (categoria == null || estado == null) {
                     throw new IllegalArgumentException();
                 }
+
                 float precio = Float.parseFloat(datos[4]);
+
                 if (precio <= 0) {
                     throw new IllegalArgumentException();
                 }
@@ -105,14 +93,18 @@ public class GestorProductos implements IGestorProductos {
                         codigo, descripcion, categoria, estado, precio);
 
                 productos.add(producto);
+
+            } catch (IllegalArgumentException e) {
+                System.out.println(LECTURA_ERROR);
             }
-
-            System.out.println(LECTURA_OK);
-
-        } catch (IOException | IllegalArgumentException e) {
-            System.out.println(LECTURA_ERROR);
         }
+
+        System.out.println(LECTURA_OK);
+
+    } catch (IOException e) {
+        System.out.println(LECTURA_ERROR);
     }
+}
 
     public static GestorProductos instanciar() {
         if (instancia == null) {
@@ -126,8 +118,10 @@ public class GestorProductos implements IGestorProductos {
     }
 
     private boolean validarDescripcion(String descripcion) {
-        return descripcion != null && !descripcion.isEmpty();
-    }
+    return descripcion != null
+            && !descripcion.isEmpty()
+            && !descripcion.contains(SEPARADOR);
+}
 
     private boolean validarPrecio(float precio) {
         return precio > 0;

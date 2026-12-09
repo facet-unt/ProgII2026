@@ -5,6 +5,10 @@
 package usuarios.vistas;
 import interfaces.IControladorAMUsuario;
 import usuarios.modelos.Perfil;
+import usuarios.modelos.Usuario;
+import usuarios.modelos.Cliente;
+import usuarios.modelos.Empleado;
+import usuarios.modelos.Encargado;
 
 
 /**
@@ -19,13 +23,12 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
     /**
      * Creates new form VentanaAMUsuario
      */
-    public VentanaAMUsuario(java.awt.Frame parent, boolean modal,
+   public VentanaAMUsuario(java.awt.Dialog parent, boolean modal,
         IControladorAMUsuario controlador) {
     super(parent, modal);
     initComponents();
     this.controlador = controlador;
 }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -71,7 +74,7 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
         btnCancelar.setText("Cancelar");
         btnCancelar.addActionListener(this::btnCancelarActionPerformed);
 
-        comboPerfiles.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        comboPerfiles.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "CLIENTE", "EMPLEADO", "ENCARGADO" }));
         comboPerfiles.addActionListener(this::comboPerfilesActionPerformed);
 
         jLabel1.setText("Repetir clave:");
@@ -130,7 +133,6 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(Apellido)
                         .addComponent(txtApellido, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(Nombre)
                     .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -142,7 +144,7 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(Clave)
                     .addComponent(txtClave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 44, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 62, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
                     .addComponent(txtRepetirClave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -195,7 +197,7 @@ controlador.comboPerfilesSeleccion(evt);        // TODO add your handling code h
             public void run() {
                 
                 VentanaAMUsuario dialog = new VentanaAMUsuario(
-    new javax.swing.JFrame(), true, null);
+    new javax.swing.JDialog(), true, null);
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent e) {
@@ -226,7 +228,25 @@ public String obtenerClaveRepetida() {
     return new String(txtRepetirClave.getPassword());
 }
 public Perfil obtenerPerfil() {
-    return (Perfil) comboPerfiles.getSelectedItem();
+    return usuarios.modelos.Perfil.valueOf(
+        comboPerfiles.getSelectedItem().toString()
+    );
+}
+public void cargarUsuario(Usuario usuario) {
+    txtCorreo.setText(usuario.verCorreo());
+    txtApellido.setText(usuario.verApellido());
+    txtNombre.setText(usuario.verNombre());
+
+    if (usuario instanceof Cliente) {
+        comboPerfiles.setSelectedItem("CLIENTE");
+    } else if (usuario instanceof Empleado) {
+        comboPerfiles.setSelectedItem("EMPLEADO");
+    } else if (usuario instanceof Encargado) {
+        comboPerfiles.setSelectedItem("ENCARGADO");
+    }
+
+    txtCorreo.setEditable(false);
+    comboPerfiles.setEnabled(false);
 }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
