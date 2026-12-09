@@ -4,6 +4,7 @@
  */
 package usuarios.controladores;
 
+import usuarios.modelos.UsuariosTabla;
 import interfaces.IControladorUsuarios;
 import interfaces.IGestorUsuarios;
 import java.awt.event.ActionEvent;

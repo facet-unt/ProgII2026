@@ -5,7 +5,7 @@
 package usuarios.vistas;
 
 import interfaces.IControladorUsuarios;
-import usuarios.controladores.UsuariosTabla;
+import usuarios.modelos.UsuariosTabla;
 import usuarios.modelos.Usuario;
 
 /**
@@ -15,7 +15,6 @@ import usuarios.modelos.Usuario;
 public class VentanaUsuarios extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaUsuarios.class.getName());
-    private UsuariosTabla tablaUsuarios = new UsuariosTabla();
     private final IControladorUsuarios cu;
     /**
      * Creates new form VentanaUsuarios

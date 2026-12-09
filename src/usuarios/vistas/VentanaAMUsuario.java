@@ -108,6 +108,7 @@ public void deshabilitarParaModificar() {
         txtApellido.addActionListener(this::txtApellidoActionPerformed);
 
         comboPerfil.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        comboPerfil.addActionListener(this::comboPerfilActionPerformed);
 
         btnCancelar.setText("Cancelar");
         btnCancelar.addActionListener(this::btnCancelarActionPerformed);
@@ -198,6 +199,10 @@ public void deshabilitarParaModificar() {
     private void txtApellidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtApellidoActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtApellidoActionPerformed
+
+    private void comboPerfilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboPerfilActionPerformed
+        cu.comboPerfilesSeleccion(evt);
+    }//GEN-LAST:event_comboPerfilActionPerformed
 
     /**
      * @param args the command line arguments
