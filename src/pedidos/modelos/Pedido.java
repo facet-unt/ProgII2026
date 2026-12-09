@@ -11,38 +11,48 @@ import productos.modelos.Producto;
 /**
  * Representa una orden o pedido realizado por un cliente en el sistema.
  * <p>
- * Contiene el número identificador, la fecha y hora de emisión, el estado
- * del procesamiento, el cliente que lo solicitó y la lista de productos del pedido.
+ * Contiene el número identificador, la fecha y hora de emisión, el estado del
+ * procesamiento, el cliente que lo solicitó y la lista de productos del pedido.
  *
  * @author foxeen
  */
 public class Pedido {
 
-    /** Número identificador único del pedido. */
+    /**
+     * Número identificador único del pedido.
+     */
     private int numero;
 
-    /** Fecha y hora exacta de registro del pedido. */
+    /**
+     * Fecha y hora exacta de registro del pedido.
+     */
     private final LocalDateTime fechaYHora;
 
-    /** Estado actual de avance o procesamiento del pedido. */
+    /**
+     * Estado actual de avance o procesamiento del pedido.
+     */
     private Estado estado;
 
-    /** Cliente que realizó la solicitud del pedido. */
+    /**
+     * Cliente que realizó la solicitud del pedido.
+     */
     private Cliente cliente;
 
-    /** Lista con los renglones de productos y cantidades asociadas al pedido. */
+    /**
+     * Lista con los renglones de productos y cantidades asociadas al pedido.
+     */
     private List<ProductoDelPedido> ProductoDelPedido = new ArrayList<>();
-    
+
     //====================================
     //      Constructor de Pedido
     //====================================
-
     /**
-     * Construye un nuevo pedido inicializando sus datos e iniciando su estado en {@link Estado#CREADO}.
+     * Construye un nuevo pedido inicializando sus datos e iniciando su estado
+     * en {@link Estado#CREADO}.
      *
      * @param numero número único identificador del pedido
      * @param fechaYHora fecha y hora de emisión del pedido
-     * @param pdp lista de renglones con los productos y sus cantidades 
+     * @param pdp lista de renglones con los productos y sus cantidades
      * @param cliente instancia de {@link Cliente} que realiza la compra
      */
     public Pedido(int numero, LocalDateTime fechaYHora, List<ProductoDelPedido> pdp, Cliente cliente) {
@@ -52,11 +62,10 @@ public class Pedido {
         this.estado = Estado.CREADO;
         this.ProductoDelPedido = pdp;
     }
-    
+
     //====================================
     //      Métodos Get de Pedido
     //====================================
-
     /**
      * Obtiene el cliente asociado a este pedido.
      *
@@ -69,7 +78,9 @@ public class Pedido {
     /**
      * Obtiene el estado actual del pedido.
      *
-     * @return constante de {@link Estado} (ej. {@link Estado#CREADO}, {@link Estado#PROCESANDO} o {@link Estado#ENTREGADO})
+     * @return constante de {@link Estado} (ej.
+     * {@link Estado#CREADO}, {@link Estado#PROCESANDO} o
+     * {@link Estado#ENTREGADO})
      */
     public Estado verEstado() {
         return estado;
@@ -110,11 +121,10 @@ public class Pedido {
     public List<ProductoDelPedido> verProductoDelPedido() {
         return ProductoDelPedido;
     }
-    
+
     // =======================================
     //        Métodos Set de Pedido
     // =======================================
-
     /**
      * Asigna un cliente al pedido.
      *
@@ -143,33 +153,31 @@ public class Pedido {
     }
 
     /**
-     * Agrega un producto con su cantidad al pedido o actualiza su cantidad si ya existía.
+     * Agrega un producto con su cantidad al pedido o actualiza su cantidad si
+     * ya existía.
      *
      * @param cantidad cantidad de unidades solicitadas
      * @param p instancia de {@link Producto} a incorporar o actualizar
      */
     public void asignarProductoDelPedido(int cantidad, Producto p) {
         ProductoDelPedido pdp = new ProductoDelPedido(p, cantidad);
-        if(!this.ProductoDelPedido.contains(pdp)){
+        if (!this.ProductoDelPedido.contains(pdp)) {
             this.ProductoDelPedido.add(pdp);
-        }
-        else{
+        } else {
             this.ProductoDelPedido.set(this.ProductoDelPedido.indexOf(pdp), pdp);
         }
     }
-    
-    
+
     /**
      * Reemplaza la lista de productos del pedido por una copia de la lista
      * indicada.
      *
-     * @param pdp nueva lista de {@link ProductoDelPedido} asociada al
-     * pedido
+     * @param pdp nueva lista de {@link ProductoDelPedido} asociada al pedido
      */
     public void asignarProductosDelPedido(List<ProductoDelPedido> pdp) {
         this.ProductoDelPedido = new ArrayList<>(pdp);
     }
-    
+
     /**
      * Calcula el código hash tomando como base el número del pedido.
      *
@@ -185,10 +193,12 @@ public class Pedido {
     /**
      * Compara este pedido con otro objeto para verificar su igualdad.
      * <p>
-     * Dos pedidos se consideran iguales si comparten el mismo {@code numero} de pedido.
+     * Dos pedidos se consideran iguales si comparten el mismo {@code numero} de
+     * pedido.
      *
      * @param obj objeto con el cual comparar
-     * @return {@code true} si ambos pedidos tienen el mismo número; {@code false} en caso contrario
+     * @return {@code true} si ambos pedidos tienen el mismo número;
+     * {@code false} en caso contrario
      */
     @Override
     public boolean equals(Object obj) {
@@ -204,14 +214,13 @@ public class Pedido {
         final Pedido other = (Pedido) obj;
         return this.numero == other.numero;
     }
-    
+
     // ====================================
     //       Salida y Representación
     // ====================================
-
     /**
-     * Muestra por consola el comprobante detallado del pedido,
-     * incluyendo cabecera, datos del cliente y los productos solicitados.
+     * Muestra por consola el comprobante detallado del pedido, incluyendo
+     * cabecera, datos del cliente y los productos solicitados.
      */
     public void mostrar() {
         System.out.printf("\nNro: %d                    Estado: %s", numero, estado);
@@ -219,11 +228,10 @@ public class Pedido {
         System.out.println("Cliente: " + this.cliente.verApellido() + ", " + this.cliente.verNombre());
         System.out.println("      Producto                                                Cantidad");
         System.out.println("================================================================================");
-        for(ProductoDelPedido pido: ProductoDelPedido){
+        for (ProductoDelPedido pido : ProductoDelPedido) {
             pido.mostrar();
         }
         System.out.printf("\n\n");
     }
 
-    
 }

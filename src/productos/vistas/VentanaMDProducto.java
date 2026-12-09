@@ -15,23 +15,25 @@ import productos.modelos.ModeloComboEstados;
 import productos.modelos.Producto;
 
 public class VentanaMDProducto extends JDialog {
+
     private IControladorAMProducto controlador;
     private final ModeloComboCategorias mcc = new ModeloComboCategorias();
     private final ModeloComboEstados mce = new ModeloComboEstados();
+
     /**
      * Constructor
+     *
      * @param ventanaPadre ventana padre (VentanaUsuarios en este caso)
      */
     public VentanaMDProducto(Dialog ventanaPadre) {
         super(ventanaPadre, true);
         initComponents();
-     
-        this.comboCategorias.setModel(mcc);      
+
+        this.comboCategorias.setModel(mcc);
         this.comboEstado.setModel(mce);
 
     }
-    
-      
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -166,7 +168,7 @@ public class VentanaMDProducto extends JDialog {
         }
     }//GEN-LAST:event_btnGuardarClic
 
-    public Map<String, Object> verDatos(){
+    public Map<String, Object> verDatos() {
         Map<String, Object> datos = new HashMap<>();
         datos.put("descripcion", this.txtDescripcion.getText().trim());
         datos.put("precio", this.txtPrecio.getText().trim());
@@ -174,21 +176,21 @@ public class VentanaMDProducto extends JDialog {
         datos.put("estado", ((ModeloComboEstados) this.comboEstado.getModel()).obtenerEstado());
         return datos;
     }
-    
-    public void asignarControlador(IControladorAMProducto controlador){
+
+    public void asignarControlador(IControladorAMProducto controlador) {
         this.controlador = controlador;
     }
-    
+
     public void cargarProducto(Producto p) {
-      if (p != null) {
-          this.txtCodigo.setText(String.valueOf(p.verCodigo()));
-          this.txtCodigo.setEditable(false);
-          this.txtDescripcion.setText(p.verDescripcion());
-          this.txtPrecio.setText(String.valueOf(p.verPrecio()));
-          this.comboCategorias.setSelectedItem(p.verCategoria());
-          this.comboEstado.setSelectedItem(p.verEstado());
-      }
-  }
+        if (p != null) {
+            this.txtCodigo.setText(String.valueOf(p.verCodigo()));
+            this.txtCodigo.setEnabled(false);
+            this.txtDescripcion.setText(p.verDescripcion());
+            this.txtPrecio.setText(String.valueOf(p.verPrecio()));
+            this.comboCategorias.setSelectedItem(p.verCategoria());
+            this.comboEstado.setSelectedItem(p.verEstado());
+        }
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnGuardar;

@@ -10,12 +10,12 @@ import javax.swing.JTextField;
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
-
 /**
  *
  * @author foxeen
  */
 public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
+
     private IControladorAMProductoDelPedido controladorAMProductoDelPedido;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaAMProductoDelPedido.class.getName());
 
@@ -23,20 +23,20 @@ public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
      * Creates new form VentanaAMProductoDelPedido
      */
     public VentanaAMProductoDelPedido(JDialog parent, IControladorAMProductoDelPedido controladorAMProductoDelPedido) {
-        super(parent,true);
+        super(parent, true);
         this.controladorAMProductoDelPedido = controladorAMProductoDelPedido;
         this.setTitle(TITULO_VENTANA);
         initComponents();
     }
-    
-    public JComboBox verComboProductos(){
+
+    public JComboBox verComboProductos() {
         return this.comboProductos;
     }
-    
-    public JTextField verTxtCantidad(){
+
+    public JTextField verTxtCantidad() {
         return this.txtCantidad;
     }
-    
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -118,8 +118,6 @@ public class VentanaAMProductoDelPedido extends javax.swing.JDialog {
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         this.controladorAMProductoDelPedido.btnCancelarClic(evt);
     }//GEN-LAST:event_btnCancelarActionPerformed
-
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAceptar;

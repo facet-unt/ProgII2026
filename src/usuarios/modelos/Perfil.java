@@ -11,38 +11,45 @@ package usuarios.modelos;
  * @author homep
  */
 public enum Perfil {
-    
-    /** Perfil correspondiente a un {@link Cliente}. */
-    CLIENTE("cliente"),
-    
-    /** Perfil correspondiente a un {@link Empleado}. */
-    EMPLEADO("empleado"),
-    
-    /** Perfil correspondiente a un {@link Encargado}. */
-    ENCARGADO("encargado");
-    
-    /** Descripción legible asociada al perfil. */
+
+    /**
+     * Perfil correspondiente a un {@link Cliente}.
+     */
+    CLIENTE("Cliente"),
+    /**
+     * Perfil correspondiente a un {@link Empleado}.
+     */
+    EMPLEADO("Empleado"),
+    /**
+     * Perfil correspondiente a un {@link Encargado}.
+     */
+    ENCARGADO("Encargado");
+
+    /**
+     * Descripción legible asociada al perfil.
+     */
     private final String descripcion;
-    
+
     //=========================================
     //     Constructor de Estado del Pedido
     //=========================================
-    
     /**
      * Inicializa la constante del enum con su descripción asociada.
      *
      * @param descripcion nombre legible del perfil
      */
-    Perfil(String descripcion){
+    Perfil(String descripcion) {
         this.descripcion = descripcion;
     }
-    
+
     /**
-     * Busca la constante de {@link Perfil} cuya descripción coincide con el texto
-     * indicado, ignorando mayúsculas, minúsculas y espacios en los extremos.
+     * Busca la constante de {@link Perfil} cuya descripción coincide con el
+     * texto indicado, ignorando mayúsculas, minúsculas y espacios en los
+     * extremos.
      *
      * @param s texto que representa un perfil de usuario
-     * @return constante de {@link Perfil} correspondiente, o {@code null} si no existe coincidencia
+     * @return constante de {@link Perfil} correspondiente, o {@code null} si no
+     * existe coincidencia
      */
     public static Perfil esValido(String s) {
         if (s == null) {
@@ -55,14 +62,14 @@ public enum Perfil {
         }
         return null;
     }
-    
+
     /**
      * Devuelve la descripción legible del perfil.
      *
      * @return texto asociado al perfil
      */
     @Override
-    public String toString(){
+    public String toString() {
         return descripcion;
     }
 }

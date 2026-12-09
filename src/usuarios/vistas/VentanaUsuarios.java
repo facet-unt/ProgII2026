@@ -13,17 +13,20 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 
 public class VentanaUsuarios extends JDialog {
+
     private IControladorUsuarios controladorUsuarios;
+
     /**
      * Constructor
-     * @param ventanaPadre ventana padre 
+     *
+     * @param ventanaPadre ventana padre
      */
-    public VentanaUsuarios(Frame ventanaPadre,IControladorUsuarios controladorUsuarios) {
+    public VentanaUsuarios(Frame ventanaPadre, IControladorUsuarios controladorUsuarios) {
         super(ventanaPadre);
         this.controladorUsuarios = controladorUsuarios;
         initComponents();
     }
-          
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -236,7 +239,7 @@ public class VentanaUsuarios extends JDialog {
     public JTextField verTxtApellido() {
         return this.txtApellido;
     }
-    
+
     public JButton verBtnModificar() {
         return this.btnModificar;
     }

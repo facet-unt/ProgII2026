@@ -10,6 +10,7 @@ import productos.modelos.Producto;
 import usuarios.modelos.Cliente;
 
 public interface IGestorPedidos {
+
     public static final String EXITO = "Pedido creado/moidificado/cancelado con éxito";
     public static final String ERROR_FECHA = "La fecha del pedido es incorrecta";
     public static final String ERROR_HORA = "La hora del pedido es incorrecta";
@@ -20,16 +21,24 @@ public interface IGestorPedidos {
     public static final String PEDIDOS_DUPLICADOS = "Ya existe un pedido con ese numero";
     public static final String PEDIDO_INEXISTENTE = "No existe el pedido especificado";
     public static final String VALIDACION_EXITO = "El pedido tiene los datos correctos";
-    
-    
+
     public String crearPedido(LocalDate fecha, LocalTime hora, List<ProductoDelPedido> productosDelPedido, Cliente cliente);
+
     public Pedido crearPedido(); //explicar la finalidad
+
     public String modificarPedido(Pedido pedidoAModificar, List<ProductoDelPedido> productosDelPedido, Estado estado);
+
     public String cambiarEstado(Pedido pedidoAModificar);
+
     public List<Pedido> verPedidos();
+
     public boolean hayPedidosConEsteCliente(Cliente cliente);
+
     public boolean hayPedidosConEsteProducto(Producto producto);
+
     public String cancelarPedido(Pedido pedido);
+
     public boolean existeEstePedido(Pedido pedido);
-    public Pedido obtenerPedido(Integer numero);    
+
+    public Pedido obtenerPedido(Integer numero);
 }

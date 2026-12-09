@@ -10,14 +10,17 @@ import productos.modelos.GestorProductos;
 import productos.modelos.Producto;
 
 /**
- * Modelo de combo que carga los {@link productos.modelos.Producto productos} disponibles
- * del menú para agregar a un pedido.
+ * Modelo de combo que carga los {@link productos.modelos.Producto productos}
+ * disponibles del menú para agregar a un pedido.
  *
  * @author foxeen
  */
 public class ModeloComboProductos extends DefaultComboBoxModel {
-    
-    /** Inicializa el combo cargando los {@link Producto productos} disponibles del menú. */
+
+    /**
+     * Inicializa el combo cargando los {@link Producto productos} disponibles
+     * del menú.
+     */
     public ModeloComboProductos() {
         IGestorProductos gp = GestorProductos.instanciar();
         for (Producto p : gp.menu()) {
@@ -26,13 +29,13 @@ public class ModeloComboProductos extends DefaultComboBoxModel {
             }
         }
     }
-    
+
     /**
      * Devuelve el {@link Producto} seleccionado actualmente en el combo.
      *
      * @return producto seleccionado
      */
     public Producto obtenerProducto() {
-        return (Producto)this.getSelectedItem();
+        return (Producto) this.getSelectedItem();
     }
 }

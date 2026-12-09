@@ -11,14 +11,17 @@ import usuarios.modelos.GestorUsuarios;
 import usuarios.modelos.Usuario;
 
 /**
- * Modelo de combo que carga los {@link usuarios.modelos.Cliente clientes} registrados
- * para seleccionar el solicitante de un pedido.
+ * Modelo de combo que carga los {@link usuarios.modelos.Cliente clientes}
+ * registrados para seleccionar el solicitante de un pedido.
  *
  * @author tinytuber2
  */
-public class ModeloComboPedido extends DefaultComboBoxModel{
+public class ModeloComboPedido extends DefaultComboBoxModel {
 
-    /** Inicializa el combo cargando todos los {@link Cliente clientes} registrados en el gestor de usuarios. */
+    /**
+     * Inicializa el combo cargando todos los {@link Cliente clientes}
+     * registrados en el gestor de usuarios.
+     */
     public ModeloComboPedido() {
         IGestorUsuarios gu = GestorUsuarios.instanciar();
         for (Usuario u : gu.verUsuarios()) {
@@ -27,14 +30,14 @@ public class ModeloComboPedido extends DefaultComboBoxModel{
             }
         }
     }
-    
+
     /**
      * Devuelve el {@link Cliente} seleccionado actualmente en el combo.
      *
      * @return cliente seleccionado
      */
     public Cliente obtenerCliente() {
-        return (Cliente)this.getSelectedItem();
+        return (Cliente) this.getSelectedItem();
     }
-    
+
 }

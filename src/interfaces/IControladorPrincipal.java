@@ -1,32 +1,37 @@
 package interfaces;
-    
+
 import java.awt.event.ActionEvent;
 
 public interface IControladorPrincipal {
+
     public static final String TITULO_VENTANA = "Bar";
     public static final String MENSAJE_CONFIRMACION = "¿Desea terminar la aplicación?";
-    
+
     /**
      * Acción a ejecutar cuando se selecciona el botón Usuarios
+     *
      * @param evt evento
-     */                        
-    public void btnUsuariosClic(ActionEvent evt); 
-    
+     */
+    public void btnUsuariosClic(ActionEvent evt);
+
     /**
      * Acción a ejecutar cuando se selecciona el botón Productos
+     *
      * @param evt evento
-     */                        
-    public void btnProductosClic(ActionEvent evt); 
-    
+     */
+    public void btnProductosClic(ActionEvent evt);
+
     /**
      * Acción a ejecutar cuando se selecciona el botón Pedidos
+     *
      * @param evt evento
-     */                        
-    public void btnPedidosClic(ActionEvent evt); 
-    
+     */
+    public void btnPedidosClic(ActionEvent evt);
+
     /**
      * Acción a ejecutar cuando se selecciona el botón Cancelar
+     *
      * @param evt evento
-     */                        
-    public void btnSalirClic(ActionEvent evt); 
+     */
+    public void btnSalirClic(ActionEvent evt);
 }

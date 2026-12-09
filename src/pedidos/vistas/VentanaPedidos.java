@@ -15,12 +15,14 @@ import pedidos.modelos.Pedido;
  * @author foxeen
  */
 public class VentanaPedidos extends javax.swing.JDialog {
+
     private IControladorPedidos controlador;
     private ModeloTablaPedidos modeloTabla;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPedidos.class.getName());
 
     /**
      * Creates new form VentanaPedidos
+     *
      * @param parent
      * @param controlador
      */
@@ -139,12 +141,12 @@ public class VentanaPedidos extends javax.swing.JDialog {
     private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
         this.controlador.btnVolverClic(evt);
     }//GEN-LAST:event_btnVolverActionPerformed
-    
+
     public void asignarModeloTabla(ModeloTablaPedidos modelo) {
         this.modeloTabla = modelo;
         tablaPedidos.setModel(modelo);
     }
-    
+
     public ModeloTablaPedidos verModeloTabla() {
         return modeloTabla;
     }
@@ -157,7 +159,6 @@ public class VentanaPedidos extends javax.swing.JDialog {
         int filaModelo = this.tablaPedidos.convertRowIndexToModel(filaVista);
         return modeloTabla.getPedidoEnFila(filaModelo);
     }
-  
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;

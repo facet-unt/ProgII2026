@@ -28,20 +28,22 @@ import productos.vistas.VentanaNWProducto;
 import usuarios.modelos.Cliente;
 
 /**
- * Controlador encargado de gestionar la {@link VentanaAMPedido} para el alta
- * y la modificación de un {@link Pedido}, incluyendo la administración de sus productos.
+ * Controlador encargado de gestionar la {@link VentanaAMPedido} para el alta y
+ * la modificación de un {@link Pedido}, incluyendo la administración de sus
+ * productos.
  *
  * @author tinytuber2
  */
 public class ControladorAMPedido implements IControladorAMPedido {
+
     private VentanaAMPedido vista;
-    private final IGestorProductos gp = GestorProductos.instanciar();
-    private final IGestorPedidos gpe = GestorPedidos.instanciar();
+    private final IGestorProductos gestorProductos = GestorProductos.instanciar();
+    private final IGestorPedidos gestorPedidos = GestorPedidos.instanciar();
     private Pedido pedidoAModificar;
     private Pedido pedidoActual;
     private List<ProductoDelPedido> listaProductos = new ArrayList<>();
     private ModeloTablaProductoDelPedido modeloTabla = new ModeloTablaProductoDelPedido();
-    
+
     /**
      * Inicializa la {@link VentanaAMPedido} en modo alta (si
      * {@code pedidoAModificar} es {@code null}) o en modo modificación
@@ -56,8 +58,7 @@ public class ControladorAMPedido implements IControladorAMPedido {
         this.vista = new VentanaAMPedido(ventanaPadre, this);
         this.iniciarVista();
     }
-    
-    
+
     /**
      * Configura los modelos de tabla y combos, precarga los datos según el modo
      * (alta o modificación) y muestra la ventana centrada en pantalla.
@@ -68,11 +69,13 @@ public class ControladorAMPedido implements IControladorAMPedido {
         this.vista.asignarComboEstado(new ModeloComboEstadosPedido());
 
         if (this.pedidoAModificar == null) {
-            this.pedidoActual = this.gpe.crearPedido();
+            // Modo alta: crea un pedido temporal con estado Creado bloqueado
+            this.pedidoActual = this.gestorPedidos.crearPedido();
             this.vista.setTitle(TITULO_NUEVO);
             this.vista.asignarEstado(Estado.CREADO);
             this.vista.verComboEstado().setEnabled(false);
         } else {
+            // Modo modificación: precarga productos y estado, bloqueando número, fecha, hora y cliente
             this.pedidoActual = this.pedidoAModificar;
             this.listaProductos = new ArrayList<>(this.pedidoAModificar.verProductoDelPedido());
             this.modeloTabla.actualizarLista(this.listaProductos);
@@ -89,25 +92,25 @@ public class ControladorAMPedido implements IControladorAMPedido {
         this.vista.setLocationRelativeTo(null);
         this.vista.setVisible(true);
     }
-    
+
     /**
      * {@inheritDoc}
      */
     @Override
     public void btnAgregarClic(ActionEvent evt) {
-        if (!((GestorProductos) this.gp).verProductosPorEstado(productos.modelos.Estado.DISPONIBLE).isEmpty()){
+        if (!((GestorProductos) this.gestorProductos).verProductosPorEstado(productos.modelos.Estado.DISPONIBLE).isEmpty()) {
             IControladorAMProductoDelPedido ctrl = new ControladorAMProductoDelPedido(this.vista, this.listaProductos, null);
             this.modeloTabla.actualizarLista(this.listaProductos);
         } else {
-            int opcion =JOptionPane.showConfirmDialog(this.vista, "No hay Productos Disponibles, Desea Cargar un Producto?", "Sin Productos Disponibles", JOptionPane.YES_NO_OPTION);
-           if(opcion ==JOptionPane.YES_OPTION ){
-               VentanaNWProducto vnw = new VentanaNWProducto(vista);
-               IControladorAMProducto controlNW = new ControladorNWProducto(vnw);
-           }
-           this.modeloTabla.actualizarLista(this.listaProductos);
+            int opcion = JOptionPane.showConfirmDialog(this.vista, "No hay Productos Disponibles, Desea Cargar un Producto?", "Sin Productos Disponibles", JOptionPane.YES_NO_OPTION);
+            if (opcion == JOptionPane.YES_OPTION) {
+                VentanaNWProducto vnw = new VentanaNWProducto(vista);
+                IControladorAMProducto controlNW = new ControladorNWProducto(vnw);
+            }
+            this.modeloTabla.actualizarLista(this.listaProductos);
         }
     }
-    
+
     /**
      * {@inheritDoc}
      */
@@ -121,7 +124,7 @@ public class ControladorAMPedido implements IControladorAMPedido {
         IControladorAMProductoDelPedido ctrl = new ControladorAMProductoDelPedido(this.vista, this.listaProductos, seleccionado);
         this.modeloTabla.actualizarLista(this.listaProductos);
     }
-    
+
     /**
      * {@inheritDoc}
      */
@@ -143,7 +146,7 @@ public class ControladorAMPedido implements IControladorAMPedido {
             this.modeloTabla.actualizarLista(this.listaProductos);
         }
     }
-    
+
     /**
      * {@inheritDoc}
      */
@@ -152,7 +155,7 @@ public class ControladorAMPedido implements IControladorAMPedido {
         if (this.pedidoAModificar == null) {
             ModeloComboPedido mcp = (ModeloComboPedido) this.vista.verComboClientes().getModel();
             Cliente cliente = mcp.obtenerCliente();
-            String resultado = this.gpe.crearPedido(this.pedidoActual.verFecha(), this.pedidoActual.verHora(), this.listaProductos, cliente);
+            String resultado = this.gestorPedidos.crearPedido(this.pedidoActual.verFecha(), this.pedidoActual.verHora(), this.listaProductos, cliente);
             if (resultado.equals(IGestorPedidos.EXITO)) {
                 this.vista.dispose();
             } else {
@@ -161,7 +164,7 @@ public class ControladorAMPedido implements IControladorAMPedido {
         } else {
             ModeloComboEstadosPedido mce = (ModeloComboEstadosPedido) this.vista.verComboEstado().getModel();
             Estado estado = mce.obtenerEstado();
-            String resultado = this.gpe.modificarPedido(this.pedidoAModificar, this.listaProductos, estado);
+            String resultado = this.gestorPedidos.modificarPedido(this.pedidoAModificar, this.listaProductos, estado);
             if (resultado.equals(IGestorPedidos.EXITO)) {
                 this.vista.dispose();
             } else {
@@ -169,7 +172,7 @@ public class ControladorAMPedido implements IControladorAMPedido {
             }
         }
     }
-    
+
     /**
      * {@inheritDoc}
      */

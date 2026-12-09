@@ -15,10 +15,9 @@ import pedidos.modelos.ModeloTablaPedidos;
 import pedidos.modelos.Pedido;
 import pedidos.vistas.VentanaPedidos;
 
-
 /**
- * Controlador encargado de gestionar la {@link VentanaPedidos} y coordinar
- * el alta, la modificación y la cancelación de pedidos.
+ * Controlador encargado de gestionar la {@link VentanaPedidos} y coordinar el
+ * alta, la modificación y la cancelación de pedidos.
  *
  * @author foxeen
  */
@@ -26,9 +25,10 @@ public class ControladorPedidos implements IControladorPedidos {
 
     private final VentanaPedidos vista;
     private final IGestorPedidos gp = GestorPedidos.instanciar();
-    
+
     /**
-     * Inicializa la {@link VentanaPedidos} asociada a este controlador y la muestra en pantalla.
+     * Inicializa la {@link VentanaPedidos} asociada a este controlador y la
+     * muestra en pantalla.
      *
      * @param ventanaPadre ventana principal desde la cual se abre el diálogo
      */
@@ -36,9 +36,10 @@ public class ControladorPedidos implements IControladorPedidos {
         this.vista = new VentanaPedidos(ventanaPadre, this);
         this.iniciarVista();
     }
-    
+
     /**
-     * Configura el título, asigna el {@link ModeloTablaPedidos} y muestra la ventana centrada.
+     * Configura el título, asigna el {@link ModeloTablaPedidos} y muestra la
+     * ventana centrada.
      */
     public void iniciarVista() {
         vista.setTitle(TITULO_VENTANA);

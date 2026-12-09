@@ -6,36 +6,51 @@ package productos.modelos;
  * @author foxeen
  */
 public class Producto {
-    /** Código numérico identificador único del producto. */
+
+    /**
+     * Código numérico identificador único del producto.
+     */
     private int codigo;
 
-    /** Nombre o detalle descriptivo del producto. */
+    /**
+     * Nombre o detalle descriptivo del producto.
+     */
     private String descripcion;
 
-    /** Categoría a la que pertenece el producto dentro del menú. */
+    /**
+     * Categoría a la que pertenece el producto dentro del menú.
+     */
     private Categoria categoria;
 
-    /** Estado actual de disponibilidad del producto. */
+    /**
+     * Estado actual de disponibilidad del producto.
+     */
     private Estado estado;
 
-    /** Precio unitario de venta. */
+    /**
+     * Precio unitario de venta.
+     */
     private float precio;
- 
-    /** Separador utilizado para serializar y deserializar productos en archivo de texto.
+
+    /**
+     * Separador utilizado para serializar y deserializar productos en archivo
+     * de texto.
      */
     public static final String SEPARADOR = ";";
-    
+
     //====================================
     //      Constructor de Producto
     //====================================
-
     /**
      * Construye una nueva instancia de Producto con todos sus datos iniciales.
      *
      * @param codigo identificador único numérico del producto
      * @param descripcion detalle o nombre del producto
-     * @param categoria Categoria del producto ({@link Categoria#ENTRADA}, {@link Categoria#PLATO_PRINCIPAL} o {@link Categoria#POSTRE})
-     * @param estado disponibilidad del producto ({@link Estado#DISPONIBLE} o {@link Estado#NO_DISPONIBLE})
+     * @param categoria Categoria del producto
+     * ({@link Categoria#ENTRADA}, {@link Categoria#PLATO_PRINCIPAL} o
+     * {@link Categoria#POSTRE})
+     * @param estado disponibilidad del producto ({@link Estado#DISPONIBLE} o
+     * {@link Estado#NO_DISPONIBLE})
      * @param precio precio unitario del producto
      */
     public Producto(int codigo, String descripcion, Categoria categoria, Estado estado, float precio) {
@@ -43,13 +58,12 @@ public class Producto {
         this.descripcion = descripcion;
         this.precio = precio;
         this.asignarEstado(estado);
-        this.asignarCategoria(categoria);  
+        this.asignarCategoria(categoria);
     }
-    
+
     // ====================================
     //       Métodos Get de productos
     // ====================================
-
     /**
      * Obtiene la categoría del producto.
      *
@@ -67,7 +81,7 @@ public class Producto {
     public int verCodigo() {
         return codigo;
     }
-    
+
     /**
      * Obtiene la descripción del producto.
      *
@@ -76,7 +90,7 @@ public class Producto {
     public String verDescripcion() {
         return descripcion;
     }
-    
+
     /**
      * Obtiene el estado del producto
      *
@@ -85,7 +99,7 @@ public class Producto {
     public Estado verEstado() {
         return estado;
     }
-    
+
     /**
      * Obtiene el precio del producto.
      *
@@ -98,25 +112,29 @@ public class Producto {
     // ====================================
     //        Métodos Set de Producto
     // ====================================
-
     /**
-    * Asigna la categoría correspondiente al producto.
-    * <p>
-    * Los valores posibles corresponden a {@link Categoria#ENTRADA}, 
-    * {@link Categoria#PLATO_PRINCIPAL} o {@link Categoria#POSTRE}.
-    * Si el argumento no coincide con ninguno, se asigna {@link Categoria#ENTRADA} por defecto.
-    *
-    * @param categoria categoría a evaluar y asignar
-    */
+     * Asigna la categoría correspondiente al producto.
+     * <p>
+     * Los valores posibles corresponden a {@link Categoria#ENTRADA},
+     * {@link Categoria#PLATO_PRINCIPAL} o {@link Categoria#POSTRE}. Si el
+     * argumento no coincide con ninguno, se asigna {@link Categoria#ENTRADA}
+     * por defecto.
+     *
+     * @param categoria categoría a evaluar y asignar
+     */
     public void asignarCategoria(Categoria categoria) {
-        switch(categoria){
-            case Categoria.ENTRADA -> this.categoria=Categoria.ENTRADA;
-            case Categoria.PLATO_PRINCIPAL -> this.categoria=Categoria.PLATO_PRINCIPAL;
-            case Categoria.POSTRE -> this.categoria=Categoria.POSTRE;
-            default -> this.categoria = Categoria.ENTRADA;
+        switch (categoria) {
+            case Categoria.ENTRADA ->
+                this.categoria = Categoria.ENTRADA;
+            case Categoria.PLATO_PRINCIPAL ->
+                this.categoria = Categoria.PLATO_PRINCIPAL;
+            case Categoria.POSTRE ->
+                this.categoria = Categoria.POSTRE;
+            default ->
+                this.categoria = Categoria.ENTRADA;
         }
     }
-    
+
     /**
      * Asigna el código identificador del producto.
      *
@@ -138,16 +156,20 @@ public class Producto {
     /**
      * Asigna el estado de disponibilidad del producto.
      *
-     * @param estado estado a evaluar y asignar ({@link Estado#DISPONIBLE} o {@link Estado#NO_DISPONIBLE})
+     * @param estado estado a evaluar y asignar ({@link Estado#DISPONIBLE} o
+     * {@link Estado#NO_DISPONIBLE})
      */
     public void asignarEstado(Estado estado) {
-        switch (estado){
-            case Estado.DISPONIBLE -> this.estado=Estado.DISPONIBLE;
-            case Estado.NO_DISPONIBLE -> this.estado=Estado.NO_DISPONIBLE;
-            default -> this.estado=Estado.NO_DISPONIBLE;
+        switch (estado) {
+            case Estado.DISPONIBLE ->
+                this.estado = Estado.DISPONIBLE;
+            case Estado.NO_DISPONIBLE ->
+                this.estado = Estado.NO_DISPONIBLE;
+            default ->
+                this.estado = Estado.NO_DISPONIBLE;
         }
     }
-    
+
     /**
      * Asigna el precio unitario del producto.
      *
@@ -156,24 +178,25 @@ public class Producto {
     public void asignarPrecio(float precio) {
         this.precio = precio;
     }
-    
+
     //int codigo, String descripcion, Categoria categoria, Estado estado, float precio
-    
     /**
-    * Serializa el producto a una línea de texto separada por {@link #SEPARADOR}.  
-    *
-    * @return cadena con los datos del producto
-    */
+     * Serializa el producto a una línea de texto separada por
+     * {@link #SEPARADOR}.
+     *
+     * @return cadena con los datos del producto
+     */
     public String concatenar() {
         return codigo + SEPARADOR + descripcion + SEPARADOR + categoria + SEPARADOR + estado + SEPARADOR + precio;
     }
 
     /**
-    * Reconstruye un {@link Producto} a partir de una línea de texto.
-    *
-    * @param cadenaDeProducto línea leída del archivo de productos
-    * @return instancia de {@link Producto} si la línea es válida; {@code null} en caso contrario
-    */
+     * Reconstruye un {@link Producto} a partir de una línea de texto.
+     *
+     * @param cadenaDeProducto línea leída del archivo de productos
+     * @return instancia de {@link Producto} si la línea es válida; {@code null}
+     * en caso contrario
+     */
     public static Producto desconcatenar(String cadenaDeProducto) {
         if (cadenaDeProducto == null || cadenaDeProducto.isBlank()) {
             return null;
@@ -197,11 +220,10 @@ public class Producto {
         }
         return null;
     }
-    
+
     // ====================================
     //       Salida y Representación
     // ====================================
-
     /**
      * Muestra por consola los datos detallados del producto.
      */
@@ -221,7 +243,7 @@ public class Producto {
         System.out.println("Producto <Codigo " + codigo + "> " + desc);
         System.out.println("Categoria: " + cat + " Estado: " + est + "  Precio: " + precio);
     }
-    
+
     /**
      * Devuelve la descripción como representación textual del producto.
      *
@@ -234,8 +256,8 @@ public class Producto {
         }
         return "";
     }
-    
-     /**
+
+    /**
      * Calcula el código hash basado en el código numérico del producto.
      *
      * @return valor entero del hash
@@ -246,12 +268,13 @@ public class Producto {
         hash = 67 * hash + this.codigo;
         return hash;
     }
-    
+
     /**
      * Compara este producto con otro objeto según su {@code codigo}.
      *
      * @param obj objeto con el cual comparar
-     * @return {@code true} si ambos tienen el mismo código; {@code false} en caso contrario
+     * @return {@code true} si ambos tienen el mismo código; {@code false} en
+     * caso contrario
      */
     @Override
     public boolean equals(Object obj) {
@@ -268,11 +291,8 @@ public class Producto {
         return this.codigo == other.codigo;
     }
 }
-    /**
-     * Calcula el código hash tomando como base el código del producto.
-     *
-     * @return valor entero del hash
-     */
-
-
-
+/**
+ * Calcula el código hash tomando como base el código del producto.
+ *
+ * @return valor entero del hash
+ */

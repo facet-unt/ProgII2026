@@ -19,22 +19,24 @@ import productos.vistas.VentanaNWProducto;
  * @author tinytuber2
  */
 public class ControladorNWProducto implements IControladorAMProducto {
+
     private VentanaNWProducto vista;
     private final IGestorProductos gp = GestorProductos.instanciar();
-    
-    public ControladorNWProducto(VentanaNWProducto vista){
+
+    public ControladorNWProducto(VentanaNWProducto vista) {
         this.vista = vista;
         this.vista.asignarControlador(this);
         this.iniciarVista();
     }
-    
-    public void iniciarVista(){
-          if (this.vista != null){
+
+    public void iniciarVista() {
+        if (this.vista != null) {
             this.vista.setTitle(TITULO_NUEVO);
             this.vista.setLocationRelativeTo(null);
             this.vista.setVisible(true);
         }
     }
+
     /**
      * {@inheritDoc}
      */
@@ -70,5 +72,5 @@ public class ControladorNWProducto implements IControladorAMProducto {
     public void btnCancelarClic(ActionEvent evt) {
         this.vista.dispose();
     }
-    
+
 }

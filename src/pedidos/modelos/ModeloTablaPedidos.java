@@ -15,38 +15,44 @@ import javax.swing.table.AbstractTableModel;
  *
  * @author tinytuber2
  */
-public class ModeloTablaPedidos extends AbstractTableModel{
+public class ModeloTablaPedidos extends AbstractTableModel {
+
     private final String[] columnas = {"Número", "Fecha", "Hora", "Cliente", "Estado"};
     private final IGestorPedidos gp = (IGestorPedidos) GestorPedidos.instanciar();
-    private  List<Pedido> listaPedidos;
-    
-    /** Inicializa el modelo cargando los pedidos actuales desde {@link GestorPedidos}. */
-    public ModeloTablaPedidos (){
+    private List<Pedido> listaPedidos;
+
+    /**
+     * Inicializa el modelo cargando los pedidos actuales desde
+     * {@link GestorPedidos}.
+     */
+    public ModeloTablaPedidos() {
         this.actualizarLista();
     }
-    
-    
+
     //======================
     //      Metodos
     //======================
-    
-    /** Recarga la tabla con todos los pedidos registrados en {@link GestorPedidos}. */
+    /**
+     * Recarga la tabla con todos los pedidos registrados en
+     * {@link GestorPedidos}.
+     */
     public void actualizarLista() {
         List<Pedido> listaActualizada = gp.verPedidos();
-        this.listaPedidos = (listaActualizada != null)? new ArrayList<>(listaActualizada) : new ArrayList<>();
+        this.listaPedidos = (listaActualizada != null) ? new ArrayList<>(listaActualizada) : new ArrayList<>();
         fireTableDataChanged();
     }
-    
+
     /**
-     * Reemplaza los pedidos mostrados por la lista indicada y refresca la tabla.
+     * Reemplaza los pedidos mostrados por la lista indicada y refresca la
+     * tabla.
      *
      * @param lp nueva lista de {@link Pedido pedidos} a mostrar
      */
-    public void actualizarLista(List<Pedido>  lp) {
-        this.listaPedidos = (lp != null)? new ArrayList<>(lp) : new ArrayList<>();
+    public void actualizarLista(List<Pedido> lp) {
+        this.listaPedidos = (lp != null) ? new ArrayList<>(lp) : new ArrayList<>();
         fireTableDataChanged();
     }
-    
+
     /**
      * Devuelve el {@link Pedido} ubicado en la fila indicada.
      *
@@ -59,42 +65,58 @@ public class ModeloTablaPedidos extends AbstractTableModel{
         }
         return this.listaPedidos.get(fila);
     }
-    
-    /** {@inheritDoc} */
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int getRowCount() {
         return this.listaPedidos.size();
     }
-    
-    /** {@inheritDoc} */
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int getColumnCount() {
         return this.columnas.length;
     }
-    
-    /** {@inheritDoc} */
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getColumnName(int column) {
         return columnas[column];
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean isCellEditable(int rowIndex, int columnIndex) {
         return false; // Evita edición directa en la tabla si se gestionan cambios con los botones
     }
-    
-    /** {@inheritDoc} */
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
         Pedido u = this.listaPedidos.get(rowIndex);
         return switch (columnIndex) {
-            case 0 -> u.verNumero();
-            case 1 -> u.verFecha();
-            case 2 -> u.verHora();
-            case 3 -> u.verCliente();
-            case 4 -> u.verEstado();
-            default -> null;
+            case 0 ->
+                u.verNumero();
+            case 1 ->
+                u.verFecha();
+            case 2 ->
+                u.verHora();
+            case 3 ->
+                u.verCliente();
+            case 4 ->
+                u.verEstado();
+            default ->
+                null;
         };
     }
 }

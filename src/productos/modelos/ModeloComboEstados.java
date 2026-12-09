@@ -7,15 +7,18 @@ package productos.modelos;
 import javax.swing.DefaultComboBoxModel;
 
 /**
- * Modelo de combo que carga las constantes de {@link Estado} disponibles para los productos.
+ * Modelo de combo que carga las constantes de {@link Estado} disponibles para
+ * los productos.
  *
  * @author homep
  */
 public class ModeloComboEstados extends DefaultComboBoxModel {
-    
-    /** Inicializa el combo cargando todos los valores de {@link Estado}. */
-    public ModeloComboEstados(){
-        for (Estado e: Estado.values()){
+
+    /**
+     * Inicializa el combo cargando todos los valores de {@link Estado}.
+     */
+    public ModeloComboEstados() {
+        for (Estado e : Estado.values()) {
             this.addElement(e);
         }
     }
@@ -26,6 +29,6 @@ public class ModeloComboEstados extends DefaultComboBoxModel {
      * @return estado seleccionado
      */
     public Estado obtenerEstado() {
-        return (Estado)this.getSelectedItem();
+        return (Estado) this.getSelectedItem();
     }
 }

@@ -11,11 +11,13 @@ import interfaces.IControladorPrincipal;
  * @author foxeen
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
-    private  IControladorPrincipal ControladorPrincipal;
+
+    private IControladorPrincipal ControladorPrincipal;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
     /**
      * Creates new form VentanaPrincipal
+     *
      * @param controladorPrincipal
      */
     public VentanaPrincipal(IControladorPrincipal controladorPrincipal) {
@@ -105,7 +107,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void btnPedidosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPedidosActionPerformed
         this.ControladorPrincipal.btnPedidosClic(evt);
     }//GEN-LAST:event_btnPedidosActionPerformed
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnPedidos;

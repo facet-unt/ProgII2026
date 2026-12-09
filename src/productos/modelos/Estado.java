@@ -7,11 +7,15 @@ package productos.modelos;
  */
 public enum Estado {
 
-    /** Indica que el producto se encuentra en stock y apto para la venta. */
-    DISPONIBLE("disponible"),
-
-    /** Indica que el producto no puede ser solicitado temporal o definitivamente. */
-    NO_DISPONIBLE("no disponible");
+    /**
+     * Indica que el producto se encuentra en stock y apto para la venta.
+     */
+    DISPONIBLE("Disponible"),
+    /**
+     * Indica que el producto no puede ser solicitado temporal o
+     * definitivamente.
+     */
+    NO_DISPONIBLE("No disponible");
 
     /**
      * Descripción del estado.
@@ -21,13 +25,13 @@ public enum Estado {
     //=========================================
     //    Constructor de Estado del Producto
     //=========================================
-    
     /**
      * Constructor de Estado
      * <p>
      * Inicializa la constante del enum con su descripción asociada.
      *
-     * @param descripcion nombre legible del estado (ej. "disponible", "no disponible")
+     * @param descripcion nombre legible del estado (ej. "disponible", "no
+     * disponible")
      */
     Estado(String descripcion) {
         this.descripcion = descripcion;
@@ -42,15 +46,17 @@ public enum Estado {
     public String toString() {
         return descripcion;
     }
-    
+
     /**
-    * Busca la constante de {@link Estado} cuya descripción coincide con el texto
-    * indicado, ignorando mayúsculas, minúsculas y espacios en los extremos.
-    *
-    * @param s texto que representa un estado de producto
-    * @return constante de {@link Estado} correspondiente, o {@code null} si no existe coincidencia
-    */
-    public static Estado esValido(String s){
+     * Busca la constante de {@link Estado} cuya descripción coincide con el
+     * texto indicado, ignorando mayúsculas, minúsculas y espacios en los
+     * extremos.
+     *
+     * @param s texto que representa un estado de producto
+     * @return constante de {@link Estado} correspondiente, o {@code null} si no
+     * existe coincidencia
+     */
+    public static Estado esValido(String s) {
         if (s == null) {
             return null;
         }
@@ -62,4 +68,3 @@ public enum Estado {
         return null;
     }
 }
-

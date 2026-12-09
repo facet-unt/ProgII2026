@@ -7,26 +7,29 @@ package productos.modelos;
 import javax.swing.DefaultComboBoxModel;
 
 /**
- * Modelo de combo que carga las constantes de {@link Categoria} disponibles para los productos.
+ * Modelo de combo que carga las constantes de {@link Categoria} disponibles
+ * para los productos.
  *
  * @author homep
  */
 public class ModeloComboCategorias extends DefaultComboBoxModel {
-    
-    /** Inicializa el combo cargando todos los valores de {@link Categoria}. */
+
+    /**
+     * Inicializa el combo cargando todos los valores de {@link Categoria}.
+     */
     public ModeloComboCategorias() {
-        for(Categoria c : Categoria.values()) {
+        for (Categoria c : Categoria.values()) {
             this.addElement(c);
         }
     }
-    
+
     /**
      * Devuelve la {@link Categoria} seleccionada actualmente en el combo.
      *
      * @return categoría seleccionada
      */
     public Categoria obtenerCategoria() {
-        return (Categoria)this.getSelectedItem();
+        return (Categoria) this.getSelectedItem();
     }
-    
+
 }

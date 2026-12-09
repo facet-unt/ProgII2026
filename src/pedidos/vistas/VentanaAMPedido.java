@@ -22,6 +22,7 @@ import pedidos.modelos.Estado;
  * @author foxeen
  */
 public class VentanaAMPedido extends javax.swing.JDialog {
+
     private IControladorAMPedido controladorAMPedido;
     private ModeloTablaProductoDelPedido modeloTabla;
     private ModeloComboPedido mcp;
@@ -29,22 +30,23 @@ public class VentanaAMPedido extends javax.swing.JDialog {
 
     /**
      * Creates new form VentanaAMPedido
+     *
      * @param parent
      * @param controladorAMPedido
      */
     public VentanaAMPedido(JDialog parent, IControladorAMPedido controladorAMPedido) {
-        super(parent,true);
+        super(parent, true);
         this.controladorAMPedido = controladorAMPedido;
         initComponents();
     }
-    
-    public JComboBox verComboClientes(){
+
+    public JComboBox verComboClientes() {
         return this.comboClientes;
     }
-    
+
     public JComboBox verComboEstado() {
-    return this.comboEstado;
-}
+        return this.comboEstado;
+    }
 
     public ProductoDelPedido verProductoSeleccionado() {
         int fila = this.jTable1.getSelectedRow();
@@ -53,48 +55,48 @@ public class VentanaAMPedido extends javax.swing.JDialog {
         }
         return this.modeloTabla.getProductoEnFila(fila);
     }
-    
-    public JTextField verTxtNumero(){
+
+    public JTextField verTxtNumero() {
         return this.txtNumeroPedido;
     }
-    
-    public JTextField verTxtHora(){
+
+    public JTextField verTxtHora() {
         return this.txtHora;
     }
-    
-    public JTextField verTxtFecha(){
+
+    public JTextField verTxtFecha() {
         return this.txtFecha;
     }
-    
-    public void asignarComboClientes(ModeloComboPedido model){
+
+    public void asignarComboClientes(ModeloComboPedido model) {
         this.mcp = model;
         this.comboClientes.setModel(model);
     }
-    
+
     public void asignarComboEstado(ModeloComboEstadosPedido model) {
         this.comboEstado.setModel(model);
     }
-    
+
     public void asignarEstado(Estado estado) {
         this.comboEstado.setSelectedItem(estado);
     }
-    
-    public void asignarTxtNumero(int numero){
+
+    public void asignarTxtNumero(int numero) {
         this.txtNumeroPedido.setText(Integer.toString(numero));
     }
-    
+
     public void asignarFecha(LocalDate fecha) {
         this.txtFecha.setText(fecha.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
     }
-    
+
     public void asignarHora(LocalTime hora) {
         this.txtHora.setText(hora.format(DateTimeFormatter.ofPattern("HH:mm")));
     }
-    
+
     public void asignarModeloTabla(ModeloTablaProductoDelPedido modelo) {
-            this.modeloTabla = modelo;
-            jTable1.setModel(modeloTabla);
-    }    
+        this.modeloTabla = modelo;
+        jTable1.setModel(modeloTabla);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -290,7 +292,6 @@ public class VentanaAMPedido extends javax.swing.JDialog {
     private void btnQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarActionPerformed
         this.controladorAMPedido.btnQuitarClic(evt);
     }//GEN-LAST:event_btnQuitarActionPerformed
-    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAceptar;

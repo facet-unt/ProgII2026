@@ -7,20 +7,22 @@ package productos.modelos;
  */
 public enum Categoria {
 
-    /** Categoría correspondiente a la entrada. */
-    ENTRADA("entrada"),
-
-    /** Categoría correspondiente al plato principal. */
-    PLATO_PRINCIPAL("plato principal"),
-
-    /** Categoría correspondiente al postre. */
-    POSTRE("postre");
+    /**
+     * Categoría correspondiente a la entrada.
+     */
+    ENTRADA("Entrada"),
+    /**
+     * Categoría correspondiente al plato principal.
+     */
+    PLATO_PRINCIPAL("Plato principal"),
+    /**
+     * Categoría correspondiente al postre.
+     */
+    POSTRE("Postre");
 
     /**
      * Descripcion de la categoría.
      */
-    
-    
     private final String descripcion;
 
     /**
@@ -28,12 +30,13 @@ public enum Categoria {
      * <p>
      * Inicializa la constante del enum con su descripción asociada.
      *
-     * @param descripcion nombre legible de la categoría  (ej. "entrada", "plato principal", "postre")
+     * @param descripcion nombre legible de la categoría (ej. "entrada", "plato
+     * principal", "postre")
      */
     Categoria(String descripcion) {
         this.descripcion = descripcion;
     }
-    
+
     /**
      * Busca la constante de {@link Categoria} cuya descripción coincide con el
      * texto indicado, ignorando mayúsculas, minúsculas y espacios en los
@@ -43,8 +46,10 @@ public enum Categoria {
      * @return constante de {@link Categoria} correspondiente, o {@code null} si
      * no existe coincidencia
      */
-    public static Categoria esValido(String s){
-        if (s == null) return null;
+    public static Categoria esValido(String s) {
+        if (s == null) {
+            return null;
+        }
         for (Categoria c : Categoria.values()) {
             if (c.toString().equalsIgnoreCase(s.trim())) {
                 return c;
@@ -62,7 +67,5 @@ public enum Categoria {
     public String toString() {
         return descripcion;
     }
-    
-}
-    
 
+}

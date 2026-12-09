@@ -16,64 +16,75 @@ import javax.swing.table.AbstractTableModel;
  *
  * @author foxeen
  */
-public class ModeloTablaUsuarios extends AbstractTableModel{
+public class ModeloTablaUsuarios extends AbstractTableModel {
+
     private final String[] columnas = {"Correo", "Apellido", "Nombre", "Perfil"};
     private List<Usuario> usuarios = new ArrayList<>();
     private final IGestorUsuarios gu = GestorUsuarios.instanciar();
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int getRowCount() {
-       return this.usuarios.size();
+        return this.usuarios.size();
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int getColumnCount() {
         return 4;
     }
-    
-    /** {@inheritDoc} */
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getColumnName(int columna) {
         return this.columnas[columna];
     }
-    
-    /** {@inheritDoc} */
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Object getValueAt(int indfila, int indcolumna) {
-       Usuario u = this.usuarios.get(indfila);
-       switch(indcolumna){
-           case 0 -> {
-               return u.verCorreo();
+        Usuario u = this.usuarios.get(indfila);
+        switch (indcolumna) {
+            case 0 -> {
+                return u.verCorreo();
             }
-           case 1 -> {
-               return u.verApellido();
+            case 1 -> {
+                return u.verApellido();
             }
-           case 2 -> {
-               return u.verNombre();
+            case 2 -> {
+                return u.verNombre();
             }
-           case 3 -> {
-               return u.verPerfil();
+            case 3 -> {
+                return u.verPerfil();
             }
-       }
+        }
         return "";
     }
-    
+
     /**
      * Devuelve el {@link Usuario} ubicado en la fila indicada.
      *
      * @param fila índice de la fila en la tabla
      * @return usuario correspondiente a esa fila
      */
-     public Usuario verUsuario(int fila) {
+    public Usuario verUsuario(int fila) {
         return this.usuarios.get(fila);
     }
-    
+
     /**
-     * Actualiza el listado de usuarios filtrando por apellido o mostrando todos si es {@code null} o vacío.
+     * Actualiza el listado de usuarios filtrando por apellido o mostrando todos
+     * si es {@code null} o vacío.
      *
-     * @param apellido texto de búsqueda por apellido, o {@code null} para listar todos
+     * @param apellido texto de búsqueda por apellido, o {@code null} para
+     * listar todos
      */
     public void actualizar(String apellido) {
         if (apellido == null || apellido.isBlank()) {

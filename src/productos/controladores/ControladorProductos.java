@@ -22,23 +22,23 @@ import productos.vistas.VentanaProductos;
  *
  * @author tinytuber2
  */
-public class ControladorProductos implements IControladorProductos{
-    private final  VentanaProductos vista;
-    private final IGestorProductos gprod = GestorProductos.instanciar();    
-    
+public class ControladorProductos implements IControladorProductos {
+
+    private final VentanaProductos vista;
+    private final IGestorProductos gestorProductos = GestorProductos.instanciar();
+
     public ControladorProductos(JFrame ventanaPadre) {
-        this.vista = new VentanaProductos(ventanaPadre,this);
+        this.vista = new VentanaProductos(ventanaPadre, this);
         this.iniciarVista();
     }
-    
+
     public void iniciarVista() {
         vista.setTitle(TITULO_VENTANA);
         vista.asignarModeloTabla(new ModeloTablaProductos());
         vista.setLocationRelativeTo(null);
         vista.setVisible(true);
     }
-    
-    
+
     /**
      * {@inheritDoc}
      */
@@ -52,7 +52,7 @@ public class ControladorProductos implements IControladorProductos{
      */
     @Override
     public void btnNuevoClic(ActionEvent evt) {
-        VentanaNWProducto vnw  = new VentanaNWProducto(vista);
+        VentanaNWProducto vnw = new VentanaNWProducto(vista);
         IControladorAMProducto controlNW = new ControladorNWProducto(vnw);
         this.vista.verModeloTabla().actualizarLista();
     }
@@ -90,7 +90,7 @@ public class ControladorProductos implements IControladorProductos{
                 JOptionPane.YES_NO_OPTION
         );
         if (opcion == JOptionPane.YES_OPTION) {
-            String resultado = this.gprod.borrarProducto(seleccionado);
+            String resultado = this.gestorProductos.borrarProducto(seleccionado);
             if (!resultado.equals(IGestorProductos.EXITO_BORRAR)) {
                 JOptionPane.showMessageDialog(this.vista, resultado, TITULO_VENTANA, JOptionPane.ERROR_MESSAGE);
             }
@@ -115,22 +115,21 @@ public class ControladorProductos implements IControladorProductos{
             filtrarPorDescripcion();
         }
     }
-    
+
     private void filtrarPorDescripcion() {
         String texto = vista.verTextoDescripcion().trim();
         if (texto.isEmpty()) {
-            vista.verModeloTabla().actualizarLista(this.gprod.menu());
+            vista.verModeloTabla().actualizarLista(this.gestorProductos.menu());
         } else {
-            vista.verModeloTabla().actualizarLista(this.gprod.buscarProductos(texto));
+            vista.verModeloTabla().actualizarLista(this.gestorProductos.buscarProductos(texto));
         }
     }
 
     private void actualizarTabla() {
-        vista.verModeloTabla().actualizarLista(this.gprod.menu());
+        vista.verModeloTabla().actualizarLista(this.gestorProductos.menu());
     }
 
     private void mostrarAvisoSeleccion(String mensaje) {
         JOptionPane.showMessageDialog(vista, mensaje, "Aviso", JOptionPane.WARNING_MESSAGE);
     }
 }
-

@@ -14,22 +14,24 @@ import productos.modelos.ModeloComboCategorias;
 import productos.modelos.ModeloComboEstados;
 
 public class VentanaNWProducto extends JDialog {
+
     private final ModeloComboCategorias mcc = new ModeloComboCategorias();
     private final ModeloComboEstados mce = new ModeloComboEstados();
     private IControladorAMProducto controlador = null;
+
     /**
      * Constructor
+     *
      * @param ventanaPadre ventana padre (VentanaUsuarios en este caso)
      */
     public VentanaNWProducto(Dialog ventanaPadre) {
         super(ventanaPadre, true);
-        initComponents();       
+        initComponents();
         this.comboCategorias.setModel(mcc);
         this.comboEstado.setModel(mce);
-        
+
     }
-    
-      
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -155,18 +157,19 @@ public class VentanaNWProducto extends JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCancelarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarClic
-        if (this.controlador != null)
+        if (this.controlador != null) {
             this.controlador.btnCancelarClic(evt);
+        }
     }//GEN-LAST:event_btnCancelarClic
 
-    
     //Exepcion necesaria para comprobar que el producto se cree de forma correcta
     private void btnGuardarClic(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarClic
-        if (this.controlador != null)
+        if (this.controlador != null) {
             this.controlador.btnAceptarClic(evt);
+        }
     }//GEN-LAST:event_btnGuardarClic
-    
-    public Map<String, Object> verDatos(){
+
+    public Map<String, Object> verDatos() {
         Map<String, Object> datos = new HashMap<>();
         datos.put("codigo", this.txtCodigo.getText().trim());
         datos.put("descripcion", this.txtDescripcion.getText().trim());
@@ -175,8 +178,8 @@ public class VentanaNWProducto extends JDialog {
         datos.put("estado", ((ModeloComboEstados) this.comboEstado.getModel()).obtenerEstado());
         return datos;
     }
-    
-    public void asignarControlador(IControladorAMProducto controlador){
+
+    public void asignarControlador(IControladorAMProducto controlador) {
         this.controlador = controlador;
     }
 

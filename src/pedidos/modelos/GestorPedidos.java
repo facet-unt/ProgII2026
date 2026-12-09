@@ -15,7 +15,6 @@ import java.util.List;
 import productos.modelos.Producto;
 import usuarios.modelos.Cliente;
 
-
 /**
  * Gestiona la creación, actualización de estado, cancelación y consulta de los
  * {@link Pedido pedidos} del sistema.
@@ -25,72 +24,86 @@ import usuarios.modelos.Cliente;
  *
  * @author foxeen
  */
-public class GestorPedidos implements IGestorPedidos{
-    
-    /** Lista en memoria que almacena los pedidos registrados. */
+public class GestorPedidos implements IGestorPedidos {
+
+    /**
+     * Lista en memoria que almacena los pedidos registrados.
+     */
     private static final List<Pedido> pedidos = new ArrayList<>();
-    
-    /** Contador incremental utilizado para asignar el número único de cada pedido. */
+
+    /**
+     * Contador incremental utilizado para asignar el número único de cada
+     * pedido.
+     */
     private static int cantidadDePedidos = 0;
-    
-    /** Comparador que ordena pedidos de forma ascendente según su número identificador. */
+
+    /**
+     * Comparador que ordena pedidos de forma ascendente según su número
+     * identificador.
+     */
     private final Comparator<Pedido> comparadorNumAsc = Comparator.comparing(Pedido::verNumero);
-    
 
     //=====================
     //      Singleton
     //=====================
-    
-    /** Instancia única de {@link GestorPedidos} creada de forma anticipada. */
+    /**
+     * Instancia única de {@link GestorPedidos} creada de forma anticipada.
+     */
     private static final GestorPedidos instancia = new GestorPedidos();
-    
+
     /**
      * Inicializa la instancia única del gestor de pedidos.
      */
-    private GestorPedidos(){}
-    
+    private GestorPedidos() {
+    }
+
     /**
      * Obtiene la instancia única de {@link GestorPedidos}.
      *
      * @return instancia única del gestor de pedidos
      */
-    public static GestorPedidos instanciar(){
+    public static GestorPedidos instanciar() {
         return instancia;
     }
-    
+
     //=================
     //      Metodos
     //=================
-    
     /**
      * Valida los datos obligatorios para registrar un nuevo {@link Pedido}.
      *
      * @param fecha fecha del pedido, no {@code null}
      * @param hora hora del pedido, no {@code null}
-     * @param productosDelPedido listado de {@link ProductoDelPedido}, no {@code null} ni vacío
+     * @param productosDelPedido listado de {@link ProductoDelPedido}, no
+     * {@code null} ni vacío
      * @param cliente {@link Cliente} solicitante, no {@code null}
-     * @return {@link #VALIDACION_EXITO} si todos los datos son válidos, o la constante de error correspondiente
+     * @return {@link #VALIDACION_EXITO} si todos los datos son válidos, o la
+     * constante de error correspondiente
      */
     private String corroborarDatos(LocalDate fecha, LocalTime hora, List<ProductoDelPedido> productosDelPedido, Cliente cliente) {
-        if (fecha == null)
+        if (fecha == null) {
             return ERROR_FECHA;
-        if (hora == null)
+        }
+        if (hora == null) {
             return ERROR_HORA;
-        if (productosDelPedido == null || productosDelPedido.isEmpty())
+        }
+        if (productosDelPedido == null || productosDelPedido.isEmpty()) {
             return ERROR_PRODUCTOS_DEL_PEDIDO;
-        if (cliente == null)
+        }
+        if (cliente == null) {
             return ERROR_CLIENTE;
-        
+        }
+
         return VALIDACION_EXITO;
     }
-    
+
     /**
      * {@inheritDoc}
      */
     @Override
     public String crearPedido(LocalDate fecha, LocalTime hora, List<ProductoDelPedido> productosDelPedido, Cliente cliente) {
         String proceso = corroborarDatos(fecha, hora, productosDelPedido, cliente);
-    
+
         if (proceso.equals(VALIDACION_EXITO)) {
             LocalDateTime fechaYHora = LocalDateTime.of(fecha, hora);
             cantidadDePedidos++;
@@ -101,7 +114,7 @@ public class GestorPedidos implements IGestorPedidos{
         }
         return proceso;
     }
-    
+
     /**
      * {@inheritDoc}
      */
@@ -124,16 +137,16 @@ public class GestorPedidos implements IGestorPedidos{
         }
         return EXITO;
     }
-    
+
     /**
      * {@inheritDoc}
      */
     @Override
-    public List<Pedido> verPedidos(){
-        Collections.sort(GestorPedidos.pedidos,comparadorNumAsc);
+    public List<Pedido> verPedidos() {
+        Collections.sort(GestorPedidos.pedidos, comparadorNumAsc);
         return GestorPedidos.pedidos;
     }
-    
+
     /**
      * {@inheritDoc}
      */
@@ -143,32 +156,33 @@ public class GestorPedidos implements IGestorPedidos{
             return false;
         }
         for (Pedido p : pedidos) {
-            if (cliente.equals(p.verCliente())){
-            return true;
+            if (cliente.equals(p.verCliente())) {
+                return true;
             }
         }
         return false;
     }
-    
+
     /**
      * {@inheritDoc}
      */
     @Override
     public boolean hayPedidosConEsteProducto(Producto producto) {
-        if (producto == null){
+        if (producto == null) {
             return false;
         }
-        for (Pedido p : pedidos){
+        for (Pedido p : pedidos) {
             List<ProductoDelPedido> productosLista = p.verProductoDelPedido();
-            
-            for (ProductoDelPedido pdp : productosLista){
-                if (producto.equals(pdp.verProducto()))
+
+            for (ProductoDelPedido pdp : productosLista) {
+                if (producto.equals(pdp.verProducto())) {
                     return true;
+                }
             }
         }
         return false;
     }
-    
+
     /**
      * {@inheritDoc}
      */
@@ -176,22 +190,23 @@ public class GestorPedidos implements IGestorPedidos{
     public boolean existeEstePedido(Pedido pedido) {
         return pedidos.contains(pedido);
     }
-    
+
     /**
      * {@inheritDoc}
      */
     @Override
-    public Pedido obtenerPedido(Integer numero){
+    public Pedido obtenerPedido(Integer numero) {
         if (numero == null) {
             return null;
         }
-        for (Pedido p: pedidos){
-            if (p.verNumero() == numero)
+        for (Pedido p : pedidos) {
+            if (p.verNumero() == numero) {
                 return p;
+            }
         }
         return null;
     }
-    
+
     /**
      * {@inheritDoc}
      * <p>
@@ -211,9 +226,10 @@ public class GestorPedidos implements IGestorPedidos{
             p.verCliente().cancelarPedido(p);
         }
         pedidos.remove(p);
-        
+
         return EXITO;
     }
+
     /**
      * Crea una instancia temporal de {@link Pedido} con el próximo número
      * disponible, la fecha y hora actuales, una lista vacía de productos y
@@ -229,7 +245,7 @@ public class GestorPedidos implements IGestorPedidos{
     public Pedido crearPedido() {
         return new Pedido(cantidadDePedidos + 1, LocalDateTime.now(), new ArrayList<>(), null);
     }
-    
+
     /**
      * {@inheritDoc}
      * <p>

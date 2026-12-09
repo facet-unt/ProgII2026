@@ -7,25 +7,30 @@ package pedidos.modelos;
 import javax.swing.DefaultComboBoxModel;
 
 /**
- * Modelo de combo que carga las constantes de {@link Estado} posibles de un {@link Pedido}.
+ * Modelo de combo que carga las constantes de {@link Estado} posibles de un
+ * {@link Pedido}.
  *
  * @author foxeen
  */
-public class ModeloComboEstadosPedido extends DefaultComboBoxModel{
-    
-    /** Inicializa el combo cargando todos los valores de {@link Estado} de pedido. */
+public class ModeloComboEstadosPedido extends DefaultComboBoxModel {
+
+    /**
+     * Inicializa el combo cargando todos los valores de {@link Estado} de
+     * pedido.
+     */
     public ModeloComboEstadosPedido() {
         for (Estado e : Estado.values()) {
             this.addElement(e);
         }
     }
-    
+
     /**
-     * Devuelve el {@link Estado} de pedido seleccionado actualmente en el combo.
+     * Devuelve el {@link Estado} de pedido seleccionado actualmente en el
+     * combo.
      *
      * @return estado de pedido seleccionado
      */
     public Estado obtenerEstado() {
-        return (Estado)this.getSelectedItem();
+        return (Estado) this.getSelectedItem();
     }
 }

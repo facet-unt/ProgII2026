@@ -10,24 +10,23 @@ import javax.swing.JFrame;
 import productos.modelos.GestorProductos;
 import productos.modelos.Producto;
 
-
 /**
  *
  * @author tinytuber2
  */
 public class VentanaProductos extends javax.swing.JDialog {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaProductos.class.getName());
     private final IControladorProductos controlador;
     private ModeloTablaProductos modeloTabla;
-    
+
     /**
      * Creates new form VentanaAMUsuarios
+     *
      * @param parent
      */
-        
-public VentanaProductos(JFrame parent, IControladorProductos controlador) {
-        super(parent,true);
+    public VentanaProductos(JFrame parent, IControladorProductos controlador) {
+        super(parent, true);
         initComponents();
         this.controlador = controlador;
     }
@@ -157,16 +156,12 @@ public VentanaProductos(JFrame parent, IControladorProductos controlador) {
 
     /**
      * @param modelo
-    */
-    
-    
-   
-    
+     */
     public void asignarModeloTabla(ModeloTablaProductos modelo) {
         this.modeloTabla = modelo;
         jTable1.setModel(modeloTabla);
     }
-    
+
     public ModeloTablaProductos verModeloTabla() {
         return modeloTabla;
     }
@@ -196,5 +191,4 @@ public VentanaProductos(JFrame parent, IControladorProductos controlador) {
     private javax.swing.JTextField txtDescripcion;
     // End of variables declaration//GEN-END:variables
 
-    
 }

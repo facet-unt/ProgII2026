@@ -14,14 +14,15 @@ import javax.swing.JTextField;
  * @author foxeen
  */
 public class VentanaAMUsuario extends javax.swing.JDialog {
+
     private IControladorAMUsuario controladorAMUsuario;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaAMUsuario.class.getName());
 
     /**
      * Creates new form VentanaAMUsuario
      */
-    public VentanaAMUsuario(Dialog ventanaUsuarios,IControladorAMUsuario controladorAMUsuario) {
-        super(ventanaUsuarios,true);
+    public VentanaAMUsuario(Dialog ventanaUsuarios, IControladorAMUsuario controladorAMUsuario) {
+        super(ventanaUsuarios, true);
         this.controladorAMUsuario = controladorAMUsuario;
         initComponents();
     }
@@ -164,30 +165,30 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
     private void comboPerfilesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboPerfilesActionPerformed
         this.controladorAMUsuario.comboPerfilesSeleccion(evt);
     }//GEN-LAST:event_comboPerfilesActionPerformed
-    public JTextField verTxtCorreo(){
+    public JTextField verTxtCorreo() {
         return this.txtCorreo;
     }
-    
-    public JTextField verTxtApellido(){
+
+    public JTextField verTxtApellido() {
         return this.txtApellido;
     }
-    
-    public JTextField verTxtNombre(){
+
+    public JTextField verTxtNombre() {
         return this.txtNombre;
     }
-    
-    public JTextField verTxtClave(){
+
+    public JTextField verTxtClave() {
         return this.txtClave;
     }
-    
-    public JTextField verTxtRepetirClave(){
+
+    public JTextField verTxtRepetirClave() {
         return this.txtRepetirCLave;
     }
-    
-    public JComboBox verComboPerfiles(){
+
+    public JComboBox verComboPerfiles() {
         return this.comboPerfiles;
     }
-    
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAceptar;
     private javax.swing.JButton btnCancelar;

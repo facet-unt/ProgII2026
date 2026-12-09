@@ -24,15 +24,15 @@ public class ControladorMDProducto implements IControladorAMProducto {
     private VentanaMDProducto vista;
     private Producto producto;
     private final IGestorProductos gp = GestorProductos.instanciar();
-    
-    public ControladorMDProducto(VentanaMDProducto vista, Producto producto){
-            this.vista = vista;
-            this.producto = producto;
-            this.vista.asignarControlador(this);
-            this.iniciarVista(); 
+
+    public ControladorMDProducto(VentanaMDProducto vista, Producto producto) {
+        this.vista = vista;
+        this.producto = producto;
+        this.vista.asignarControlador(this);
+        this.iniciarVista();
 
     }
-    
+
     public void iniciarVista() {
         if (this.vista != null) {
             this.vista.setTitle(TITULO_MODIFICAR);
@@ -41,7 +41,7 @@ public class ControladorMDProducto implements IControladorAMProducto {
             this.vista.setVisible(true);
         }
     }
-    
+
     /**
      * {@inheritDoc}
      */
@@ -49,7 +49,7 @@ public class ControladorMDProducto implements IControladorAMProducto {
     public void btnCancelarClic(ActionEvent evt) {
         this.vista.dispose();
     }
-    
+
     /**
      * {@inheritDoc}
      */

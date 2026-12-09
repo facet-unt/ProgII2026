@@ -5,34 +5,49 @@ import java.util.Objects;
 import pedidos.modelos.Pedido;
 
 /**
- * Representa la Clase abstracta para los distintos tipos de usuarios del sistema.
+ * Representa la Clase abstracta para los distintos tipos de usuarios del
+ * sistema.
  * <p>
  * Proporciona los atributos comunes como correo electrónico, clave de acceso,
- * nombre y apellido, además de definir el metodo abstracto para la gestión de pedidos.
+ * nombre y apellido, además de definir el metodo abstracto para la gestión de
+ * pedidos.
  *
  * @author tinytuber2
  */
 public abstract class Usuario {
-    /** Separador utilizado para serializar y deserializar usuarios en archivo de texto. */
+
+    /**
+     * Separador utilizado para serializar y deserializar usuarios en archivo de
+     * texto.
+     */
     public static final String SEPARADOR = ";";
-    /** Correo electrónico único del usuario utilizado como identificador de acceso. */
+    /**
+     * Correo electrónico único del usuario utilizado como identificador de
+     * acceso.
+     */
     private String correo;
 
-    /** Clave de autenticación o contraseña del usuario. */
+    /**
+     * Clave de autenticación o contraseña del usuario.
+     */
     private String clave;
 
-    /** Apellido o apellidos del usuario. */
+    /**
+     * Apellido o apellidos del usuario.
+     */
     private String apellido;
 
-    /** Nombre o nombres del usuario. */
+    /**
+     * Nombre o nombres del usuario.
+     */
     private String nombre;
-    
+
     //====================================
     //      Constructor de Usuario
     //====================================
-    
     /**
-     * Construye un nuevo usuario inicializando sus datos de perfil y credenciales.
+     * Construye un nuevo usuario inicializando sus datos de perfil y
+     * credenciales.
      *
      * @param correo dirección de correo electrónico
      * @param clave contraseña de acceso
@@ -45,11 +60,10 @@ public abstract class Usuario {
         this.apellido = apellido;
         this.nombre = nombre;
     }
-    
+
     //====================================
     //      Métodos Get de Usuario
     //====================================
-
     /**
      * Obtiene el correo electrónico del usuario.
      *
@@ -85,7 +99,7 @@ public abstract class Usuario {
     public String verNombre() {
         return nombre;
     }
-    
+
     /**
      * Devuelve el {@link Perfil} correspondiente a la subclase concreta del
      * usuario.
@@ -93,11 +107,10 @@ public abstract class Usuario {
      * @return constante de {@link Perfil} del usuario
      */
     public abstract Perfil verPerfil();
-    
+
     //====================================
     //      Métodos Set de Usuario
     //====================================
-
     /**
      * Asigna o actualiza el correo electrónico del usuario.
      *
@@ -133,7 +146,7 @@ public abstract class Usuario {
     public void asignarNombre(String nombre) {
         this.nombre = nombre;
     }
-    
+
     /**
      * Serializa los datos del usuario en una única línea de texto separada por
      * {@link #SEPARADOR}.
@@ -143,13 +156,15 @@ public abstract class Usuario {
     public String concatenar() {
         return correo + SEPARADOR + apellido + SEPARADOR + nombre + SEPARADOR + verPerfil() + SEPARADOR + clave;
     }
-    
+
     /**
-     * Reconstruye una instancia de {@link Usuario} ({@link Cliente}, {@link Empleado}
-     * o {@link Encargado}) a partir de una línea de texto.
+     * Reconstruye una instancia de
+     * {@link Usuario} ({@link Cliente}, {@link Empleado} o {@link Encargado}) a
+     * partir de una línea de texto.
      *
      * @param linea línea leída desde el archivo de usuarios
-     * @return usuario reconstruido si la línea es válida; {@code null} en caso contrario
+     * @return usuario reconstruido si la línea es válida; {@code null} en caso
+     * contrario
      */
     public static Usuario desconcatenar(String linea) {
         if (linea == null || linea.isBlank()) {
@@ -169,24 +184,31 @@ public abstract class Usuario {
             return null;
         }
         switch (perfil) {
-            case CLIENTE -> { return new Cliente(correo, clave, apellido, nombre); }
-            case EMPLEADO -> { return new Empleado(correo, clave, apellido, nombre); }
-            case ENCARGADO -> { return new Encargado(correo, clave, apellido, nombre); }
-            default -> { return null; }
+            case CLIENTE -> {
+                return new Cliente(correo, clave, apellido, nombre);
+            }
+            case EMPLEADO -> {
+                return new Empleado(correo, clave, apellido, nombre);
+            }
+            case ENCARGADO -> {
+                return new Encargado(correo, clave, apellido, nombre);
+            }
+            default -> {
+                return null;
+            }
         }
     }
-    
+
     // ====================================
     //       Salida y Representación
     // ====================================
-
     /**
      * Devuelve la lista de pedidos vinculados al usuario según su rol.
      *
      * @return lista de instancias de {@link Pedido} asociadas al usuario
      */
     public abstract List<Pedido> verPedidos();
-    
+
     /**
      * Muestra por consola los datos principales del usuario.
      */
@@ -195,7 +217,7 @@ public abstract class Usuario {
         System.out.println("Correo: " + this.verCorreo());
         System.out.println("Clave: " + this.verClave() + "\n");
     }
-    
+
     /**
      * Calcula el código hash basado exclusivamente en el correo electrónico.
      *
@@ -211,10 +233,12 @@ public abstract class Usuario {
     /**
      * Compara este usuario con otro objeto para determinar si son Iguales.
      * <p>
-     * Dos usuarios se consideran iguales si comparten la misma dirección de {@code correo}.
+     * Dos usuarios se consideran iguales si comparten la misma dirección de
+     * {@code correo}.
      *
      * @param obj objeto con el cual comparar
-     * @return {@code true} si ambos tienen el mismo correo; {@code false} en caso contrario
+     * @return {@code true} si ambos tienen el mismo correo; {@code false} en
+     * caso contrario
      */
     @Override
     public boolean equals(Object obj) {
@@ -230,7 +254,7 @@ public abstract class Usuario {
         final Usuario other = (Usuario) obj;
         return Objects.equals(this.correo, other.correo);
     }
-    
+
     /**
      * Devuelve la representación textual del usuario con formato
      * {@code "Apellido, Nombre"}.

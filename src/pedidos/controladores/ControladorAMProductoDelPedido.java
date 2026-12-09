@@ -26,7 +26,7 @@ public class ControladorAMProductoDelPedido implements IControladorAMProductoDel
     private VentanaAMProductoDelPedido vista;
     private List<ProductoDelPedido> listaProductos;
     private ProductoDelPedido pdpAModificar;
-    
+
     /**
      * Inicializa la {@link VentanaAMProductoDelPedido} en modo alta (si
      * {@code pdp} es {@code null}) o en modo modificación bloqueando el combo
@@ -45,6 +45,7 @@ public class ControladorAMProductoDelPedido implements IControladorAMProductoDel
         this.vista.verComboProductos().setModel(new ModeloComboProductos());
 
         if (pdp != null) {
+            // Modo modificación: bloquea el producto para editar únicamente la cantidad
             this.vista.verComboProductos().setSelectedItem(pdp.verProducto());
             this.vista.verComboProductos().setEnabled(false);
             this.vista.verTxtCantidad().setText(String.valueOf(pdp.verCantidad()));
@@ -54,13 +55,13 @@ public class ControladorAMProductoDelPedido implements IControladorAMProductoDel
         this.vista.setLocationRelativeTo(ventanaPadre);
         this.vista.setVisible(true);
     }
-    
+
     /**
      * {@inheritDoc}
      */
     @Override
     public void btnAceptarClic(ActionEvent evt) {
-        ModeloComboProductos mcp = (ModeloComboProductos)this.vista.verComboProductos().getModel();
+        ModeloComboProductos mcp = (ModeloComboProductos) this.vista.verComboProductos().getModel();
         Producto producto = mcp.obtenerProducto();
         if (producto == null) {
             JOptionPane.showMessageDialog(this.vista, "No hay productos disponibles.", TITULO_VENTANA, JOptionPane.ERROR_MESSAGE);
@@ -87,7 +88,7 @@ public class ControladorAMProductoDelPedido implements IControladorAMProductoDel
             JOptionPane.showMessageDialog(this.vista, ERROR_CANTIDAD, TITULO_VENTANA, JOptionPane.ERROR_MESSAGE);
         }
     }
-    
+
     /**
      * {@inheritDoc}
      */
