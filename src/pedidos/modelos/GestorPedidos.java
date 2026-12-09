@@ -86,7 +86,22 @@ public class GestorPedidos implements IGestorPedidos {
     //DOCUMENTAR
     @Override
     public String modificarPedido(Pedido pedidoAModificar, List<ProductoDelPedido> productosDelPedido, Estado estado) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        if (pedidoAModificar == null || !existeEstePedido(pedidoAModificar)) {
+            return PEDIDO_INEXISTENTE;
+        }
+
+        if (productosDelPedido == null || productosDelPedido.isEmpty()) {
+            return ERROR_PRODUCTOS_DEL_PEDIDO;
+        }
+
+        if (estado == null) {
+            return ERROR_ESTADO;
+        }
+
+        pedidoAModificar.productosDelPedido = new ArrayList<>(productosDelPedido);
+        pedidoAModificar.asignarEstado(estado);
+        
+        return EXITO;    
     }
 
     /**

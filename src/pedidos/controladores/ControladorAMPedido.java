@@ -93,7 +93,7 @@ public class ControladorAMPedido implements IControladorAMPedido {
 
     @Override
     public void btnAgregarClic(ActionEvent evt) {
-        new ControladorAMProductoDelPedido(this.ventana, this.productosDelPedido);
+        new ControladorAMProductoDelPedido(this.ventana, this.productosDelPedido,null);
         refrescarTablaProductos();
     }
 
@@ -105,7 +105,7 @@ public class ControladorAMPedido implements IControladorAMPedido {
             return;
         }
         // Abre ventana/controlador AMProductoDelPedido para modificar seleccionado
-        new ControladorAMProductoDelPedido(this.ventana, this.productosDelPedido);
+        new ControladorAMProductoDelPedido(this.ventana, this.productosDelPedido,seleccionado);
         refrescarTablaProductos();
     }
 
