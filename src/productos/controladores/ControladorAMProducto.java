@@ -100,6 +100,7 @@ public class ControladorAMProducto implements IControladorAMProducto {
         }
 
         if (resultado.equals(IGestorProductos.EXITO)) {
+            JOptionPane.showMessageDialog(this.ventana, resultado, this.ventana.getTitle(), JOptionPane.INFORMATION_MESSAGE);
             this.ventana.dispose();
         } else {
             JOptionPane.showMessageDialog(this.ventana, resultado, this.ventana.getTitle(), JOptionPane.INFORMATION_MESSAGE);

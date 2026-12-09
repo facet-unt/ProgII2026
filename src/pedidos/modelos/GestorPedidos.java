@@ -77,13 +77,22 @@ public class GestorPedidos implements IGestorPedidos {
         return EXITO;
     }
 
-    //DOCUMENTAR
+    /**
+     * metodo sobrecargado
+     * @return null
+     */
     @Override
     public Pedido crearPedido() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return null;  
     }
 
-    //DOCUMENTAR
+    /**
+     * Metodo para modificar un pedido luego de verificar si existe o si no hay problemas con los productos
+     * @param pedidoAModificar
+     * @param productosDelPedido
+     * @param estado
+     * @return String con el pedido modificado
+     */
     @Override
     public String modificarPedido(Pedido pedidoAModificar, List<ProductoDelPedido> productosDelPedido, Estado estado) {
         if (pedidoAModificar == null || !existeEstePedido(pedidoAModificar)) {

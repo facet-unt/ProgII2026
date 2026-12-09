@@ -77,6 +77,7 @@ public class ControladorPedidos implements IControladorPedidos {
             }
             this.modelo.actualizarTabla(listaPedidos);
         }
+        this.modelo.actualizarTabla(this.gestor.verPedidos());
     }
 
     @Override

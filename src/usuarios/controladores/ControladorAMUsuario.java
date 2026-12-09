@@ -79,8 +79,6 @@ public class ControladorAMUsuario implements IControladorAMUsuario {
         Perfil seleccionado = (Perfil) this.ventana.verComboPerfiles().getSelectedItem();
         if (seleccionado != null) {
             this.ventana.setTitle(TITULO_NUEVO);
-        } else {
-            this.ventana.setTitle(TITULO_NUEVO);
         }
     }
 

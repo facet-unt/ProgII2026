@@ -17,8 +17,8 @@ public class Cliente extends Usuario {
     //Relacion: un cliente tiene muchos pedidos
     private List<Pedido> pedidos = new ArrayList<>();
 
-    public Cliente(String correo, String clave, String apellido, String nombre) {
-        super(correo, clave, apellido, nombre);
+    public Cliente(String correo, String apellido, String nombre, String clave) {
+        super(correo, apellido, nombre, clave);
     }
 
     /**

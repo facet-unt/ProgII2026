@@ -100,8 +100,6 @@ public class GestorUsuarios implements IGestorUsuarios {
             listaUsuarios.remove(usuario);
             return ERROR_GUARDAR;
         }
-
-        guardarUsuariosEnArchivo();
         return EXITO;
 
     }
@@ -146,8 +144,6 @@ public class GestorUsuarios implements IGestorUsuarios {
             usuario.asignarClave(claveAnterior);
             return ERROR_GUARDAR;
         }
-
-        guardarUsuariosEnArchivo();
         return EXITO;
     }
 

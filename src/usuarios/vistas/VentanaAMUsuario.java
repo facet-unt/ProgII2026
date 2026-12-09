@@ -210,11 +210,6 @@ public class VentanaAMUsuario extends javax.swing.JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtClaveActionPerformed
 
-    private void comboPerfilesSeleccion(java.awt.event.ActionEvent evt) {
-        if (this.controlador != null) {
-            this.controlador.comboPerfilesSeleccion(evt);
-        }
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JComboBox<Perfil> ComboUsuarios;

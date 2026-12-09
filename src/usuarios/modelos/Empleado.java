@@ -14,15 +14,15 @@ import pedidos.modelos.Pedido;
  */
 public class Empleado extends Usuario {
 
-    public Empleado(String correo, String clave, String apellido, String nombre) {
-        super(correo, clave, apellido, nombre);
+    public Empleado(String correo, String apellido, String nombre, String clave) {
+        super(correo, apellido, nombre, clave);
     }
 
     /**
      * metodo heredado de Usuario Muestra la lista de pedidos realizados En
      * Empleado devuelve una lista vacia
      *
-     * @return pedidos un ArrayList vacio
+     * @return GestorPedidos.instanciar().verPedidos()
      */
     @Override
     public List<Pedido> verPedidos() {

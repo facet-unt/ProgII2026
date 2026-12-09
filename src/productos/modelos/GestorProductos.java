@@ -344,7 +344,7 @@ public class GestorProductos implements IGestorProductos {
      * Valida que la descripción no sea una cadena vacia o null.
      *
      * @param descripcion
-     * @return true si la descripcion pedida cumple con la validacion,false en
+     * @return false si la descripcion pedida cumple con la validacion,true en
      * caso contrario
      */
     private boolean descripcionInvalida(String descripcion) {
