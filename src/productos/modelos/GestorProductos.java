@@ -100,13 +100,13 @@ public class GestorProductos implements IGestorProductos {
         }
         Producto nuevoProducto = new Producto(codigo, descripcion, categoria, estado, precio);
         productos.add(nuevoProducto);
-        
+
         String estadoEscritura = guardarProductosEnArchivo();
         if (!ESCRITURA_OK.equals(estadoEscritura)) {
             productos.remove(nuevoProducto);
             return estadoEscritura;
         }
-        
+
         return EXITO;
     }
 
@@ -122,7 +122,7 @@ public class GestorProductos implements IGestorProductos {
      */
     @Override
     public String modificarProducto(Producto productoAModificar, String descripcion, float precio, Categoria categoria, Estado estado) {
-        
+
         //verificaciones por si hay datos mal ingresados
         if (!productos.contains(productoAModificar)) {
             return PRODUCTO_INEXISTENTE;
@@ -141,12 +141,12 @@ public class GestorProductos implements IGestorProductos {
             return ERROR_ESTADO;
         }
 
-         //guarda un respaldo de los datos viejos
+        //guarda un respaldo de los datos viejos
         String descripcionAnterior = productoAModificar.verDescripcion();
         float precioAnterior = productoAModificar.verPrecio();
         Categoria categoriaAnterior = productoAModificar.verCategoria();
         Estado estadoAnterior = productoAModificar.verEstado();
-        
+
         //aplica los cambios al objeto
         productoAModificar.asignarDescripcion(descripcion);
         productoAModificar.asignarPrecio(precio);
@@ -160,10 +160,10 @@ public class GestorProductos implements IGestorProductos {
             productoAModificar.asignarPrecio(precioAnterior);
             productoAModificar.asignarCategoria(categoriaAnterior);
             productoAModificar.asignarEstado(estadoAnterior);
-            
+
             return estadoEscritura;
         }
-        
+
         return EXITO;
     }
 
@@ -211,21 +211,21 @@ public class GestorProductos implements IGestorProductos {
         if (GestorPedidos.instanciar().hayPedidosConEsteProducto(producto)) {
             return ERROR_ELIMINAR;
         }
-        
+
         //guarda el indice de la lista por si falla al guardar
         int indice = productos.indexOf(producto);
         if (indice == -1) {
             return PRODUCTO_INEXISTENTE;
         }
-        
+
         productos.remove(producto);
-        
+
         String estadoEscritura = guardarProductosEnArchivo();
         if (!ESCRITURA_OK.equals(estadoEscritura)) {
             productos.add(indice, producto);
             return estadoEscritura;
         }
-        
+
         return EXITO;
     }
 
@@ -263,39 +263,33 @@ public class GestorProductos implements IGestorProductos {
      * un objeto de tipo Producto y lo agrega a la coleccion. Método para
      * mantener sincronizado el archivo y la lista al arrancar el programa.
      */
-    private void leerProductosEnArchivo() {
+    private String leerProductosEnArchivo() {
         try (BufferedReader br = new BufferedReader(new FileReader(ARCHIVO_PRODUCTOS))) {
             String linea;
             while ((linea = br.readLine()) != null) {
-
                 if (linea.trim().isEmpty()) {
                     continue;
                 }
-                
-                //
                 try {
-                String[] datos = linea.split(SEPARADOR);
-                
-                //verifica que haya 5 caqmpos despues de usar el separador
-                if (datos.length != 5) {
-                    continue;
-                }
-                
-                int codigo = Integer.parseInt(datos[0].trim());
-                String descripcion = datos[1].trim();
-                Categoria categoria = Categoria.valueOf(datos[2].trim());
-                Estado estado = Estado.valueOf(datos[3].trim());
-                float precio = Float.parseFloat(datos[4].trim());
-
-                Producto p = new Producto(codigo, descripcion, categoria, estado, precio);
-                productos.add(p);
-                } catch (IllegalArgumentException | IndexOutOfBoundsException e){
+                    String[] datos = linea.split(SEPARADOR);
+                    //verifica que haya 5 caqmpos despues de usar el separador
+                    if (datos.length != 5) {
+                        continue;
+                    }
+                    int codigo = Integer.parseInt(datos[0].trim());
+                    String descripcion = datos[1].trim();
+                    Categoria categoria = Categoria.valueOf(datos[2].trim());
+                    Estado estado = Estado.valueOf(datos[3].trim());
+                    float precio = Float.parseFloat(datos[4].trim());
+                    Producto p = new Producto(codigo, descripcion, categoria, estado, precio);
+                    productos.add(p);
+                } catch (IllegalArgumentException | IndexOutOfBoundsException e) {
                     // saltea la linea pero no frena la carga del resto
                 }
             }
+            return LECTURA_OK;
         } catch (IOException e) {
-
-            System.out.println(LECTURA_ERROR);
+            return LECTURA_ERROR;
         }
     }
 
@@ -355,13 +349,13 @@ public class GestorProductos implements IGestorProductos {
      */
     private boolean descripcionInvalida(String descripcion) {
         if (descripcion == null || descripcion.trim().isEmpty()) {
-        return true;
+            return true;
         }
-        
+
         if (SEPARADOR != null && descripcion.contains(SEPARADOR)) {
-        return true;
+            return true;
         }
-        
+
         return false;
     }
 
@@ -412,24 +406,21 @@ public class GestorProductos implements IGestorProductos {
         if (ordenarPorCategoria != 0) {
             return ordenarPorCategoria;
         }
-        return p1.verDescripcion().compareTo(p2.verDescripcion());
+        return p1.verDescripcion().compareToIgnoreCase(p2.verDescripcion());
     };
 
     /**
      * Comprueba si un archivo existe, si no existe lo crea.
      */
-    private void crearArchivoSiNoExiste() {
+    private String crearArchivoSiNoExiste() {
         File archivo = new File(ARCHIVO_PRODUCTOS);
         try {
             if (!archivo.exists()) {
-                if (archivo.createNewFile()) {
-                    System.out.println(CREACION_OK);
-                }
-
+                archivo.createNewFile();
             }
+            return CREACION_OK;
         } catch (IOException e) {
-
-            System.out.println(CREACION_ERROR);
+            return CREACION_ERROR;
         }
     }
 }
