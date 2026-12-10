@@ -5,6 +5,8 @@
 package pedidos.vistas;
 
 import interfaces.IControladorPedidos;
+import pedidos.modelos.Pedido;
+import pedidos.modelos.PedidosTabla;
 
 /**
  *
@@ -23,6 +25,19 @@ public class VentanaPedidos extends javax.swing.JDialog {
         this.cop = cop;
         initComponents();
     }
+    
+    public void asignarModelo(PedidosTabla modelo){
+        pedidosTabla.setModel(modelo);
+    }
+    
+    public Pedido ObtenerPedido (){
+        int fila = pedidosTabla.getSelectedRow();
+        if (fila == -1){
+            return null;
+        }
+        PedidosTabla modelo = (PedidosTabla) pedidosTabla.getModel();
+        return modelo.asignarPedidos(fila);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -38,7 +53,7 @@ public class VentanaPedidos extends javax.swing.JDialog {
         btnCancelar = new javax.swing.JButton();
         btnVolver = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        pedidosTabla = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setModal(true);
@@ -55,7 +70,7 @@ public class VentanaPedidos extends javax.swing.JDialog {
         btnVolver.setText("Volver");
         btnVolver.addActionListener(this::btnVolverActionPerformed);
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        pedidosTabla.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -66,7 +81,7 @@ public class VentanaPedidos extends javax.swing.JDialog {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(pedidosTabla);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -129,6 +144,6 @@ public class VentanaPedidos extends javax.swing.JDialog {
     private javax.swing.JButton btnNuevo;
     private javax.swing.JButton btnVolver;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable pedidosTabla;
     // End of variables declaration//GEN-END:variables
 }
