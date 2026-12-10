@@ -18,7 +18,7 @@ import pedidos.modelos.Estado;
 import pedidos.modelos.GestorPedidos;
 import pedidos.modelos.Pedido;
 import pedidos.modelos.ProductoDelPedido;
-import pedidos.vistas.ModeloTablaProductoDelPedido;
+import pedidos.modelos.ModeloTablaProductoDelPedido;
 import pedidos.vistas.VentanaAMPedido;
 import usuarios.modelos.Cliente;
 import usuarios.modelos.GestorUsuarios;
@@ -56,8 +56,8 @@ public class ControladorAMPedido implements IControladorAMPedido {
         } else {
             this.ventana.setTitle(TITULO_MODIFICAR);
             this.ventana.asignarNumero(String.valueOf(this.pedidoAModificar.verNumero()));
-            this.ventana.asignarFecha(this.pedidoAModificar.verFecha().toString());
-            this.ventana.asignarHora(this.pedidoAModificar.verHora().toString());
+            this.ventana.asignarFecha(this.pedidoAModificar.verFechaFormateada().toString());
+            this.ventana.asignarHora(this.pedidoAModificar.verHoraFormateada().toString());
             this.ventana.asignarCliente(this.pedidoAModificar.verUnCliente());
             this.ventana.habilitarCliente(false);
             this.ventana.asignarEstado(this.pedidoAModificar.verEstado());
@@ -93,7 +93,7 @@ public class ControladorAMPedido implements IControladorAMPedido {
 
     @Override
     public void btnAgregarClic(ActionEvent evt) {
-        new ControladorAMProductoDelPedido(this.ventana, this.productosDelPedido,null);
+        new ControladorAMProductoDelPedido(this.ventana, this.productosDelPedido, null);
         refrescarTablaProductos();
     }
 
@@ -105,7 +105,7 @@ public class ControladorAMPedido implements IControladorAMPedido {
             return;
         }
         // Abre ventana/controlador AMProductoDelPedido para modificar seleccionado
-        new ControladorAMProductoDelPedido(this.ventana, this.productosDelPedido,seleccionado);
+        new ControladorAMProductoDelPedido(this.ventana, this.productosDelPedido, seleccionado);
         refrescarTablaProductos();
     }
 

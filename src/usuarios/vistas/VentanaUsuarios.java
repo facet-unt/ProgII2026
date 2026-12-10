@@ -4,6 +4,7 @@
  */
 package usuarios.vistas;
 
+import usuarios.modelos.ModeloTablaUsuarios;
 import interfaces.IControladorUsuarios;
 import java.awt.Frame;
 import javax.swing.JDialog;

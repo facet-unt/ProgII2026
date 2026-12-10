@@ -15,7 +15,7 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import usuarios.modelos.GestorUsuarios;
 import usuarios.modelos.Usuario;
-import usuarios.vistas.ModeloTablaUsuarios;
+import usuarios.modelos.ModeloTablaUsuarios;
 import usuarios.vistas.VentanaUsuarios;
 
 public class ControladorUsuarios implements IControladorUsuarios {

@@ -4,6 +4,7 @@
  */
 package pedidos.vistas;
 
+import pedidos.modelos.ModeloTablaProductoDelPedido;
 import interfaces.IControladorAMPedido;
 import java.util.List;
 import javax.swing.table.TableModel;

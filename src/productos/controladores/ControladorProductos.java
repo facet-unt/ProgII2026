@@ -14,7 +14,7 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import productos.modelos.GestorProductos;
 import productos.modelos.Producto;
-import productos.vistas.ModeloTablaProductos;
+import productos.modelos.ModeloTablaProductos;
 import productos.vistas.VentanaProductos;
 
 /**

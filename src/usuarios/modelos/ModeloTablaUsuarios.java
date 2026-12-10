@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package usuarios.vistas;
+package usuarios.modelos;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -71,11 +71,20 @@ public class ModeloTablaUsuarios extends AbstractTableModel {
         return columnas.get(columna);
     }
 
+    /**
+     * Actualiza la tabla despues de agregar/modificar/eliminar un usuario.
+     * @param usuarios 
+     */
     public void actualizarTabla(List<Usuario> usuarios) {
         this.usuarios = usuarios != null ? usuarios : new ArrayList<>();
         fireTableDataChanged();
     }
 
+    /**
+     * Obtiene un usuario de la tabla.
+     * @param fila
+     * @return 
+     */
     public Usuario obtenerUsuario(int fila) {
         return usuarios.get(fila);
     }

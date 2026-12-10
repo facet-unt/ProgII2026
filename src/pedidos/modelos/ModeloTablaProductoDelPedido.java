@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package pedidos.vistas;
+package pedidos.modelos;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -53,10 +53,19 @@ public class ModeloTablaProductoDelPedido extends AbstractTableModel {
         return false;
     }
 
+    /**
+     * Obtiene un producto del pedido.
+     * @param fila
+     * @return 
+     */
     public ProductoDelPedido obtenerProductoDelPedido(int fila) {
         return this.productos.get(fila);
     }
 
+    /**
+     * Actualiza la tabla desoues de realizar cambios sobre la misma.
+     * @param productos 
+     */
     public void actualizarTabla(List<ProductoDelPedido> productos) {
         this.productos = productos != null ? productos : new ArrayList<>();
         fireTableDataChanged();

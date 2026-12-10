@@ -12,7 +12,7 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import pedidos.modelos.GestorPedidos;
 import pedidos.modelos.Pedido;
-import pedidos.vistas.ModeloTablaPedidos;
+import pedidos.modelos.ModeloTablaPedidos;
 import pedidos.vistas.VentanaPedidos;
 
 /**

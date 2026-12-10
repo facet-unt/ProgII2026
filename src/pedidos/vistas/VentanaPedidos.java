@@ -4,6 +4,7 @@
  */
 package pedidos.vistas;
 
+import pedidos.modelos.ModeloTablaPedidos;
 import interfaces.IControladorPedidos;
 import java.awt.Frame;
 import pedidos.modelos.Pedido;

@@ -4,6 +4,7 @@
  */
 package productos.vistas;
 
+import productos.modelos.ModeloTablaProductos;
 import interfaces.IControladorProductos;
 import java.awt.Frame;
 import javax.swing.JDialog;
