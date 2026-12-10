@@ -40,6 +40,7 @@ public class Cliente extends Usuario {
         return pedidos;
     }
     
+    @Override
     public Perfil verPerfil(){
         return Perfil.CLIENTE;
     }
@@ -53,4 +54,8 @@ public class Cliente extends Usuario {
         this.pedidos = new ArrayList<>();
     }
 
+    @Override
+    public String toString() {
+        return this.verApellido() + ", " + this.verNombre();
+    }
 }
