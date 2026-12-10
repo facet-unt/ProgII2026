@@ -162,10 +162,17 @@ private void cargarProductos() {
                 return PRODUCTOS_DUPLICADOS;
             }
         }
-        Producto nuevoProducto = new Producto(codigo, descripcion, categoria, estado, precio);
+       Producto nuevoProducto = new Producto(codigo, descripcion, categoria, estado, precio);
 
-        productos.add(nuevoProducto);
-        return guardarProductos();
+productos.add(nuevoProducto);
+
+String resultado = guardarProductos();
+
+if (resultado.equals(ESCRITURA_ERROR)) {
+    productos.remove(nuevoProducto);
+}
+
+return resultado;
     }
 
     @Override

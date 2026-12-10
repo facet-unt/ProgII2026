@@ -12,6 +12,7 @@ import pedidos.controladores.ControladorPedidos;
 import principal.vistas.VentanaPrincipal;
 import productos.controladores.ControladorProductos;
 import usuarios.controladores.ControladorUsuarios;
+
 /**
  *
  * @author lourdes
@@ -57,12 +58,13 @@ public class ControladorPrincipal_Parcial2_2026 implements IControladorPrincipal
 
     public static void main(String[] args) {
         establecerLookAndFeel("Nimbus");
-        IControladorPrincipal controlador =
-                new ControladorPrincipal_Parcial2_2026();
+        IControladorPrincipal controlador
+                = new ControladorPrincipal_Parcial2_2026();
     }
 
     /**
      * Asigna el look and feel especificado a la ventana.
+     *
      * @param laf cadena con el nombre del look and feel
      */
     public static void establecerLookAndFeel(String laf) {
